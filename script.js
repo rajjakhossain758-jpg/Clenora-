@@ -378,7 +378,6 @@ async function showCustomerBookings(user) {
 
 }
 
-
 // =====================================
 // CUSTOMER BOOKING
 // =====================================
@@ -390,52 +389,40 @@ bookingForm.addEventListener("submit", async function(event) {
   const user = auth.currentUser;
 
   if (!user || user.uid === ADMIN_UID) {
-
     bookingMessage.textContent =
       "Please login with your customer account first.";
-
     return;
-
   }
 
   const booking = {
-
     customerId: user.uid,
-
     name: document.getElementById("name").value.trim(),
-
     phone: document.getElementById("phone").value.trim(),
-
     address: document.getElementById("address").value.trim(),
-
     service: document.getElementById("service").value,
-
     date: document.getElementById("date").value,
-
     payment: "Cash",
-
     status: "Pending",
-
-    latitude: currentLatitude,
-    longitude: currentLongitude,
-    accuracy: currentAccuracy,
-
-    mapsUrl:
-      currentLatitude !== null &&
-      currentLongitude !== null
-        ? "https://www.google.com/maps?q=" +
-          currentLatitude + "," + currentLongitude
-        : null,
-
-    createdAt:
-      firebase.firestore.FieldValue.serverTimestamp()
-
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
   };
+
+  // Add GPS fields only when location is captured
+  if (
+    currentLatitude !== null &&
+    currentLongitude !== null
+  ) {
+    booking.latitude = currentLatitude;
+    booking.longitude = currentLongitude;
+    booking.locationAccuracy = currentAccuracy;
+
+    booking.mapsUrl =
+      "https://www.google.com/maps?q=" +
+      currentLatitude + "," + currentLongitude;
+  }
 
   try {
 
-    const result =
-      await db.collection("bookings").add(booking);
+    const result = await db.collection("bookings").add(booking);
 
     bookingMessage.textContent =
       "Booking Successful! Your Booking ID: CH" + result.id;
@@ -455,10 +442,10 @@ bookingForm.addEventListener("submit", async function(event) {
 
   } catch (error) {
 
-    console.error(error);
+    console.error("BOOKING ERROR:", error.code, error.message);
 
     bookingMessage.textContent =
-      "Booking failed. Please try again.";
+      "Booking failed: " + error.message;
 
   }
 
