@@ -1,25 +1,15 @@
+
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Untitled</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Clenora | Professional Home Cleaning Services Bengaluru</title>
+
   <meta name="google-site-verification" content="g6O9OlEKdSWK5Ca0T57s8FpX6PDTEtSigNeUvul2sWU">
 
   <meta name="description" content="Clenora offers trusted professional home cleaning services in Bengaluru. Book home, deep, sofa, bathroom and kitchen cleaning.">
-
-  <title>Clenora | Professional Home Cleaning Services Bengaluru</title>
 
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -82,7 +72,6 @@
   <h2>Why Choose Clenora?</h2>
 
   <div class="why-grid">
-
     <div class="why-card">
       <div>🛡️</div>
       <h3>Trusted Service</h3>
@@ -106,7 +95,6 @@
       <h3>Customer Satisfaction</h3>
       <p>Your comfort is our priority.</p>
     </div>
-
   </div>
 </section>
 
@@ -119,7 +107,6 @@
   </p>
 
   <div class="review-grid">
-
     <div class="review-card">
       <div class="stars">★★★★★</div>
       <p>"The cleaning service was very helpful."</p>
@@ -137,7 +124,6 @@
       <p>"The booking process was simple."</p>
       <h3>Sample Customer 3</h3>
     </div>
-
   </div>
 </section>
 
@@ -224,6 +210,17 @@
       placeholder="Your Address in Bengaluru"
       required
     ></textarea>
+
+    <!-- GPS LOCATION -->
+    <div class="location-box">
+      <button type="button" id="getLocation">
+        📍 Use My Current Location
+      </button>
+
+      <p id="locationMessage">
+        Please share your current location.
+      </p>
+    </div>
 
     <select id="service" required>
       <option value="">Select Service</option>
@@ -392,7 +389,6 @@
       </div>
 
     </div>
-
   </div>
 
   <div id="adminBookings"></div>
@@ -432,12 +428,8 @@
 <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
 
+<!-- LOAD SCRIPT ONLY ONCE -->
 <script src="./script.js"></script>
 
 </body>
-</html>
-    <script  src="./script.js"></script>
-
-  </body>
-  
 </html>
