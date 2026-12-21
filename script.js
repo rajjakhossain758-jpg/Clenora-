@@ -1,5 +1,6 @@
+
 // =====================================
-// CHINTHIYA HOMECARE - FIREBASE SETUP
+// CLENORA - FIREBASE SETUP
 // =====================================
 
 const firebaseConfig = {
@@ -64,10 +65,139 @@ const adminBookings =
 
 
 // =====================================
+// GPS LOCATION SYSTEM
+// =====================================
+
+let currentLatitude = null;
+let currentLongitude = null;
+let currentAccuracy = null;
+
+const getLocationButton =
+  document.getElementById("getLocation");
+
+const locationMessage =
+  document.getElementById("locationMessage");
+
+if (getLocationButton && locationMessage) {
+
+  getLocationButton.addEventListener("click", function() {
+
+    if (!navigator.geolocation) {
+      locationMessage.textContent =
+        "GPS is not supported by your browser.";
+      return;
+    }
+
+    if (!window.isSecureContext) {
+      locationMessage.textContent =
+        "Please open the secure HTTPS website.";
+      return;
+    }
+
+    getLocationButton.disabled = true;
+
+    currentLatitude = null;
+    currentLongitude = null;
+    currentAccuracy = null;
+
+    locationMessage.textContent =
+      "Finding your location... Please wait.";
+
+    let bestPosition = null;
+    let watchId = null;
+    let timer = null;
+    let finished = false;
+
+    function finishLocation() {
+
+      if (finished) return;
+
+      finished = true;
+
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+
+      if (timer !== null) {
+        clearTimeout(timer);
+      }
+
+      getLocationButton.disabled = false;
+
+      if (!bestPosition) {
+        locationMessage.textContent =
+          "Location not found. Please try again.";
+        return;
+      }
+
+      currentLatitude =
+        bestPosition.coords.latitude;
+
+      currentLongitude =
+        bestPosition.coords.longitude;
+
+      currentAccuracy =
+        bestPosition.coords.accuracy;
+
+      locationMessage.textContent =
+        "Location captured! Accuracy: approximately " +
+        Math.round(currentAccuracy) + " meters.";
+
+    }
+
+    watchId = navigator.geolocation.watchPosition(
+
+      function(position) {
+
+        if (
+          !bestPosition ||
+          position.coords.accuracy <
+          bestPosition.coords.accuracy
+        ) {
+          bestPosition = position;
+        }
+
+        locationMessage.textContent =
+          "Improving GPS accuracy... " +
+          Math.round(position.coords.accuracy) +
+          " meters.";
+
+        if (position.coords.accuracy <= 25) {
+          finishLocation();
+        }
+
+      },
+
+      function(error) {
+
+        console.error("GPS Error:", error);
+        finishLocation();
+
+      },
+
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 30000
+      }
+
+    );
+
+    timer = setTimeout(function() {
+      finishLocation();
+    }, 30000);
+
+  });
+
+}
+
+
+// =====================================
 // CUSTOMER REGISTRATION
 // =====================================
 
 customerRegisterForm.addEventListener("submit", async function(e) {
+
   e.preventDefault();
 
   const name =
@@ -80,6 +210,7 @@ customerRegisterForm.addEventListener("submit", async function(e) {
     document.getElementById("customerPassword").value;
 
   try {
+
     const result =
       await auth.createUserWithEmailAndPassword(email, password);
 
@@ -97,9 +228,12 @@ customerRegisterForm.addEventListener("submit", async function(e) {
     customerRegisterForm.reset();
 
   } catch (error) {
+
     console.error(error);
     customerAuthMessage.textContent = error.message;
+
   }
+
 });
 
 
@@ -108,6 +242,7 @@ customerRegisterForm.addEventListener("submit", async function(e) {
 // =====================================
 
 customerLoginForm.addEventListener("submit", async function(e) {
+
   e.preventDefault();
 
   const email =
@@ -117,6 +252,7 @@ customerLoginForm.addEventListener("submit", async function(e) {
     document.getElementById("loginPassword").value;
 
   try {
+
     await auth.signInWithEmailAndPassword(email, password);
 
     customerAuthMessage.textContent = "Login successful!";
@@ -124,9 +260,12 @@ customerLoginForm.addEventListener("submit", async function(e) {
     customerLoginForm.reset();
 
   } catch (error) {
+
     console.error(error);
     customerAuthMessage.textContent = error.message;
+
   }
+
 });
 
 
@@ -135,11 +274,13 @@ customerLoginForm.addEventListener("submit", async function(e) {
 // =====================================
 
 customerLogout.addEventListener("click", async function() {
+
   try {
     await auth.signOut();
   } catch (error) {
     console.error(error);
   }
+
 });
 
 
@@ -151,13 +292,16 @@ let customerBookingsList =
   document.getElementById("customerBookingsList");
 
 if (!customerBookingsList) {
+
   customerBookingsList = document.createElement("div");
+
   customerBookingsList.id = "customerBookingsList";
   customerBookingsList.style.marginTop = "20px";
 
   document.getElementById("customerAuth").appendChild(
     customerBookingsList
   );
+
 }
 
 
@@ -166,9 +310,12 @@ if (!customerBookingsList) {
 // =====================================
 
 async function showCustomerBookings(user) {
-  customerBookingsList.textContent = "Loading your bookings...";
+
+  customerBookingsList.textContent =
+    "Loading your bookings...";
 
   try {
+
     const snapshot = await db.collection("bookings")
       .where("customerId", "==", user.uid)
       .get();
@@ -177,25 +324,33 @@ async function showCustomerBookings(user) {
 
     const heading = document.createElement("h3");
     heading.textContent = "My Bookings";
+
     customerBookingsList.appendChild(heading);
 
     if (snapshot.empty) {
-      customerBookingsList.textContent = "You have no bookings yet.";
+
+      customerBookingsList.textContent =
+        "You have no bookings yet.";
+
       return;
+
     }
 
     const bookings = [];
 
     snapshot.forEach(doc => {
+
       bookings.push({
         id: doc.id,
         ...doc.data()
       });
+
     });
 
     bookings.reverse();
 
     bookings.forEach(booking => {
+
       const card = document.createElement("div");
       card.className = "booking-card";
 
@@ -209,13 +364,18 @@ async function showCustomerBookings(user) {
 
       card.appendChild(details);
       customerBookingsList.appendChild(card);
+
     });
 
   } catch (error) {
+
     console.error(error);
+
     customerBookingsList.textContent =
       "Unable to load your bookings.";
+
   }
+
 }
 
 
@@ -224,17 +384,22 @@ async function showCustomerBookings(user) {
 // =====================================
 
 bookingForm.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
   const user = auth.currentUser;
 
   if (!user || user.uid === ADMIN_UID) {
+
     bookingMessage.textContent =
       "Please login with your customer account first.";
+
     return;
+
   }
 
   const booking = {
+
     customerId: user.uid,
 
     name: document.getElementById("name").value.trim(),
@@ -251,25 +416,52 @@ bookingForm.addEventListener("submit", async function(event) {
 
     status: "Pending",
 
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    latitude: currentLatitude,
+    longitude: currentLongitude,
+    accuracy: currentAccuracy,
+
+    mapsUrl:
+      currentLatitude !== null &&
+      currentLongitude !== null
+        ? "https://www.google.com/maps?q=" +
+          currentLatitude + "," + currentLongitude
+        : null,
+
+    createdAt:
+      firebase.firestore.FieldValue.serverTimestamp()
+
   };
 
   try {
-    const result = await db.collection("bookings").add(booking);
+
+    const result =
+      await db.collection("bookings").add(booking);
 
     bookingMessage.textContent =
       "Booking Successful! Your Booking ID: CH" + result.id;
 
     bookingForm.reset();
 
+    currentLatitude = null;
+    currentLongitude = null;
+    currentAccuracy = null;
+
+    if (locationMessage) {
+      locationMessage.textContent =
+        "Please share your current location.";
+    }
+
     await showCustomerBookings(user);
 
   } catch (error) {
+
     console.error(error);
 
     bookingMessage.textContent =
       "Booking failed. Please try again.";
+
   }
+
 });
 
 
@@ -279,22 +471,29 @@ bookingForm.addEventListener("submit", async function(event) {
 
 async function showAdminBookings() {
 
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== ADMIN_UID) {
+  if (
+    !auth.currentUser ||
+    auth.currentUser.uid !== ADMIN_UID
+  ) {
     return;
   }
 
   adminBookings.textContent = "Loading bookings...";
 
   try {
+
     const snapshot =
       await db.collection("bookings").get();
 
     adminBookings.innerHTML = "";
 
     if (snapshot.empty) {
-      adminBookings.textContent = "No bookings found.";
+
+      adminBookings.textContent =
+        "No bookings found.";
+
       return;
+
     }
 
     snapshot.forEach(doc => {
@@ -318,8 +517,50 @@ async function showAdminBookings() {
 
       card.appendChild(details);
 
+      // CUSTOMER LOCATION MAP
+
+      if (
+        booking.mapsUrl &&
+        typeof booking.mapsUrl === "string"
+      ) {
+
+        const mapLink = document.createElement("a");
+
+        mapLink.href = booking.mapsUrl;
+        mapLink.textContent =
+          "📍 View Customer Location";
+
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+
+        card.appendChild(mapLink);
+
+        const accuracyText = document.createElement("p");
+
+        if (typeof booking.accuracy === "number") {
+          accuracyText.textContent =
+            "GPS Accuracy: approximately " +
+            Math.round(booking.accuracy) + " meters.";
+        }
+
+        card.appendChild(accuracyText);
+
+      } else {
+
+        const noLocation = document.createElement("p");
+
+        noLocation.textContent =
+          "Customer location not shared.";
+
+        card.appendChild(noLocation);
+
+      }
+
       const label = document.createElement("p");
-      label.textContent = "Update Booking Status:";
+
+      label.textContent =
+        "Update Booking Status:";
+
       card.appendChild(label);
 
       BOOKING_STATUSES.forEach(status => {
@@ -334,6 +575,7 @@ async function showAdminBookings() {
           button.disabled = true;
 
           try {
+
             await doc.ref.update({
               status: status
             });
@@ -342,23 +584,34 @@ async function showAdminBookings() {
             await loadAdminAnalytics();
 
           } catch (error) {
+
             console.error(error);
+
             alert("Could not update booking.");
+
             button.disabled = false;
+
           }
+
         });
 
         card.appendChild(button);
+
       });
 
       adminBookings.appendChild(card);
+
     });
 
   } catch (error) {
+
     console.error(error);
+
     adminBookings.textContent =
       "Could not load bookings.";
+
   }
+
 }
 
 
@@ -367,6 +620,7 @@ async function showAdminBookings() {
 // =====================================
 
 loginForm.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
   const email =
@@ -379,21 +633,30 @@ loginForm.addEventListener("submit", async function(event) {
     document.getElementById("loginMessage");
 
   try {
+
     const result =
       await auth.signInWithEmailAndPassword(email, password);
 
     if (result.user.uid !== ADMIN_UID) {
+
       await auth.signOut();
+
       message.textContent = "Access denied.";
+
       return;
+
     }
 
     message.textContent = "";
 
   } catch (error) {
+
     console.error(error);
+
     message.textContent = "Invalid Admin Login.";
+
   }
+
 });
 
 
@@ -402,12 +665,19 @@ loginForm.addEventListener("submit", async function(event) {
 // =====================================
 
 adminLogout.addEventListener("click", async function() {
+
   try {
+
     await auth.signOut();
+
     document.getElementById("adminPassword").value = "";
+
   } catch (error) {
+
     console.error(error);
+
   }
+
 });
 
 
@@ -424,13 +694,13 @@ auth.onAuthStateChanged(async function(user) {
 
     customerRegisterForm.style.display = "none";
     customerLoginForm.style.display = "none";
+
     customerLogout.hidden = true;
 
     customerBookingsList.innerHTML = "";
 
-showAdminBookings();
-loadAdminAnalytics();
-    
+    await showAdminBookings();
+    await loadAdminAnalytics();
 
   } else if (user) {
 
@@ -439,6 +709,7 @@ loadAdminAnalytics();
 
     customerRegisterForm.style.display = "none";
     customerLoginForm.style.display = "none";
+
     customerLogout.hidden = false;
 
     customerAuthMessage.textContent =
@@ -453,11 +724,15 @@ loadAdminAnalytics();
 
     customerRegisterForm.style.display = "flex";
     customerLoginForm.style.display = "flex";
+
     customerLogout.hidden = true;
 
     customerBookingsList.innerHTML = "";
+
     customerAuthMessage.textContent = "";
+
   }
+
 });
 
 
@@ -482,14 +757,20 @@ trackingForm.addEventListener("submit", async function(event) {
   const user = auth.currentUser;
 
   if (!user) {
+
     result.textContent =
       "Please login before tracking your booking.";
+
     return;
+
   }
 
   if (!bookingId.startsWith("CH")) {
+
     result.textContent = "Invalid Booking ID.";
+
     return;
+
   }
 
   const docId = bookingId.substring(2);
@@ -503,12 +784,29 @@ trackingForm.addEventListener("submit", async function(event) {
       .get();
 
     if (!booking.exists) {
+
       result.textContent =
         "Booking not found or access denied.";
+
       return;
+
     }
 
     const data = booking.data();
+
+    // Only the booking owner or admin can see its status.
+
+    if (
+      user.uid !== ADMIN_UID &&
+      data.customerId !== user.uid
+    ) {
+
+      result.textContent =
+        "Booking not found or access denied.";
+
+      return;
+
+    }
 
     const status = data.status;
 
@@ -516,7 +814,8 @@ trackingForm.addEventListener("submit", async function(event) {
 
     const heading = document.createElement("h3");
 
-    heading.textContent = "Booking Status: " + status;
+    heading.textContent =
+      "Booking Status: " + status;
 
     result.appendChild(heading);
 
@@ -528,7 +827,9 @@ trackingForm.addEventListener("submit", async function(event) {
       rejected.textContent = "Booking Rejected";
 
       result.appendChild(rejected);
+
       return;
+
     }
 
     const steps = [
@@ -541,8 +842,11 @@ trackingForm.addEventListener("submit", async function(event) {
     const currentIndex = steps.indexOf(status);
 
     if (currentIndex === -1) {
+
       result.textContent = "Unknown booking status.";
+
       return;
+
     }
 
     const tracker = document.createElement("div");
@@ -565,17 +869,23 @@ trackingForm.addEventListener("submit", async function(event) {
         (index < currentIndex ? "✓ " : "") + step;
 
       tracker.appendChild(item);
+
     });
 
     result.appendChild(tracker);
 
   } catch (error) {
+
     console.error(error);
 
     result.textContent =
       "Booking not found or access denied. Please check your login and Booking ID.";
+
   }
+
 });
+
+
 // =====================================
 // LIVE CUSTOMER NOTIFICATIONS
 // =====================================
@@ -584,14 +894,18 @@ let notificationUnsubscribe = null;
 let firstNotificationSnapshot = true;
 
 function startCustomerNotifications(user) {
+
   const notificationList =
     document.getElementById("notificationList");
+
+  if (!notificationList) return;
 
   if (notificationUnsubscribe) {
     notificationUnsubscribe();
   }
 
   firstNotificationSnapshot = true;
+
   notificationList.innerHTML =
     "<p>No new notifications.</p>";
 
@@ -600,8 +914,11 @@ function startCustomerNotifications(user) {
     .onSnapshot(snapshot => {
 
       if (firstNotificationSnapshot) {
+
         firstNotificationSnapshot = false;
+
         return;
+
       }
 
       snapshot.docChanges().forEach(change => {
@@ -611,6 +928,7 @@ function startCustomerNotifications(user) {
         const booking = change.doc.data();
 
         const notification = document.createElement("div");
+
         notification.className = "notification-item";
 
         notification.textContent =
@@ -622,32 +940,50 @@ function startCustomerNotifications(user) {
       });
 
     }, error => {
+
       console.error("Notification error:", error);
+
       notificationList.textContent =
         "Unable to load notifications.";
+
     });
+
 }
 
 
 // STOP NOTIFICATIONS ON LOGOUT
+
 auth.onAuthStateChanged(function(user) {
+
   if (!user || user.uid === ADMIN_UID) {
+
     if (notificationUnsubscribe) {
+
       notificationUnsubscribe();
+
       notificationUnsubscribe = null;
+
     }
+
   } else {
+
     startCustomerNotifications(user);
+
   }
+
 });
+
+
 // =====================================
 // ADMIN ANALYTICS
 // =====================================
 
 async function loadAdminAnalytics() {
 
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== ADMIN_UID) {
+  if (
+    !auth.currentUser ||
+    auth.currentUser.uid !== ADMIN_UID
+  ) {
     return;
   }
 
@@ -679,17 +1015,28 @@ async function loadAdminAnalytics() {
     });
 
     document.getElementById("totalBookings").textContent = total;
-    document.getElementById("pendingBookings").textContent = pending;
-    document.getElementById("acceptedBookings").textContent = accepted;
-    document.getElementById("completedBookings").textContent = completed;
-    document.getElementById("rejectedBookings").textContent = rejected;
+
+    document.getElementById("pendingBookings").textContent =
+      pending;
+
+    document.getElementById("acceptedBookings").textContent =
+      accepted;
+
+    document.getElementById("completedBookings").textContent =
+      completed;
+
+    document.getElementById("rejectedBookings").textContent =
+      rejected;
+
     document.getElementById("totalCustomers").textContent =
       customersSnapshot.size;
 
   } catch (error) {
 
     console.error("Analytics Error:", error);
+
     alert("Unable to load Analytics.");
 
   }
+
 }
