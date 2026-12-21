@@ -787,16 +787,56 @@ function startCustomerNotifications(user) {
 }
 
 // ==================================================
-// 16. ADMIN BUSINESS ANALYTICS
+// 16. ADMIN ANALYTICS - NO FIRESTORE RULE CHANGE
 // ==================================================
 
+let analyticsResults = document.getElementById("analyticsResults");
+let activeAnalyticsFilter = "All";
+
+// Create result area
+if (!analyticsResults && adminDashboard) {
+  analyticsResults = document.createElement("div");
+  analyticsResults.id = "analyticsResults";
+  analyticsResults.style.marginTop = "20px";
+  analyticsResults.style.padding = "15px";
+  analyticsResults.style.background = "#f5f8f6";
+  analyticsResults.style.borderRadius = "12px";
+  analyticsResults.style.display = "none";
+  adminDashboard.appendChild(analyticsResults);
+}
+
+// Make analytics cards clickable
+const analyticsOptions = {
+  totalBookings: "All",
+  pendingBookings: "Pending",
+  acceptedBookings: "Accepted",
+  onTheWayBookings: "On the Way",
+  completedBookings: "Completed",
+  rejectedBookings: "Rejected"
+};
+
+Object.keys(analyticsOptions).forEach(function(id) {
+  const number = el(id);
+  if (!number) return;
+
+  const card = number.closest(".analytics-card") || number.parentElement;
+  if (!card || card.dataset.analyticsReady === "yes") return;
+
+  card.dataset.analyticsReady = "yes";
+  card.style.cursor = "pointer";
+
+  card.addEventListener("click", function() {
+    showAnalyticsList(analyticsOptions[id]);
+  });
+});
+
+// Analytics numbers
 async function loadAdminAnalytics() {
 
   if (!isAdmin(auth.currentUser)) return;
 
   try {
-    const bookingSnapshot = await db.collection("bookings").get();
-    const customerSnapshot = await db.collection("customers").get();
+    const snapshot = await db.collection("bookings").get();
 
     let total = 0;
     let pending = 0;
@@ -805,10 +845,8 @@ async function loadAdminAnalytics() {
     let completed = 0;
     let rejected = 0;
 
-    bookingSnapshot.forEach(function(doc) {
-
+    snapshot.forEach(function(doc) {
       const status = doc.data().status;
-
       total++;
 
       if (status === "Pending") pending++;
@@ -818,37 +856,125 @@ async function loadAdminAnalytics() {
       if (status === "Rejected") rejected++;
     });
 
-    if (el("totalBookings")) {
-      el("totalBookings").textContent = total;
-    }
-
-    if (el("pendingBookings")) {
-      el("pendingBookings").textContent = pending;
-    }
-
-    if (el("acceptedBookings")) {
-      el("acceptedBookings").textContent = accepted;
-    }
-
-    if (el("completedBookings")) {
-      el("completedBookings").textContent = completed;
-    }
-
-    if (el("rejectedBookings")) {
-      el("rejectedBookings").textContent = rejected;
-    }
-
-    if (el("totalCustomers")) {
-      el("totalCustomers").textContent = customerSnapshot.size;
-    }
-
-    if (el("onTheWayBookings")) {
-      el("onTheWayBookings").textContent = onTheWay;
-    }
+    if (el("totalBookings")) el("totalBookings").textContent = total;
+    if (el("pendingBookings")) el("pendingBookings").textContent = pending;
+    if (el("acceptedBookings")) el("acceptedBookings").textContent = accepted;
+    if (el("onTheWayBookings")) el("onTheWayBookings").textContent = onTheWay;
+    if (el("completedBookings")) el("completedBookings").textContent = completed;
+    if (el("rejectedBookings")) el("rejectedBookings").textContent = rejected;
 
   } catch (error) {
     console.error("Analytics Error:", error);
   }
+}
+
+// Show filtered booking list
+async function showAnalyticsList(filter) {
+
+  if (!isAdmin(auth.currentUser) || !analyticsResults) return;
+
+  activeAnalyticsFilter = filter;
+  analyticsResults.style.display = "block";
+  analyticsResults.innerHTML = "<p>Loading bookings...</p>";
+
+  try {
+    const snapshot = await db.collection("bookings").get();
+
+    let html = `
+      <h3>${escapeHTML(filter)} Bookings</h3>
+      <button type="button" id="closeAnalyticsList">Close List</button>
+    `;
+
+    let count = 0;
+
+    snapshot.forEach(function(doc) {
+
+      const booking = doc.data();
+
+      if (filter !== "All" && booking.status !== filter) return;
+
+      count++;
+
+      html += `
+        <div class="admin-booking-card">
+          <h3>Booking ID: ${escapeHTML(bookingCode(doc.id))}</h3>
+          <p>Name: ${escapeHTML(booking.name)}</p>
+          <p>Phone: ${escapeHTML(booking.phone)}</p>
+          <p>Address: ${escapeHTML(booking.address)}</p>
+          <p>Service: ${escapeHTML(booking.service)}</p>
+          <p>Date: ${escapeHTML(booking.date)}</p>
+          <p>Payment: ${escapeHTML(booking.payment)}</p>
+          <p>Status: <strong>${escapeHTML(booking.status)}</strong></p>
+
+          <div class="admin-status-buttons">
+            ${BOOKING_STATUSES.map(function(status) {
+              return `
+                <button
+                  type="button"
+                  class="analytics-status-button"
+                  data-booking-id="${escapeHTML(doc.id)}"
+                  data-status="${escapeHTML(status)}"
+                >${escapeHTML(status)}</button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    });
+
+    if (count === 0) {
+      html += "<p>No bookings found.</p>";
+    }
+
+    analyticsResults.innerHTML = html;
+
+  } catch (error) {
+    console.error("Analytics List Error:", error);
+    analyticsResults.innerHTML =
+      "<p>Unable to load bookings: " + escapeHTML(error.message) + "</p>";
+  }
+}
+
+// Close list and update booking status
+if (analyticsResults) {
+
+  analyticsResults.addEventListener("click", async function(event) {
+
+    if (event.target.id === "closeAnalyticsList") {
+      analyticsResults.style.display = "none";
+      return;
+    }
+
+    const button = event.target.closest(".analytics-status-button");
+    if (!button) return;
+
+    if (!isAdmin(auth.currentUser)) {
+      alert("Access denied.");
+      return;
+    }
+
+    const id = button.dataset.bookingId;
+    const status = button.dataset.status;
+
+    if (!BOOKING_STATUSES.includes(status)) return;
+
+    try {
+      button.disabled = true;
+
+      await db.collection("bookings").doc(id).update({
+        status: status
+      });
+
+      await loadAdminAnalytics();
+      await showAnalyticsList(activeAnalyticsFilter);
+      await showAdminBookings();
+
+    } catch (error) {
+      console.error("Status Update Error:", error);
+      alert("Status update failed: " + error.message);
+      button.disabled = false;
+    }
+  });
 }
 
 // ==================================================
