@@ -1,10 +1,7 @@
 
-/* =================================================
-   CLENORA - COMPLETE FIREBASE SCRIPT
-   Compatible with existing Firestore Rules
-================================================= */
-
-// 1. FIREBASE CONFIG
+/* ==========================================
+   CLENORA - FIREBASE BOOKING SYSTEM
+========================================== */
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZA2lc",
@@ -15,8 +12,6 @@ const firebaseConfig = {
   appId: "1:34600036189:web:2b47944b8c461274f4aab4"
 };
 
-// 2. ADMIN UID
-
 const ADMIN_UID = "JF5Ww941KogUn9idDtv6GswbW692";
 
 const STATUSES = [
@@ -25,8 +20,6 @@ const STATUSES = [
   "Completed",
   "Rejected"
 ];
-
-// 3. FIREBASE INITIALIZATION
 
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
@@ -41,29 +34,19 @@ const $ = id => document.getElementById(id);
 let bookingListener = null;
 let customerListener = null;
 let notificationListener = null;
+let currentLocationLink = "";
 
-// 4. MESSAGE HELPER
+/* MESSAGE */
 
 function message(id, text, success = false) {
-  let box = $(id);
-
-  if (!box) {
-    const parent = id === "bookingMessage"
-      ? $("bookingForm")
-      : null;
-
-    if (!parent) return;
-
-    box = document.createElement("p");
-    box.id = id;
-    parent.appendChild(box);
-  }
+  const box = $(id);
+  if (!box) return;
 
   box.textContent = text;
   box.style.color = success ? "#16845c" : "#d93025";
 }
 
-// 5. HTML ESCAPE
+/* HTML SAFETY */
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -75,154 +58,238 @@ function safe(value) {
   })[char]);
 }
 
-// 6. CUSTOMER REGISTRATION
+/* DATE MINIMUM */
 
-const registerForm = $("customerRegisterForm");
+if ($("date")) {
+  const today = new Date();
+  const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
 
-if (registerForm) {
-  registerForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  $("date").min = localDate;
+}
 
-    const name = $("customerName")?.value.trim();
-    const email = $("customerEmail")?.value.trim();
-    const password = $("customerPassword")?.value;
+/* SERVICE PROPERTY DETAILS */
 
-    if (!name || !email || !password) {
-      alert("Please fill all fields.");
-      return;
-    }
+$("service")?.addEventListener("change", () => {
+  const service = $("service").value;
+  const show = service === "Home Cleaning" ||
+               service === "Deep Cleaning";
 
-    try {
-      const result = await auth.createUserWithEmailAndPassword(
-        email,
-        password
-      );
+  $("propertyDetails").classList.toggle("hidden", !show);
 
-      await db.collection("customers")
-        .doc(result.user.uid)
-        .set({
-          name: name,
-          email: result.user.email,
-          createdAt: serverTimestamp()
-        });
+  $("propertyType").required = show;
+  $("propertySize").required = show;
 
-      await result.user.updateProfile({
-        displayName: name
-      });
+  if (!show) {
+    $("propertyType").value = "";
+    $("propertySize").value = "";
+  }
+});
 
-      registerForm.reset();
-      alert("Account created successfully!");
+/* SERVICE SELECTION */
 
-    } catch (error) {
+window.selectService = function(name) {
+  $("service").value = name;
+  $("service").dispatchEvent(new Event("change"));
+
+  $("booking").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+/* SERVICE SEARCH */
+
+window.searchServices = function() {
+  const value = $("serviceSearch").value.toLowerCase().trim();
+
+  document.querySelectorAll(".service-card").forEach(card => {
+    card.style.display =
+      !value || card.textContent.toLowerCase().includes(value)
+        ? ""
+        : "none";
+  });
+
+  $("services").scrollIntoView({ behavior: "smooth" });
+};
+
+/* CUSTOMER REGISTRATION */
+
+$("customerRegisterForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name = $("customerName").value.trim();
+  const email = $("customerEmail").value.trim();
+  const password = $("customerPassword").value;
+
+  if (!name || !email || password.length < 6) {
+    alert("Please enter valid details. Password must be at least 6 characters.");
+    return;
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(
+      email,
+      password
+    );
+
+    await result.user.updateProfile({ displayName: name });
+
+    await db.collection("customers").doc(result.user.uid).set({
+      name,
+      email: result.user.email,
+      createdAt: serverTimestamp()
+    });
+
+    $("customerRegisterForm").reset();
+    alert("Account created successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Registration failed: " + error.message);
+  }
+});
+
+/* CUSTOMER LOGIN */
+
+$("customerLoginForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+
+    $("customerLoginForm").reset();
+    alert("Login successful!");
+
+  } catch (error) {
+    alert("Login failed: " + error.message);
+  }
+});
+
+/* CUSTOMER LOGOUT */
+
+$("customerLogout")?.addEventListener("click", async () => {
+  try {
+    await auth.signOut();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+/* GPS LOCATION */
+
+$("locationButton")?.addEventListener("click", () => {
+  const output = $("locationMessage");
+
+  if (!navigator.geolocation) {
+    output.textContent = "Location is not supported by this browser.";
+    return;
+  }
+
+  output.textContent = "Getting your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      currentLocationLink =
+        `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+      output.textContent = "Location added successfully.";
+    },
+    error => {
       console.error(error);
-      alert("Registration failed: " + error.message);
-    }
-  });
-}
+      output.textContent =
+        "Could not get location. Please allow location permission or enter your address manually.";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+});
 
-// 7. CUSTOMER LOGIN
+/* BOOKING SUBMISSION */
 
-const customerLoginForm = $("customerLoginForm");
+$("bookingForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
 
-if (customerLoginForm) {
-  customerLoginForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  const user = auth.currentUser;
 
-    const email = $("loginEmail")?.value.trim();
-    const password = $("loginPassword")?.value;
+  if (!user) {
+    message("bookingMessage", "Please login before booking.");
+    $("customerAccount").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
 
-    try {
-      await auth.signInWithEmailAndPassword(email, password);
-      customerLoginForm.reset();
-      alert("Login successful!");
+  const name = $("name").value.trim();
+  const phone = $("phone").value.trim();
+  let address = $("address").value.trim();
+  let service = $("service").value;
+  const date = $("date").value;
+  const time = $("preferredTime").value;
 
-    } catch (error) {
-      alert("Login failed: " + error.message);
-    }
-  });
-}
+  if (!name || !phone || !address || !service || !date || !time) {
+    message("bookingMessage", "Please fill all required fields.");
+    return;
+  }
 
-// 8. CUSTOMER LOGOUT
+  if (service === "Home Cleaning" || service === "Deep Cleaning") {
+    const propertyType = $("propertyType").value;
+    const propertySize = $("propertySize").value;
 
-if ($("customerLogout")) {
-  $("customerLogout").addEventListener("click", async () => {
-    try {
-      await auth.signOut();
-    } catch (error) {
-      alert(error.message);
-    }
-  });
-}
-
-// 9. BOOKING SUBMISSION
-
-const bookingForm = $("bookingForm");
-
-if (bookingForm) {
-  bookingForm.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const user = auth.currentUser;
-
-    if (!user) {
-      message("bookingMessage", "Please login before booking.");
+    if (!propertyType || !propertySize) {
+      message("bookingMessage", "Please select property condition and size.");
       return;
     }
 
-    const name = bookingForm.elements.namedItem("name")?.value.trim();
-    const phone = bookingForm.elements.namedItem("phone")?.value.trim();
-    const address = bookingForm.elements.namedItem("address")?.value.trim();
-    const service = bookingForm.elements.namedItem("service")?.value;
-    const date = bookingForm.elements.namedItem("date")?.value;
+    service += ` - ${propertyType} - ${propertySize}`;
+  }
 
-    if (!name || !phone || !address || !service || !date) {
-      message("bookingMessage", "Please fill all booking fields.");
-      return;
-    }
+  if (currentLocationLink) {
+    address += " | Google Maps Location: " + currentLocationLink;
+  }
 
-    try {
-      const bookingId = "CH" + Date.now();
+  try {
+    const bookingId = "CH" + Date.now();
 
-      await db.collection("bookings").doc(bookingId).set({
-        customerId: user.uid,
-        name,
-        phone,
-        address,
-        service,
-        date,
-        payment: "Cash",
-        status: "Pending",
-        createdAt: serverTimestamp()
-      });
+    await db.collection("bookings").doc(bookingId).set({
+      customerId: user.uid,
+      name,
+      phone,
+      address,
+      service,
+      date: date + " | " + time,
+      payment: "Cash",
+      status: "Pending",
+      createdAt: serverTimestamp()
+    });
 
-      message(
-        "bookingMessage",
-        "Booking successful! Your ID: " + bookingId,
-        true
-      );
+    message(
+      "bookingMessage",
+      "Booking successful! Your Booking ID: " + bookingId,
+      true
+    );
 
-      bookingForm.reset();
+    $("bookingForm").reset();
+    $("propertyDetails").classList.add("hidden");
+    $("propertyType").required = false;
+    $("propertySize").required = false;
+    $("locationMessage").textContent = "";
+    currentLocationLink = "";
 
-    } catch (error) {
-      console.error(error);
-      message("bookingMessage", "Booking failed: " + error.message);
-    }
-  });
-}
+  } catch (error) {
+    console.error(error);
+    message("bookingMessage", "Booking failed: " + error.message);
+  }
+});
 
-// 10. CUSTOMER BOOKING HISTORY
+/* CUSTOMER BOOKING HISTORY */
 
 function loadCustomerBookings(user) {
-  const parent = $("customerAuth");
-  if (!parent) return;
-
-  let list = $("customerBookingsList");
-
-  if (!list) {
-    list = document.createElement("div");
-    list.id = "customerBookingsList";
-    parent.appendChild(list);
-  }
+  const list = $("customerBookings");
+  if (!list) return;
 
   if (customerListener) customerListener();
 
@@ -260,12 +327,12 @@ function loadCustomerBookings(user) {
       });
 
     }, error => {
-      console.error("Customer bookings:", error);
-      list.textContent = "Unable to load bookings.";
+      console.error(error);
+      list.textContent = "Unable to load bookings: " + error.message;
     });
 }
 
-// 11. CUSTOMER NOTIFICATIONS
+/* CUSTOMER NOTIFICATIONS */
 
 function loadNotifications(user) {
   const list = $("notificationList");
@@ -277,7 +344,7 @@ function loadNotifications(user) {
     .where("customerId", "==", user.uid)
     .onSnapshot(snapshot => {
 
-      list.innerHTML = "";
+      list.innerHTML = "<h3>Notifications</h3>";
 
       snapshot.docChanges().forEach(change => {
         if (change.type === "modified") {
@@ -295,51 +362,42 @@ function loadNotifications(user) {
     }, error => console.error(error));
 }
 
-// 12. ADMIN LOGIN
+/* ADMIN LOGIN */
 
-const adminLoginForm = $("adminLoginForm");
+$("adminLoginForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
 
-if (adminLoginForm) {
-  adminLoginForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  try {
+    const result = await auth.signInWithEmailAndPassword(
+      $("adminUsername").value.trim(),
+      $("adminPassword").value
+    );
 
-    const email = $("adminUsername")?.value.trim();
-    const password = $("adminPassword")?.value;
-
-    try {
-      const result = await auth.signInWithEmailAndPassword(
-        email,
-        password
-      );
-
-      if (result.user.uid !== ADMIN_UID) {
-        await auth.signOut();
-        alert("Access denied. Admin only.");
-        return;
-      }
-
-      adminLoginForm.reset();
-      alert("Admin login successful!");
-
-    } catch (error) {
-      alert("Admin login failed: " + error.message);
-    }
-  });
-}
-
-// 13. ADMIN LOGOUT
-
-if ($("logoutButton")) {
-  $("logoutButton").addEventListener("click", async () => {
-    try {
+    if (result.user.uid !== ADMIN_UID) {
       await auth.signOut();
-    } catch (error) {
-      alert(error.message);
+      alert("Access denied. Admin only.");
+      return;
     }
-  });
-}
 
-// 14. ADMIN DASHBOARD
+    $("adminLoginForm").reset();
+    alert("Admin login successful!");
+
+  } catch (error) {
+    alert("Admin login failed: " + error.message);
+  }
+});
+
+/* ADMIN LOGOUT */
+
+$("logoutButton")?.addEventListener("click", async () => {
+  try {
+    await auth.signOut();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+/* ADMIN DASHBOARD */
 
 function loadAdminBookings() {
   const list = $("adminBookings");
@@ -361,7 +419,6 @@ function loadAdminBookings() {
       );
 
       updateAnalytics(bookings);
-
       list.innerHTML = "";
 
       if (!bookings.length) {
@@ -371,11 +428,11 @@ function loadAdminBookings() {
 
       bookings.forEach(booking => {
         const buttons = STATUSES.map(status => `
-          <button
-            type="button"
+          <button type="button"
             onclick="updateBookingStatus('${safe(booking.id)}','${status}')"
-            ${booking.status === status ? "disabled" : ""}
-          >${status}</button>
+            ${booking.status === status ? "disabled" : ""}>
+            ${status}
+          </button>
         `).join("");
 
         list.innerHTML += `
@@ -385,7 +442,7 @@ function loadAdminBookings() {
             <p><strong>Name:</strong> ${safe(booking.name)}</p>
             <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
             <p><strong>Address:</strong> ${safe(booking.address)}</p>
-            <p><strong>Date:</strong> ${safe(booking.date)}</p>
+            <p><strong>Date & Time:</strong> ${safe(booking.date)}</p>
             <p><strong>Payment:</strong> ${safe(booking.payment)}</p>
             <p><strong>Status:</strong> ${safe(booking.status)}</p>
             <div class="booking-actions">${buttons}</div>
@@ -394,12 +451,12 @@ function loadAdminBookings() {
       });
 
     }, error => {
-      console.error("Admin dashboard:", error);
+      console.error(error);
       list.textContent = "Unable to load bookings: " + error.message;
     });
 }
 
-// 15. UPDATE BOOKING STATUS
+/* UPDATE STATUS */
 
 window.updateBookingStatus = async function(bookingId, status) {
   if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
@@ -413,9 +470,9 @@ window.updateBookingStatus = async function(bookingId, status) {
   }
 
   try {
-    await db.collection("bookings")
-      .doc(bookingId)
-      .update({ status });
+    await db.collection("bookings").doc(bookingId).update({
+      status
+    });
 
     alert("Booking status updated: " + status);
 
@@ -425,7 +482,7 @@ window.updateBookingStatus = async function(bookingId, status) {
   }
 };
 
-// 16. ANALYTICS
+/* ANALYTICS */
 
 function updateAnalytics(bookings) {
   const count = status =>
@@ -445,7 +502,7 @@ function updateAnalytics(bookings) {
   });
 }
 
-// 17. TOTAL CUSTOMERS
+/* TOTAL CUSTOMERS */
 
 async function loadTotalCustomers() {
   if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
@@ -458,69 +515,62 @@ async function loadTotalCustomers() {
     }
 
   } catch (error) {
-    console.error("Total customers:", error);
-
-    if ($("totalCustomers")) {
-      $("totalCustomers").textContent = "—";
-    }
+    console.error(error);
+    if ($("totalCustomers")) $("totalCustomers").textContent = "—";
   }
 }
 
-// 18. BOOKING TRACKING
+/* BOOKING TRACKING */
 
-const trackingForm = $("trackingForm");
+$("trackingForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
 
-if (trackingForm) {
-  trackingForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  const id = $("trackingBookingId").value.trim();
+  const result = $("trackingResult");
+  const user = auth.currentUser;
 
-    const id = $("trackingBookingId")?.value.trim();
-    const result = $("trackingResult");
+  result.textContent = "Checking...";
 
-    if (!id || !result) return;
+  if (!user) {
+    result.textContent = "Please login first.";
+    return;
+  }
 
-    result.textContent = "Checking...";
+  try {
+    const doc = await db.collection("bookings").doc(id).get();
 
-    try {
-      const doc = await db.collection("bookings").doc(id).get();
-
-      if (!doc.exists) {
-        result.textContent = "Booking not found.";
-        return;
-      }
-
-      const booking = doc.data();
-      const user = auth.currentUser;
-
-      if (
-        !user ||
-        (user.uid !== ADMIN_UID && booking.customerId !== user.uid)
-      ) {
-        result.textContent = "Please login with the booking account.";
-        return;
-      }
-
-      result.innerHTML = `
-        <div class="booking-card">
-          <p><strong>ID:</strong> ${safe(doc.id)}</p>
-          <p><strong>Service:</strong> ${safe(booking.service)}</p>
-          <p><strong>Date:</strong> ${safe(booking.date)}</p>
-          <p><strong>Status:</strong> ${safe(booking.status)}</p>
-        </div>
-      `;
-
-    } catch (error) {
-      result.textContent = "Tracking failed: " + error.message;
+    if (!doc.exists) {
+      result.textContent = "Booking not found.";
+      return;
     }
-  });
-}
 
-// 19. AUTH STATE
+    const booking = doc.data();
+
+    if (user.uid !== ADMIN_UID && booking.customerId !== user.uid) {
+      result.textContent = "This booking does not belong to your account.";
+      return;
+    }
+
+    result.innerHTML = `
+      <div class="booking-card">
+        <p><strong>ID:</strong> ${safe(doc.id)}</p>
+        <p><strong>Service:</strong> ${safe(booking.service)}</p>
+        <p><strong>Date:</strong> ${safe(booking.date)}</p>
+        <p><strong>Status:</strong> ${safe(booking.status)}</p>
+      </div>
+    `;
+
+  } catch (error) {
+    result.textContent = "Tracking failed: " + error.message;
+  }
+});
+
+/* AUTH STATE */
 
 auth.onAuthStateChanged(async user => {
 
-  const isAdmin = user && user.uid === ADMIN_UID;
-  const isCustomer = user && !isAdmin;
+  const isAdmin = !!user && user.uid === ADMIN_UID;
+  const isCustomer = !!user && !isAdmin;
 
   if (bookingListener) {
     bookingListener();
@@ -537,95 +587,43 @@ auth.onAuthStateChanged(async user => {
     notificationListener = null;
   }
 
-  const adminSection = adminLoginForm
-    ? adminLoginForm.closest(".admin-login-container")
-    : null;
+  const adminSection = $("adminLoginForm")?.closest(".admin-login-container");
 
   if (isAdmin) {
+    if (adminSection) adminSection.classList.add("hidden");
+    $("adminDashboard")?.classList.remove("hidden");
 
-    if (adminSection) adminSection.style.display = "none";
-    if ($("adminDashboard")) $("adminDashboard").style.display = "block";
-
-    if ($("customerRegisterForm")) {
-      $("customerRegisterForm").style.display = "none";
-    }
-
-    if ($("customerLoginForm")) {
-      $("customerLoginForm").style.display = "none";
-    }
-
-    if ($("customerLogout")) {
-      $("customerLogout").hidden = true;
-      $("customerLogout").style.display = "none";
-    }
+    $("customerRegisterForm")?.classList.add("hidden");
+    $("customerLoginForm")?.classList.add("hidden");
+    $("customerLogout")?.classList.add("hidden");
 
     loadAdminBookings();
     loadTotalCustomers();
 
   } else if (isCustomer) {
+    if (adminSection) adminSection.classList.add("hidden");
+    $("adminDashboard")?.classList.add("hidden");
 
-    if (adminSection) adminSection.style.display = "none";
-    if ($("adminDashboard")) $("adminDashboard").style.display = "none";
+    $("customerRegisterForm")?.classList.add("hidden");
+    $("customerLoginForm")?.classList.add("hidden");
+    $("customerLogout")?.classList.remove("hidden");
 
-    if ($("customerRegisterForm")) {
-      $("customerRegisterForm").style.display = "none";
-    }
-
-    if ($("customerLoginForm")) {
-      $("customerLoginForm").style.display = "none";
-    }
-
-    if ($("customerLogout")) {
-      $("customerLogout").hidden = false;
-      $("customerLogout").style.display = "block";
-    }
+    $("customerStatus").textContent =
+      "Logged in as " + (user.displayName || user.email);
 
     loadCustomerBookings(user);
     loadNotifications(user);
 
   } else {
+    if (adminSection) adminSection.classList.remove("hidden");
+    $("adminDashboard")?.classList.add("hidden");
 
-    if (adminSection) adminSection.style.display = "";
-    if ($("adminDashboard")) $("adminDashboard").style.display = "none";
+    $("customerRegisterForm")?.classList.remove("hidden");
+    $("customerLoginForm")?.classList.remove("hidden");
+    $("customerLogout")?.classList.add("hidden");
 
-    if ($("customerRegisterForm")) {
-      $("customerRegisterForm").style.display = "";
-    }
-
-    if ($("customerLoginForm")) {
-      $("customerLoginForm").style.display = "";
-    }
-
-    if ($("customerLogout")) {
-      $("customerLogout").hidden = true;
-      $("customerLogout").style.display = "none";
-    }
+    $("customerStatus").textContent = "Please login to book a service.";
   }
 });
-
-// 20. SERVICE SELECTION
-
-window.selectService = function(name) {
-  const select = $("service");
-
-  if (select) select.value = name;
-
-  $("booking")?.scrollIntoView({
-    behavior: "smooth"
-  });
-};
-
-// 21. SERVICE SEARCH
-
-window.searchServices = function() {
-  const value = $("serviceSearch")?.value.toLowerCase().trim();
-
-  document.querySelectorAll(".service-card").forEach(card => {
-    card.style.display =
-      !value || card.textContent.toLowerCase().includes(value)
-        ? ""
-        : "none";
-  });
-};
 
 console.log("Clenora Firebase loaded successfully.");
