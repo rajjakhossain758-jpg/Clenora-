@@ -1,9 +1,10 @@
 
-// ==================================================
-// CLENORA - COMPLETE FIREBASE SCRIPT
-// ==================================================
+/* =================================================
+   CLENORA - COMPLETE FIREBASE SCRIPT
+   Compatible with existing Firestore Rules
+================================================= */
 
-// 1. FIREBASE CONFIGURATION
+// 1. FIREBASE CONFIG
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZA2lc",
@@ -14,444 +15,298 @@ const firebaseConfig = {
   appId: "1:34600036189:web:2b47944b8c461274f4aab4"
 };
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-const auth = firebase.auth();
-const db = firebase.firestore();
+// 2. ADMIN UID
 
 const ADMIN_UID = "JF5Ww941KogUn9idDtv6GswbW692";
 
-const BOOKING_STATUSES = [
+const STATUSES = [
   "Accepted",
   "On the Way",
   "Completed",
   "Rejected"
 ];
 
-// ==================================================
-// 2. HELPER FUNCTIONS
-// ==================================================
+// 3. FIREBASE INITIALIZATION
 
-function el(id) {
-  return document.getElementById(id);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
 
-function message(element, text, color = "green") {
-  if (!element) return;
+const auth = firebase.auth();
+const db = firebase.firestore();
+const serverTimestamp = firebase.firestore.FieldValue.serverTimestamp;
 
-  element.textContent = text;
-  element.style.color = color;
+const $ = id => document.getElementById(id);
+
+let bookingListener = null;
+let customerListener = null;
+let notificationListener = null;
+
+// 4. MESSAGE HELPER
+
+function message(id, text, success = false) {
+  let box = $(id);
+
+  if (!box) {
+    const parent = id === "bookingMessage"
+      ? $("bookingForm")
+      : null;
+
+    if (!parent) return;
+
+    box = document.createElement("p");
+    box.id = id;
+    parent.appendChild(box);
+  }
+
+  box.textContent = text;
+  box.style.color = success ? "#16845c" : "#d93025";
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    const map = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
+// 5. HTML ESCAPE
 
-    return map[char];
-  });
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-function isAdmin(user) {
-  return !!user && user.uid === ADMIN_UID;
-}
+// 6. CUSTOMER REGISTRATION
 
-function bookingCode(id) {
-  return "CH" + id;
-}
+const registerForm = $("customerRegisterForm");
 
-// ==================================================
-// 3. HTML ELEMENTS
-// ==================================================
-
-const bookingForm = el("bookingForm");
-const bookingMessage = el("message");
-
-const customerRegisterForm = el("customerRegisterForm");
-const customerLoginForm = el("customerLoginForm");
-const customerAuthMessage = el("customerAuthMessage");
-const customerLogout = el("customerLogout");
-
-const adminLoginForm = el("adminLoginForm");
-const adminDashboard = el("adminDashboard");
-const adminLoginSection = document.querySelector(".admin-login");
-const loginMessage = el("loginMessage");
-const adminLogout = el("logoutButton");
-const adminBookings = el("adminBookings");
-
-const trackingForm = el("trackingForm");
-const trackingResult = el("trackingResult");
-
-const getLocationButton = el("getLocation");
-const locationMessage = el("locationMessage");
-
-const notificationList = el("notificationList");
-
-let customerBookingsList = el("customerBookingsList");
-let notificationUnsubscribe = null;
-
-// Create customer booking history area if missing.
-if (!customerBookingsList && el("customerAuth")) {
-  customerBookingsList = document.createElement("div");
-  customerBookingsList.id = "customerBookingsList";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "My Bookings";
-
-  customerBookingsList.appendChild(heading);
-  el("customerAuth").appendChild(customerBookingsList);
-}
-
-// ==================================================
-// 4. GPS LOCATION
-// ==================================================
-
-let currentLatitude = null;
-let currentLongitude = null;
-let currentAccuracy = null;
-
-if (getLocationButton) {
-  getLocationButton.addEventListener("click", function() {
-
-    if (!navigator.geolocation) {
-      message(
-        locationMessage,
-        "Your browser does not support location.",
-        "red"
-      );
-      return;
-    }
-
-    getLocationButton.disabled = true;
-
-    message(locationMessage, "Getting your location...");
-
-    navigator.geolocation.getCurrentPosition(
-      function(position) {
-
-        currentLatitude = position.coords.latitude;
-        currentLongitude = position.coords.longitude;
-        currentAccuracy = position.coords.accuracy;
-
-        message(
-          locationMessage,
-          "Location captured successfully. Accuracy: " +
-          Math.round(currentAccuracy) + " metres."
-        );
-
-        getLocationButton.disabled = false;
-      },
-
-      function(error) {
-
-        let errorText = "Unable to get location.";
-
-        if (error.code === 1) {
-          errorText = "Please allow location permission.";
-        } else if (error.code === 2) {
-          errorText = "Location unavailable. Try again.";
-        } else if (error.code === 3) {
-          errorText = "Location request timed out. Try again.";
-        }
-
-        message(locationMessage, errorText, "red");
-        getLocationButton.disabled = false;
-      },
-
-      {
-        enableHighAccuracy: true,
-        timeout: 30000,
-        maximumAge: 0
-      }
-    );
-  });
-}
-
-// ==================================================
-// 5. CUSTOMER REGISTRATION
-// ==================================================
-
-if (customerRegisterForm) {
-  customerRegisterForm.addEventListener("submit", async function(event) {
-
+if (registerForm) {
+  registerForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const name = el("customerName")?.value.trim();
-    const email = el("customerEmail")?.value.trim();
-    const password = el("customerPassword")?.value;
+    const name = $("customerName")?.value.trim();
+    const email = $("customerEmail")?.value.trim();
+    const password = $("customerPassword")?.value;
 
     if (!name || !email || !password) {
-      message(customerAuthMessage, "Please fill all fields.", "red");
-      return;
-    }
-
-    if (password.length < 6) {
-      message(
-        customerAuthMessage,
-        "Password must be at least 6 characters.",
-        "red"
-      );
+      alert("Please fill all fields.");
       return;
     }
 
     try {
-      message(customerAuthMessage, "Creating account...");
-
       const result = await auth.createUserWithEmailAndPassword(
         email,
         password
       );
 
-      await db.collection("customers").doc(result.user.uid).set({
-        name: name,
-        email: email,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      await db.collection("customers")
+        .doc(result.user.uid)
+        .set({
+          name: name,
+          email: result.user.email,
+          createdAt: serverTimestamp()
+        });
+
+      await result.user.updateProfile({
+        displayName: name
       });
 
-      message(
-        customerAuthMessage,
-        "Account created successfully!"
-      );
-
-      customerRegisterForm.reset();
+      registerForm.reset();
+      alert("Account created successfully!");
 
     } catch (error) {
-      console.error("Registration Error:", error);
-
-      message(
-        customerAuthMessage,
-        "Registration failed: " + error.message,
-        "red"
-      );
+      console.error(error);
+      alert("Registration failed: " + error.message);
     }
   });
 }
 
-// ==================================================
-// 6. CUSTOMER LOGIN
-// ==================================================
+// 7. CUSTOMER LOGIN
+
+const customerLoginForm = $("customerLoginForm");
 
 if (customerLoginForm) {
-  customerLoginForm.addEventListener("submit", async function(event) {
-
+  customerLoginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = el("loginEmail")?.value.trim();
-    const password = el("loginPassword")?.value;
+    const email = $("loginEmail")?.value.trim();
+    const password = $("loginPassword")?.value;
 
     try {
-      message(customerAuthMessage, "Logging in...");
-
       await auth.signInWithEmailAndPassword(email, password);
-
-      message(customerAuthMessage, "Login successful!");
-
       customerLoginForm.reset();
+      alert("Login successful!");
 
     } catch (error) {
-      console.error("Customer Login Error:", error);
-
-      message(
-        customerAuthMessage,
-        "Login failed: " + error.message,
-        "red"
-      );
+      alert("Login failed: " + error.message);
     }
   });
 }
 
-// ==================================================
-// 7. CUSTOMER LOGOUT
-// ==================================================
+// 8. CUSTOMER LOGOUT
 
-if (customerLogout) {
-  customerLogout.addEventListener("click", async function() {
-
+if ($("customerLogout")) {
+  $("customerLogout").addEventListener("click", async () => {
     try {
       await auth.signOut();
-      message(customerAuthMessage, "Logged out successfully.");
-
     } catch (error) {
-      console.error("Customer Logout Error:", error);
+      alert(error.message);
     }
   });
 }
 
-// ==================================================
-// 8. CUSTOMER BOOKING HISTORY
-// ==================================================
+// 9. BOOKING SUBMISSION
 
-async function showCustomerBookings(user) {
-
-  if (!customerBookingsList || !user) return;
-
-  customerBookingsList.innerHTML = "<p>Loading bookings...</p>";
-
-  try {
-    const snapshot = await db.collection("bookings")
-      .where("customerId", "==", user.uid)
-      .get();
-
-    if (snapshot.empty) {
-      customerBookingsList.innerHTML =
-        "<h3>My Bookings</h3><p>No bookings found.</p>";
-      return;
-    }
-
-    let html = "<h3>My Bookings</h3>";
-
-    snapshot.forEach(function(doc) {
-
-      const booking = doc.data();
-
-      html += `
-        <div class="customer-booking-card">
-          <h4>Booking ID: ${escapeHTML(bookingCode(doc.id))}</h4>
-          <p>Service: ${escapeHTML(booking.service)}</p>
-          <p>Date: ${escapeHTML(booking.date)}</p>
-          <p>Status: <strong>${escapeHTML(booking.status)}</strong></p>
-        </div>
-      `;
-    });
-
-    customerBookingsList.innerHTML = html;
-
-  } catch (error) {
-    console.error("Booking History Error:", error);
-
-    customerBookingsList.innerHTML =
-      "<p>Unable to load booking history.</p>";
-  }
-}
-
-// ==================================================
-// 9. CUSTOMER BOOKING SUBMISSION
-// ==================================================
+const bookingForm = $("bookingForm");
 
 if (bookingForm) {
-  bookingForm.addEventListener("submit", async function(event) {
-
+  bookingForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const user = auth.currentUser;
 
     if (!user) {
-      message(
-        bookingMessage,
-        "Please login before booking a service.",
-        "red"
-      );
+      message("bookingMessage", "Please login before booking.");
       return;
     }
 
-    if (isAdmin(user)) {
-      message(
-        bookingMessage,
-        "Admin account cannot create customer bookings.",
-        "red"
-      );
-      return;
-    }
-
-    const name = el("name")?.value.trim();
-    const phone = el("phone")?.value.trim();
-    const address = el("address")?.value.trim();
-    const service = el("service")?.value;
-    const date = el("date")?.value;
+    const name = bookingForm.elements.namedItem("name")?.value.trim();
+    const phone = bookingForm.elements.namedItem("phone")?.value.trim();
+    const address = bookingForm.elements.namedItem("address")?.value.trim();
+    const service = bookingForm.elements.namedItem("service")?.value;
+    const date = bookingForm.elements.namedItem("date")?.value;
 
     if (!name || !phone || !address || !service || !date) {
-      message(bookingMessage, "Please fill all fields.", "red");
+      message("bookingMessage", "Please fill all booking fields.");
       return;
-    }
-
-    const bookingData = {
-      customerId: user.uid,
-      name: name,
-      phone: phone,
-      address: address,
-      service: service,
-      date: date,
-      payment: "Cash",
-      status: "Pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    // GPS fields are added only when location is available.
-
-    if (
-      currentLatitude !== null &&
-      currentLongitude !== null
-    ) {
-      bookingData.latitude = currentLatitude;
-      bookingData.longitude = currentLongitude;
-
-      if (typeof currentAccuracy === "number") {
-        bookingData.locationAccuracy = currentAccuracy;
-      }
-
-      bookingData.mapsUrl =
-        "https://www.google.com/maps?q=" +
-        currentLatitude + "," + currentLongitude;
     }
 
     try {
-      message(bookingMessage, "Submitting your booking...");
+      const bookingId = "CH" + Date.now();
 
-      const docRef = await db.collection("bookings").add(bookingData);
+      await db.collection("bookings").doc(bookingId).set({
+        customerId: user.uid,
+        name,
+        phone,
+        address,
+        service,
+        date,
+        payment: "Cash",
+        status: "Pending",
+        createdAt: serverTimestamp()
+      });
 
       message(
-        bookingMessage,
-        "Booking successful! Your Booking ID: " +
-        bookingCode(docRef.id)
+        "bookingMessage",
+        "Booking successful! Your ID: " + bookingId,
+        true
       );
 
       bookingForm.reset();
 
-      currentLatitude = null;
-      currentLongitude = null;
-      currentAccuracy = null;
-
-      message(
-        locationMessage,
-        "Please share your current location."
-      );
-
-      await showCustomerBookings(user);
-
     } catch (error) {
-      console.error("Booking Error:", error);
-
-      message(
-        bookingMessage,
-        "Booking failed: " + error.message,
-        "red"
-      );
+      console.error(error);
+      message("bookingMessage", "Booking failed: " + error.message);
     }
   });
 }
 
-// ==================================================
-// 10. ADMIN LOGIN
-// ==================================================
+// 10. CUSTOMER BOOKING HISTORY
+
+function loadCustomerBookings(user) {
+  const parent = $("customerAuth");
+  if (!parent) return;
+
+  let list = $("customerBookingsList");
+
+  if (!list) {
+    list = document.createElement("div");
+    list.id = "customerBookingsList";
+    parent.appendChild(list);
+  }
+
+  if (customerListener) customerListener();
+
+  customerListener = db.collection("bookings")
+    .where("customerId", "==", user.uid)
+    .onSnapshot(snapshot => {
+
+      const bookings = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      bookings.sort((a, b) =>
+        (b.createdAt?.toMillis?.() || 0) -
+        (a.createdAt?.toMillis?.() || 0)
+      );
+
+      list.innerHTML = "<h3>My Bookings</h3>";
+
+      if (!bookings.length) {
+        list.innerHTML += "<p>No bookings yet.</p>";
+        return;
+      }
+
+      bookings.forEach(booking => {
+        list.innerHTML += `
+          <div class="booking-card">
+            <p><strong>ID:</strong> ${safe(booking.id)}</p>
+            <p><strong>Service:</strong> ${safe(booking.service)}</p>
+            <p><strong>Date:</strong> ${safe(booking.date)}</p>
+            <p><strong>Status:</strong> ${safe(booking.status)}</p>
+            <p><strong>Payment:</strong> ${safe(booking.payment)}</p>
+          </div>
+        `;
+      });
+
+    }, error => {
+      console.error("Customer bookings:", error);
+      list.textContent = "Unable to load bookings.";
+    });
+}
+
+// 11. CUSTOMER NOTIFICATIONS
+
+function loadNotifications(user) {
+  const list = $("notificationList");
+  if (!list) return;
+
+  if (notificationListener) notificationListener();
+
+  notificationListener = db.collection("bookings")
+    .where("customerId", "==", user.uid)
+    .onSnapshot(snapshot => {
+
+      list.innerHTML = "";
+
+      snapshot.docChanges().forEach(change => {
+        if (change.type === "modified") {
+          const booking = change.doc.data();
+
+          const item = document.createElement("p");
+          item.textContent =
+            "Booking " + change.doc.id +
+            " updated: " + booking.status;
+
+          list.appendChild(item);
+        }
+      });
+
+    }, error => console.error(error));
+}
+
+// 12. ADMIN LOGIN
+
+const adminLoginForm = $("adminLoginForm");
 
 if (adminLoginForm) {
-  adminLoginForm.addEventListener("submit", async function(event) {
-
+  adminLoginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = el("adminUsername")?.value.trim();
-    const password = el("adminPassword")?.value;
+    const email = $("adminUsername")?.value.trim();
+    const password = $("adminPassword")?.value;
 
     try {
-      message(loginMessage, "Admin login in progress...");
-
       const result = await auth.signInWithEmailAndPassword(
         email,
         password
@@ -459,212 +314,178 @@ if (adminLoginForm) {
 
       if (result.user.uid !== ADMIN_UID) {
         await auth.signOut();
-
-        message(
-          loginMessage,
-          "Access denied. Not an authorized admin.",
-          "red"
-        );
-
+        alert("Access denied. Admin only.");
         return;
       }
 
-      message(loginMessage, "Admin login successful!");
-
       adminLoginForm.reset();
+      alert("Admin login successful!");
 
     } catch (error) {
-      console.error("Admin Login Error:", error);
-
-      message(
-        loginMessage,
-        "Login failed: " + error.message,
-        "red"
-      );
+      alert("Admin login failed: " + error.message);
     }
   });
 }
 
-// ==================================================
-// 11. ADMIN LOGOUT
-// ==================================================
+// 13. ADMIN LOGOUT
 
-if (adminLogout) {
-  adminLogout.addEventListener("click", async function() {
-
+if ($("logoutButton")) {
+  $("logoutButton").addEventListener("click", async () => {
     try {
       await auth.signOut();
-      message(loginMessage, "Admin logged out.");
-
     } catch (error) {
-      console.error("Admin Logout Error:", error);
+      alert(error.message);
     }
   });
 }
 
-// ==================================================
-// 12. ADMIN BOOKINGS
-// ==================================================
+// 14. ADMIN DASHBOARD
 
-async function showAdminBookings() {
+function loadAdminBookings() {
+  const list = $("adminBookings");
+  if (!list) return;
 
-  if (!adminBookings) return;
+  if (bookingListener) bookingListener();
 
-  if (!isAdmin(auth.currentUser)) {
-    adminBookings.innerHTML = "<p>Access denied.</p>";
+  bookingListener = db.collection("bookings")
+    .onSnapshot(snapshot => {
+
+      const bookings = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      bookings.sort((a, b) =>
+        (b.createdAt?.toMillis?.() || 0) -
+        (a.createdAt?.toMillis?.() || 0)
+      );
+
+      updateAnalytics(bookings);
+
+      list.innerHTML = "";
+
+      if (!bookings.length) {
+        list.innerHTML = "<p>No bookings found.</p>";
+        return;
+      }
+
+      bookings.forEach(booking => {
+        const buttons = STATUSES.map(status => `
+          <button
+            type="button"
+            onclick="updateBookingStatus('${safe(booking.id)}','${status}')"
+            ${booking.status === status ? "disabled" : ""}
+          >${status}</button>
+        `).join("");
+
+        list.innerHTML += `
+          <div class="booking-card">
+            <h3>${safe(booking.service)}</h3>
+            <p><strong>ID:</strong> ${safe(booking.id)}</p>
+            <p><strong>Name:</strong> ${safe(booking.name)}</p>
+            <p><strong>Phone:</strong> ${safe(booking.phone)}</p>
+            <p><strong>Address:</strong> ${safe(booking.address)}</p>
+            <p><strong>Date:</strong> ${safe(booking.date)}</p>
+            <p><strong>Payment:</strong> ${safe(booking.payment)}</p>
+            <p><strong>Status:</strong> ${safe(booking.status)}</p>
+            <div class="booking-actions">${buttons}</div>
+          </div>
+        `;
+      });
+
+    }, error => {
+      console.error("Admin dashboard:", error);
+      list.textContent = "Unable to load bookings: " + error.message;
+    });
+}
+
+// 15. UPDATE BOOKING STATUS
+
+window.updateBookingStatus = async function(bookingId, status) {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    alert("Admin access required.");
     return;
   }
 
-  adminBookings.innerHTML = "<p>Loading bookings...</p>";
+  if (!STATUSES.includes(status)) {
+    alert("Invalid status.");
+    return;
+  }
 
   try {
-    const snapshot = await db.collection("bookings").get();
+    await db.collection("bookings")
+      .doc(bookingId)
+      .update({ status });
 
-    if (snapshot.empty) {
-      adminBookings.innerHTML = "<p>No bookings found.</p>";
-      return;
-    }
-
-    let html = "";
-
-    snapshot.forEach(function(doc) {
-
-      const booking = doc.data();
-      const id = doc.id;
-
-      const mapLink = booking.mapsUrl
-        ? `<p>Location: <a href="${escapeHTML(booking.mapsUrl)}" target="_blank" rel="noopener">View on Google Maps</a></p>`
-        : "<p>Location: Not shared</p>";
-
-      const accuracy = typeof booking.locationAccuracy === "number"
-        ? `<p>Location accuracy: ${Math.round(booking.locationAccuracy)} metres</p>`
-        : "";
-
-      html += `
-        <div class="admin-booking-card">
-
-          <h3>Booking ID: ${escapeHTML(bookingCode(id))}</h3>
-
-          <p>Name: ${escapeHTML(booking.name)}</p>
-          <p>Phone: ${escapeHTML(booking.phone)}</p>
-          <p>Address: ${escapeHTML(booking.address)}</p>
-          <p>Service: ${escapeHTML(booking.service)}</p>
-          <p>Date: ${escapeHTML(booking.date)}</p>
-          <p>Payment: ${escapeHTML(booking.payment)}</p>
-          <p>Status: <strong>${escapeHTML(booking.status)}</strong></p>
-
-          ${mapLink}
-          ${accuracy}
-
-          <div class="admin-status-buttons">
-
-            ${BOOKING_STATUSES.map(function(status) {
-              return `
-                <button
-                  type="button"
-                  class="booking-status-button"
-                  data-booking-id="${escapeHTML(id)}"
-                  data-status="${escapeHTML(status)}"
-                >
-                  ${escapeHTML(status)}
-                </button>
-              `;
-            }).join("")}
-
-          </div>
-        </div>
-      `;
-    });
-
-    adminBookings.innerHTML = html;
+    alert("Booking status updated: " + status);
 
   } catch (error) {
-    console.error("Admin Bookings Error:", error);
-
-    adminBookings.innerHTML =
-      "<p>Unable to load bookings: " +
-      escapeHTML(error.message) +
-      "</p>";
+    console.error(error);
+    alert("Update failed: " + error.message);
   }
-}
+};
 
-// ==================================================
-// 13. ADMIN STATUS UPDATE
-// ==================================================
+// 16. ANALYTICS
 
-if (adminBookings) {
-  adminBookings.addEventListener("click", async function(event) {
+function updateAnalytics(bookings) {
+  const count = status =>
+    bookings.filter(item => item.status === status).length;
 
-    const button = event.target.closest(".booking-status-button");
+  const values = {
+    totalBookings: bookings.length,
+    pendingBookings: count("Pending"),
+    acceptedBookings: count("Accepted"),
+    onTheWayBookings: count("On the Way"),
+    completedBookings: count("Completed"),
+    rejectedBookings: count("Rejected")
+  };
 
-    if (!button) return;
-
-    if (!isAdmin(auth.currentUser)) {
-      alert("Access denied.");
-      return;
-    }
-
-    const id = button.dataset.bookingId;
-    const status = button.dataset.status;
-
-    if (!BOOKING_STATUSES.includes(status)) {
-      alert("Invalid status.");
-      return;
-    }
-
-    try {
-      button.disabled = true;
-
-      await db.collection("bookings")
-        .doc(id)
-        .update({
-          status: status
-        });
-
-      await showAdminBookings();
-      await loadAdminAnalytics();
-
-    } catch (error) {
-      console.error("Status Update Error:", error);
-
-      alert("Status update failed: " + error.message);
-      button.disabled = false;
-    }
+  Object.entries(values).forEach(([id, value]) => {
+    if ($(id)) $(id).textContent = value;
   });
 }
 
-// ==================================================
-// 14. BOOKING TRACKING
-// ==================================================
+// 17. TOTAL CUSTOMERS
+
+async function loadTotalCustomers() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  try {
+    const snapshot = await db.collection("customers").get();
+
+    if ($("totalCustomers")) {
+      $("totalCustomers").textContent = snapshot.size;
+    }
+
+  } catch (error) {
+    console.error("Total customers:", error);
+
+    if ($("totalCustomers")) {
+      $("totalCustomers").textContent = "—";
+    }
+  }
+}
+
+// 18. BOOKING TRACKING
+
+const trackingForm = $("trackingForm");
 
 if (trackingForm) {
-  trackingForm.addEventListener("submit", async function(event) {
-
+  trackingForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const bookingId = el("trackingBookingId")?.value.trim();
+    const id = $("trackingBookingId")?.value.trim();
+    const result = $("trackingResult");
 
-    if (!bookingId || !bookingId.startsWith("CH")) {
-      message(trackingResult, "Enter a valid Booking ID.", "red");
-      return;
-    }
+    if (!id || !result) return;
 
-    const docId = bookingId.substring(2);
-
-    if (!docId) {
-      message(trackingResult, "Invalid Booking ID.", "red");
-      return;
-    }
+    result.textContent = "Checking...";
 
     try {
-      trackingResult.innerHTML = "<p>Checking booking...</p>";
-
-      const doc = await db.collection("bookings")
-        .doc(docId)
-        .get();
+      const doc = await db.collection("bookings").doc(id).get();
 
       if (!doc.exists) {
-        trackingResult.innerHTML = "<p>Booking not found.</p>";
+        result.textContent = "Booking not found.";
         return;
       }
 
@@ -673,439 +494,138 @@ if (trackingForm) {
 
       if (
         !user ||
-        (!isAdmin(user) && booking.customerId !== user.uid)
+        (user.uid !== ADMIN_UID && booking.customerId !== user.uid)
       ) {
-        trackingResult.innerHTML =
-          "<p>Please login with the account used for this booking.</p>";
+        result.textContent = "Please login with the booking account.";
         return;
       }
 
-      const steps = [
-        "Pending",
-        "Accepted",
-        "On the Way",
-        "Completed"
-      ];
-
-      let progressHTML = "";
-
-      if (booking.status === "Rejected") {
-        progressHTML = "<p><strong>Booking Rejected</strong></p>";
-      } else {
-        progressHTML = "<ol>";
-
-        steps.forEach(function(step) {
-
-          const active =
-            steps.indexOf(step) <= steps.indexOf(booking.status);
-
-          progressHTML += `
-            <li style="color:${active ? "green" : "gray"}">
-              ${escapeHTML(step)} ${active ? "✓" : ""}
-            </li>
-          `;
-        });
-
-        progressHTML += "</ol>";
-      }
-
-      trackingResult.innerHTML = `
-        <div class="tracking-card">
-          <h3>Booking Details</h3>
-          <p>Booking ID: ${escapeHTML(bookingId)}</p>
-          <p>Service: ${escapeHTML(booking.service)}</p>
-          <p>Date: ${escapeHTML(booking.date)}</p>
-          <p>Current Status: <strong>${escapeHTML(booking.status)}</strong></p>
-          ${progressHTML}
+      result.innerHTML = `
+        <div class="booking-card">
+          <p><strong>ID:</strong> ${safe(doc.id)}</p>
+          <p><strong>Service:</strong> ${safe(booking.service)}</p>
+          <p><strong>Date:</strong> ${safe(booking.date)}</p>
+          <p><strong>Status:</strong> ${safe(booking.status)}</p>
         </div>
       `;
 
     } catch (error) {
-      console.error("Tracking Error:", error);
-
-      trackingResult.innerHTML =
-        "<p>Unable to check booking: " +
-        escapeHTML(error.message) +
-        "</p>";
+      result.textContent = "Tracking failed: " + error.message;
     }
   });
 }
 
-// ==================================================
-// 15. CUSTOMER LIVE NOTIFICATIONS
-// ==================================================
+// 19. AUTH STATE
 
-function stopCustomerNotifications() {
-  if (notificationUnsubscribe) {
-    notificationUnsubscribe();
-    notificationUnsubscribe = null;
+auth.onAuthStateChanged(async user => {
+
+  const isAdmin = user && user.uid === ADMIN_UID;
+  const isCustomer = user && !isAdmin;
+
+  if (bookingListener) {
+    bookingListener();
+    bookingListener = null;
   }
-}
 
-function startCustomerNotifications(user) {
-
-  stopCustomerNotifications();
-
-  if (!notificationList || !user || isAdmin(user)) return;
-
-  notificationList.innerHTML = "<p>Loading notifications...</p>";
-
-  notificationUnsubscribe = db.collection("bookings")
-    .where("customerId", "==", user.uid)
-    .onSnapshot(function(snapshot) {
-
-      if (snapshot.empty) {
-        notificationList.innerHTML =
-          "<p>No booking notifications yet.</p>";
-        return;
-      }
-
-      let html = "";
-
-      snapshot.forEach(function(doc) {
-
-        const booking = doc.data();
-
-        html += `
-          <div class="notification-card">
-            <p>Booking: ${escapeHTML(bookingCode(doc.id))}</p>
-            <p>Service: ${escapeHTML(booking.service)}</p>
-            <p>Status: <strong>${escapeHTML(booking.status)}</strong></p>
-          </div>
-        `;
-      });
-
-      notificationList.innerHTML = html;
-
-    }, function(error) {
-
-      console.error("Notification Error:", error);
-
-      notificationList.innerHTML =
-        "<p>Unable to load notifications.</p>";
-    });
-}
-
-// ==================================================
-// 16. ADMIN ANALYTICS - NO FIRESTORE RULE CHANGE
-// ==================================================
-
-let analyticsResults = document.getElementById("analyticsResults");
-let activeAnalyticsFilter = "All";
-
-// Create result area
-if (!analyticsResults && adminDashboard) {
-  analyticsResults = document.createElement("div");
-  analyticsResults.id = "analyticsResults";
-  analyticsResults.style.marginTop = "20px";
-  analyticsResults.style.padding = "15px";
-  analyticsResults.style.background = "#f5f8f6";
-  analyticsResults.style.borderRadius = "12px";
-  analyticsResults.style.display = "none";
-  adminDashboard.appendChild(analyticsResults);
-}
-
-// Make analytics cards clickable
-const analyticsOptions = {
-  totalBookings: "All",
-  pendingBookings: "Pending",
-  acceptedBookings: "Accepted",
-  onTheWayBookings: "On the Way",
-  completedBookings: "Completed",
-  rejectedBookings: "Rejected"
-};
-
-Object.keys(analyticsOptions).forEach(function(id) {
-  const number = el(id);
-  if (!number) return;
-
-  const card = number.closest(".analytics-card") || number.parentElement;
-  if (!card || card.dataset.analyticsReady === "yes") return;
-
-  card.dataset.analyticsReady = "yes";
-  card.style.cursor = "pointer";
-
-  card.addEventListener("click", function() {
-    showAnalyticsList(analyticsOptions[id]);
-  });
-});
-
-// Analytics numbers
-async function loadAdminAnalytics() {
-
-  if (!isAdmin(auth.currentUser)) return;
-
-  try {
-    const snapshot = await db.collection("bookings").get();
-
-    let total = 0;
-    let pending = 0;
-    let accepted = 0;
-    let onTheWay = 0;
-    let completed = 0;
-    let rejected = 0;
-
-    snapshot.forEach(function(doc) {
-      const status = doc.data().status;
-      total++;
-
-      if (status === "Pending") pending++;
-      if (status === "Accepted") accepted++;
-      if (status === "On the Way") onTheWay++;
-      if (status === "Completed") completed++;
-      if (status === "Rejected") rejected++;
-    });
-
-    if (el("totalBookings")) el("totalBookings").textContent = total;
-    if (el("pendingBookings")) el("pendingBookings").textContent = pending;
-    if (el("acceptedBookings")) el("acceptedBookings").textContent = accepted;
-    if (el("onTheWayBookings")) el("onTheWayBookings").textContent = onTheWay;
-    if (el("completedBookings")) el("completedBookings").textContent = completed;
-    if (el("rejectedBookings")) el("rejectedBookings").textContent = rejected;
-
-  } catch (error) {
-    console.error("Analytics Error:", error);
+  if (customerListener) {
+    customerListener();
+    customerListener = null;
   }
-}
 
-// Show filtered booking list
-async function showAnalyticsList(filter) {
-
-  if (!isAdmin(auth.currentUser) || !analyticsResults) return;
-
-  activeAnalyticsFilter = filter;
-  analyticsResults.style.display = "block";
-  analyticsResults.innerHTML = "<p>Loading bookings...</p>";
-
-  try {
-    const snapshot = await db.collection("bookings").get();
-
-    let html = `
-      <h3>${escapeHTML(filter)} Bookings</h3>
-      <button type="button" id="closeAnalyticsList">Close List</button>
-    `;
-
-    let count = 0;
-
-    snapshot.forEach(function(doc) {
-
-      const booking = doc.data();
-
-      if (filter !== "All" && booking.status !== filter) return;
-
-      count++;
-
-      html += `
-        <div class="admin-booking-card">
-          <h3>Booking ID: ${escapeHTML(bookingCode(doc.id))}</h3>
-          <p>Name: ${escapeHTML(booking.name)}</p>
-          <p>Phone: ${escapeHTML(booking.phone)}</p>
-          <p>Address: ${escapeHTML(booking.address)}</p>
-          <p>Service: ${escapeHTML(booking.service)}</p>
-          <p>Date: ${escapeHTML(booking.date)}</p>
-          <p>Payment: ${escapeHTML(booking.payment)}</p>
-          <p>Status: <strong>${escapeHTML(booking.status)}</strong></p>
-
-          <div class="admin-status-buttons">
-            ${BOOKING_STATUSES.map(function(status) {
-              return `
-                <button
-                  type="button"
-                  class="analytics-status-button"
-                  data-booking-id="${escapeHTML(doc.id)}"
-                  data-status="${escapeHTML(status)}"
-                >${escapeHTML(status)}</button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-    });
-
-    if (count === 0) {
-      html += "<p>No bookings found.</p>";
-    }
-
-    analyticsResults.innerHTML = html;
-
-  } catch (error) {
-    console.error("Analytics List Error:", error);
-    analyticsResults.innerHTML =
-      "<p>Unable to load bookings: " + escapeHTML(error.message) + "</p>";
+  if (notificationListener) {
+    notificationListener();
+    notificationListener = null;
   }
-}
 
-// Close list and update booking status
-if (analyticsResults) {
+  const adminSection = adminLoginForm
+    ? adminLoginForm.closest(".admin-login-container")
+    : null;
 
-  analyticsResults.addEventListener("click", async function(event) {
+  if (isAdmin) {
 
-    if (event.target.id === "closeAnalyticsList") {
-      analyticsResults.style.display = "none";
-      return;
+    if (adminSection) adminSection.style.display = "none";
+    if ($("adminDashboard")) $("adminDashboard").style.display = "block";
+
+    if ($("customerRegisterForm")) {
+      $("customerRegisterForm").style.display = "none";
     }
 
-    const button = event.target.closest(".analytics-status-button");
-    if (!button) return;
-
-    if (!isAdmin(auth.currentUser)) {
-      alert("Access denied.");
-      return;
+    if ($("customerLoginForm")) {
+      $("customerLoginForm").style.display = "none";
     }
 
-    const id = button.dataset.bookingId;
-    const status = button.dataset.status;
-
-    if (!BOOKING_STATUSES.includes(status)) return;
-
-    try {
-      button.disabled = true;
-
-      await db.collection("bookings").doc(id).update({
-        status: status
-      });
-
-      await loadAdminAnalytics();
-      await showAnalyticsList(activeAnalyticsFilter);
-      await showAdminBookings();
-
-    } catch (error) {
-      console.error("Status Update Error:", error);
-      alert("Status update failed: " + error.message);
-      button.disabled = false;
-    }
-  });
-}
-
-// ==================================================
-// 17. AUTHENTICATION STATE
-// ==================================================
-
-auth.onAuthStateChanged(async function(user) {
-
-  stopCustomerNotifications();
-
-  if (user && isAdmin(user)) {
-
-    // ADMIN LOGGED IN
-
-    if (adminLoginSection) {
-      adminLoginSection.style.display = "none";
+    if ($("customerLogout")) {
+      $("customerLogout").hidden = true;
+      $("customerLogout").style.display = "none";
     }
 
-    if (adminDashboard) {
-      adminDashboard.style.display = "block";
+    loadAdminBookings();
+    loadTotalCustomers();
+
+  } else if (isCustomer) {
+
+    if (adminSection) adminSection.style.display = "none";
+    if ($("adminDashboard")) $("adminDashboard").style.display = "none";
+
+    if ($("customerRegisterForm")) {
+      $("customerRegisterForm").style.display = "none";
     }
 
-    if (customerRegisterForm) {
-      customerRegisterForm.style.display = "none";
+    if ($("customerLoginForm")) {
+      $("customerLoginForm").style.display = "none";
     }
 
-    if (customerLoginForm) {
-      customerLoginForm.style.display = "none";
+    if ($("customerLogout")) {
+      $("customerLogout").hidden = false;
+      $("customerLogout").style.display = "block";
     }
 
-    if (customerLogout) {
-      customerLogout.hidden = true;
-    }
-
-    if (customerBookingsList) {
-      customerBookingsList.style.display = "none";
-    }
-
-    if (bookingForm) {
-      bookingForm.style.display = "none";
-    }
-
-    await showAdminBookings();
-    await loadAdminAnalytics();
-
-    message(loginMessage, "Welcome, Admin!");
-
-  } else if (user) {
-
-    // CUSTOMER LOGGED IN
-
-    if (adminLoginSection) {
-      adminLoginSection.style.display = "none";
-    }
-
-    if (adminDashboard) {
-      adminDashboard.style.display = "none";
-    }
-
-    if (customerRegisterForm) {
-      customerRegisterForm.style.display = "none";
-    }
-
-    if (customerLoginForm) {
-      customerLoginForm.style.display = "none";
-    }
-
-    if (customerLogout) {
-      customerLogout.hidden = false;
-    }
-
-    if (customerBookingsList) {
-      customerBookingsList.style.display = "block";
-    }
-
-    if (bookingForm) {
-      bookingForm.style.display = "";
-    }
-
-    if (customerAuthMessage) {
-      message(customerAuthMessage, "You are logged in.");
-    }
-
-    await showCustomerBookings(user);
-    startCustomerNotifications(user);
+    loadCustomerBookings(user);
+    loadNotifications(user);
 
   } else {
 
-    // LOGGED OUT
+    if (adminSection) adminSection.style.display = "";
+    if ($("adminDashboard")) $("adminDashboard").style.display = "none";
 
-    if (adminLoginSection) {
-      adminLoginSection.style.display = "";
+    if ($("customerRegisterForm")) {
+      $("customerRegisterForm").style.display = "";
     }
 
-    if (adminDashboard) {
-      adminDashboard.style.display = "none";
+    if ($("customerLoginForm")) {
+      $("customerLoginForm").style.display = "";
     }
 
-    if (customerRegisterForm) {
-      customerRegisterForm.style.display = "";
-    }
-
-    if (customerLoginForm) {
-      customerLoginForm.style.display = "";
-    }
-
-    if (customerLogout) {
-      customerLogout.hidden = true;
-    }
-
-    if (customerBookingsList) {
-      customerBookingsList.style.display = "none";
-    }
-
-    if (bookingForm) {
-      bookingForm.style.display = "";
-    }
-
-    if (notificationList) {
-      notificationList.innerHTML =
-        "<p>Please login to see notifications.</p>";
-    }
-
-    if (customerAuthMessage) {
-      message(customerAuthMessage, "");
+    if ($("customerLogout")) {
+      $("customerLogout").hidden = true;
+      $("customerLogout").style.display = "none";
     }
   }
 });
 
-// ==================================================
-// 18. SCRIPT READY
-// ==================================================
+// 20. SERVICE SELECTION
 
-console.log("Clenora Firebase Script Loaded Successfully.");
+window.selectService = function(name) {
+  const select = $("service");
+
+  if (select) select.value = name;
+
+  $("booking")?.scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+// 21. SERVICE SEARCH
+
+window.searchServices = function() {
+  const value = $("serviceSearch")?.value.toLowerCase().trim();
+
+  document.querySelectorAll(".service-card").forEach(card => {
+    card.style.display =
+      !value || card.textContent.toLowerCase().includes(value)
+        ? ""
+        : "none";
+  });
+};
+
+console.log("Clenora Firebase loaded successfully.");
