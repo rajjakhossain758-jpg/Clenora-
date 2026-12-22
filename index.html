@@ -6,772 +6,534 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Clenora | Professional Home Cleaning Services Bengaluru</title>
+  <meta name="description" content="Book professional home cleaning services in Bengaluru with Clenora. Home deep cleaning, sofa cleaning, kitchen cleaning and more.">
 
-  <meta name="description" content="Book professional home cleaning services in Bengaluru with Clenora. Home deep cleaning, sofa cleaning, bathroom cleaning and kitchen cleaning.">
+  <link rel="stylesheet" href="style.css">
 
-  <meta name="theme-color" content="#16845c">
+  <style>
+    * { box-sizing: border-box; }
 
-  <link rel="stylesheet" href="./style.css">
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #18332b;
+      background: #fff;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #16845c;
+      font-size: 30px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #18332b;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+
+    button, .main-btn {
+      background: #16845c;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .hero {
+      background: #eaf8f1;
+      padding: 65px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin: 15px 0;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #52645c;
+    }
+
+    .hero-search {
+      display: flex;
+      max-width: 500px;
+      margin: 25px auto 0;
+      gap: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5ded9;
+      border-radius: 7px;
+      font-size: 15px;
+      margin: 7px 0;
+    }
+
+    section {
+      padding: 55px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid #e5eee9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    .service-image {
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      background: #eaf8f1;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .service-info {
+      padding: 18px;
+    }
+
+    .service-info h3 {
+      margin: 0 0 8px;
+    }
+
+    .service-info p {
+      color: #66756e;
+      margin: 0 0 15px;
+    }
+
+    .about-box {
+      background: #f3faf6;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .form-box {
+      max-width: 650px;
+      margin: auto;
+      padding: 25px;
+      border: 1px solid #e2ebe6;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+    .form-box h2 {
+      text-align: center;
+    }
+
+    .form-box button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .admin-dashboard {
+      padding: 25px;
+      background: #f5faf7;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #18332b;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media(max-width: 750px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 { font-size: 32px; }
+
+      nav {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-search {
+        flex-direction: column;
+      }
+
+      .navbar {
+        justify-content: center;
+      }
+
+      .service-image {
+        height: 220px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="main-header">
-    <div class="header-container">
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#">Clenora</a>
 
-      <a href="#home" class="logo">
-        <span class="logo-icon">C</span>
-        <span>Clenora</span>
-      </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-      <div class="location-box">
-        <span>📍</span>
-        <div>
-          <small>Service Location</small>
-          <strong>Bengaluru</strong>
-        </div>
-      </div>
+    <a href="#booking" class="main-btn">Book Now</a>
+  </div>
+</header>
 
-      <nav class="main-nav">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<main>
 
-      <div class="header-actions">
-        <a href="#customerAuth" class="login-link">Login</a>
-        <a href="#booking" class="header-book-btn">Book Now</a>
-      </div>
+<section class="hero" id="home">
+  <div class="container">
+    <p><strong>WELCOME TO CLENORA</strong></p>
+    <h1>Your Home Deserves<br>Professional Care</h1>
+    <p>Trusted Home Cleaning Services in Bengaluru.</p>
 
+    <div class="hero-search">
+      <input id="serviceSearch" type="text"
+        placeholder="Search cleaning service...">
+      <button type="button" onclick="searchServices()">Search</button>
     </div>
-  </header>
+  </div>
+</section>
 
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-
-    <div class="hero-content">
-
-      <span class="hero-tag">WELCOME TO CLENORA</span>
-
-      <h1>
-        Professional Home Cleaning.
-        <span>Made Simple.</span>
-      </h1>
-
-      <p>
-        Give your home the care it deserves.
-        Book trusted home cleaning services in Bengaluru.
-      </p>
-
-      <div class="hero-search">
-
-        <input
-          type="text"
-          id="serviceSearch"
-          placeholder="Search for a cleaning service..."
-        >
-
-        <button type="button" onclick="searchServices()">
-          Search
-        </button>
-
-      </div>
-
-      <a href="#services" class="hero-button">
-        Explore Services
-      </a>
-
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Cleaning Services</h2>
+      <p>Professional care for every corner of your home.</p>
     </div>
 
-  </section>
+    <div class="services-grid" id="servicesGrid">
 
-
-  <!-- SERVICES -->
-  <section class="services-section" id="services">
-
-    <div class="section-heading">
-
-      <span>OUR SERVICES</span>
-
-      <h2>Cleaning services for every home</h2>
-
-      <p>Choose the service that your home needs.</p>
-
-    </div>
-
-
-    <div class="services-grid">
-
-
-      <!-- FULL HOME CLEANING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80"
-            alt="Full Home Cleaning"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80"
+            alt="Full Home Cleaning" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Full Home Cleaning</h3>
-
-          <p>
-            Complete home cleaning for apartments and houses.
-          </p>
-
-          <strong>Starting Price: Depends on BHK</strong>
-
-          <a href="#booking" onclick="selectService('Home Cleaning')">
-            View Details →
-          </a>
-
+          <p>Complete home cleaning service.</p>
+          <button onclick="selectService('Home Cleaning')">Book Service</button>
         </div>
-
       </div>
 
-
-      <!-- DEEP CLEANING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80"
-            alt="Home Deep Cleaning"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80"
+            alt="Home Deep Cleaning" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Home Deep Cleaning</h3>
-
-          <p>
-            Detailed cleaning of rooms, kitchen, bathroom and balcony.
-          </p>
-
-          <strong>Starting Price: Depends on BHK</strong>
-
-          <a href="#booking" onclick="selectService('Deep Cleaning')">
-            View Details →
-          </a>
-
+          <p>Detailed cleaning for your home.</p>
+          <button onclick="selectService('Deep Cleaning')">Book Service</button>
         </div>
-
       </div>
 
-
-      <!-- SOFA CLEANING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80"
-            alt="Sofa Cleaning"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80"
+            alt="Sofa Cleaning" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Sofa Cleaning</h3>
-
-          <p>
-            Professional sofa cleaning and stain removal.
-          </p>
-
-          <strong>Starting Price: Coming Soon</strong>
-
-          <a href="#booking" onclick="selectService('Sofa Cleaning')">
-            Book Now →
-          </a>
-
+          <p>Fresh and clean sofas.</p>
+          <button onclick="selectService('Sofa Cleaning')">Book Service</button>
         </div>
-
       </div>
 
-
-      <!-- BATHROOM CLEANING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80"
-            alt="Bathroom Cleaning"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80"
+            alt="Bathroom Cleaning" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Bathroom Cleaning</h3>
-
-          <p>
-            Detailed bathroom cleaning and stain removal.
-          </p>
-
-          <strong>Starting Price: Coming Soon</strong>
-
-          <a href="#booking" onclick="selectService('Bathroom Cleaning')">
-            Book Now →
-          </a>
-
+          <p>Hygienic bathroom cleaning.</p>
+          <button onclick="selectService('Bathroom Cleaning')">Book Service</button>
         </div>
-
       </div>
 
-
-      <!-- KITCHEN CLEANING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80"
-            alt="Kitchen Cleaning"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80"
+            alt="Kitchen Cleaning" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Kitchen Cleaning</h3>
-
-          <p>
-            Deep cleaning for kitchen surfaces and cabinets.
-          </p>
-
-          <strong>Starting Price: Coming Soon</strong>
-
-          <a href="#booking" onclick="selectService('Kitchen Cleaning')">
-            Book Now →
-          </a>
-
+          <p>Clean and fresh kitchen spaces.</p>
+          <button onclick="selectService('Kitchen Cleaning')">Book Service</button>
         </div>
-
       </div>
 
-
-      <!-- MARBLE POLISHING -->
       <div class="service-card">
-
         <div class="service-image">
-          <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
-            alt="Marble Polishing"
-            loading="lazy"
-          >
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+            alt="Marble Polishing" loading="lazy">
         </div>
-
         <div class="service-info">
-
           <h3>Marble Polishing</h3>
-
-          <p>
-            Professional care for marble floors and surfaces.
-          </p>
-
-          <strong>Starting Price: Coming Soon</strong>
-
-          <a href="#booking" onclick="selectService('Marble Polishing')">
-            Book Now →
-          </a>
-
+          <p>Professional floor care service.</p>
+          <button onclick="selectService('Marble Polishing')">Book Service</button>
         </div>
-
-      </div>
-
-
-    </div>
-
-  </section>
-
-
-  <!-- WHY CHOOSE US -->
-  <section class="why-section" id="about">
-
-    <div class="section-heading">
-
-      <span>WHY CLENORA</span>
-
-      <h2>Why choose Clenora?</h2>
-
-      <p>We make home cleaning simple and convenient.</p>
-
-    </div>
-
-
-    <div class="features-grid">
-
-      <div class="feature-card">
-        <div>🧹</div>
-        <h3>Professional Cleaning</h3>
-        <p>Careful cleaning for your home.</p>
-      </div>
-
-      <div class="feature-card">
-        <div>📅</div>
-        <h3>Easy Booking</h3>
-        <p>Book your service online with ease.</p>
-      </div>
-
-      <div class="feature-card">
-        <div>🏡</div>
-        <h3>Home Care</h3>
-        <p>Cleaning solutions for different home needs.</p>
-      </div>
-
-      <div class="feature-card">
-        <div>📞</div>
-        <h3>Customer Support</h3>
-        <p>Contact us for booking assistance.</p>
       </div>
 
     </div>
+  </div>
+</section>
 
-  </section>
-
-
-  <!-- BOOKING -->
-  <section class="booking-section" id="booking">
-
-    <div class="section-heading">
-
-      <span>BOOK A SERVICE</span>
-
-      <h2>Book your cleaning service</h2>
-
-      <p>Fill in your details to request a booking.</p>
-
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose Clenora?</h2>
     </div>
+    <div class="about-box">
+      <h3>Your Trusted Home Cleaning Partner</h3>
+      <p>Clenora helps you keep your home clean, fresh and comfortable.
+        We focus on professional service and customer satisfaction in Bengaluru.</p>
+    </div>
+  </div>
+</section>
 
-
-    <div class="booking-container">
+<section id="booking">
+  <div class="container">
+    <div class="form-box">
+      <h2>Book Your Cleaning Service</h2>
 
       <form id="bookingForm">
+        <input id="name" name="name" type="text"
+          placeholder="Your Full Name" required>
 
-        <label for="name">Full Name</label>
+        <input id="phone" name="phone" type="tel"
+          placeholder="Phone Number" required>
 
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          placeholder="Enter your name"
-        >
-
-
-        <label for="phone">Phone Number</label>
-
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          required
-          placeholder="Enter phone number"
-        >
-
-
-        <label for="address">Full Address</label>
-
-        <textarea
-          id="address"
-          name="address"
-          required
-          placeholder="Enter your full address"
-        ></textarea>
-
-
-        <label for="service">Select Service</label>
+        <textarea id="address" name="address"
+          placeholder="Full Address" required></textarea>
 
         <select id="service" name="service" required>
-
-          <option value="">Choose a service</option>
-
-          <option value="Home Cleaning">Home Cleaning</option>
-
-          <option value="Deep Cleaning">Deep Cleaning</option>
-
+          <option value="">Select Service</option>
+          <option value="Home Cleaning">Full Home Cleaning</option>
+          <option value="Deep Cleaning">Home Deep Cleaning</option>
           <option value="Sofa Cleaning">Sofa Cleaning</option>
-
           <option value="Bathroom Cleaning">Bathroom Cleaning</option>
-
           <option value="Kitchen Cleaning">Kitchen Cleaning</option>
-
           <option value="Marble Polishing">Marble Polishing</option>
-
         </select>
 
+        <label for="date">Preferred Booking Date</label>
+        <input id="date" name="date" type="date" required>
 
-        <label for="date">Preferred Date</label>
+        <textarea id="message" name="message"
+          placeholder="Additional details (optional)"></textarea>
 
-        <input
-          type="date"
-          id="date"
-          name="date"
-          required
-        >
-
-
-        <label for="message">Additional Details (Optional)</label>
-
-        <textarea
-          id="message"
-          placeholder="Any special instructions?"
-        ></textarea>
-
-
-        <button type="submit" class="submit-button">
-          Submit Booking
-        </button>
-
+        <button type="submit">Submit Booking</button>
       </form>
-
     </div>
+  </div>
+</section>
 
-  </section>
-
-
-  <!-- CUSTOMER ACCOUNT -->
-  <section class="customer-section" id="customerAuth">
-
-    <div class="section-heading">
-
-      <span>CUSTOMER ACCOUNT</span>
-
-      <h2>Login or Create Account</h2>
-
-    </div>
-
-
-    <div class="auth-container">
-
-
-      <!-- REGISTER -->
+<section id="customerAccount">
+  <div class="container">
+    <div class="form-box">
+      <h2>Customer Registration</h2>
       <form id="customerRegisterForm">
-
-        <h3>Create Account</h3>
-
-        <input
-          type="text"
-          id="customerName"
-          placeholder="Full Name"
-          required
-        >
-
-        <input
-          type="email"
-          id="customerEmail"
-          placeholder="Email Address"
-          required
-        >
-
-        <input
-          type="password"
-          id="customerPassword"
-          placeholder="Password"
-          required
-        >
-
-        <button type="submit">
-          Register
-        </button>
-
+        <input id="customerName" name="customerName"
+          type="text" placeholder="Full Name" required>
+        <input id="customerEmail" name="customerEmail"
+          type="email" placeholder="Email Address" required>
+        <input id="customerPassword" name="customerPassword"
+          type="password" placeholder="Password" required>
+        <button type="submit">Create Account</button>
       </form>
 
+      <hr>
 
-      <!-- LOGIN -->
+      <h2>Customer Login</h2>
       <form id="customerLoginForm">
-
-        <h3>Customer Login</h3>
-
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Email Address"
-          required
-        >
-
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Password"
-          required
-        >
-
-        <button type="submit">
-          Login
-        </button>
-
+        <input id="loginEmail" name="loginEmail"
+          type="email" placeholder="Email Address" required>
+        <input id="loginPassword" name="loginPassword"
+          type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
       </form>
 
+      <button id="customerLogout" type="button"
+        style="display:none;">Logout</button>
 
-      <p id="customerAuthMessage"></p>
-
-
-      <button
-        type="button"
-        id="customerLogout"
-        style="display:none;"
-      >
-        Logout
-      </button>
-
-
-      <!-- CUSTOMER NOTIFICATIONS -->
-      <div id="customerNotifications">
-
-        <h3>My Notifications</h3>
-
-        <div id="notificationList"></div>
-
-      </div>
-
+      <div id="customerBookings"></div>
+      <div id="notificationList"></div>
     </div>
+  </div>
+</section>
 
-  </section>
-
-
-  <!-- TRACK BOOKING -->
-  <section class="tracking-section" id="tracking">
-
-    <div class="section-heading">
-
-      <span>BOOKING STATUS</span>
-
+<section id="tracking">
+  <div class="container">
+    <div class="form-box">
       <h2>Track Your Booking</h2>
-
-      <p>Enter your booking ID to check its status.</p>
-
-    </div>
-
-
-    <form id="trackingForm">
-
-      <input
-        type="text"
-        id="trackingBookingId"
-        placeholder="Enter Booking ID"
-        required
-      >
-
-      <button type="submit">
-        Track Booking
-      </button>
-
-    </form>
-
-
-    <div id="trackingResult"></div>
-
-  </section>
-
-
-  <!-- ADMIN LOGIN -->
-  <section class="admin-section" id="admin">
-
-    <div class="section-heading">
-
-      <span>ADMIN AREA</span>
-
-      <h2>Admin Login</h2>
-
-    </div>
-
-
-    <div class="admin-login-container">
-
-      <form id="adminLoginForm">
-
-        <input
-          type="text"
-          id="adminUsername"
-          placeholder="Admin Email"
-          required
-        >
-
-        <input
-          type="password"
-          id="adminPassword"
-          placeholder="Password"
-          required
-        >
-
-        <button type="submit">
-          Admin Login
-        </button>
-
+      <form id="trackingForm">
+        <input id="trackingBookingId" type="text"
+          placeholder="Enter Booking ID" required>
+        <button type="submit">Track Booking</button>
       </form>
+      <div id="trackingResult"></div>
+    </div>
+  </div>
+</section>
 
-      <p id="loginMessage"></p>
+<section id="admin">
+  <div class="container">
 
+    <div class="form-box admin-login-container">
+      <h2>Admin Login</h2>
+      <form id="adminLoginForm">
+        <input id="adminUsername" type="email"
+          placeholder="Admin Email" required>
+        <input id="adminPassword" type="password"
+          placeholder="Admin Password" required>
+        <button type="submit">Admin Login</button>
+      </form>
     </div>
 
-
-    <!-- ADMIN DASHBOARD -->
-    <div id="adminDashboard" style="display:none;">
+    <div id="adminDashboard" class="admin-dashboard"
+      style="display:none;">
 
       <h2>Clenora Admin Dashboard</h2>
 
-
-      <!-- ANALYTICS -->
-      <div class="analytics-grid">
-
-        <div class="analytics-card">
-          <h3>Total Bookings</h3>
-          <strong id="totalBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>Pending</h3>
-          <strong id="pendingBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>Accepted</h3>
-          <strong id="acceptedBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>On the Way</h3>
-          <strong id="onTheWayBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>Completed</h3>
-          <strong id="completedBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>Rejected</h3>
-          <strong id="rejectedBookings">0</strong>
-        </div>
-
-        <div class="analytics-card">
-          <h3>Total Customers</h3>
-          <strong id="totalCustomers">0</strong>
-        </div>
-
+      <div class="analytics">
+        <p>Total Bookings: <strong id="totalBookings">0</strong></p>
+        <p>Pending: <strong id="pendingBookings">0</strong></p>
+        <p>Accepted: <strong id="acceptedBookings">0</strong></p>
+        <p>On The Way: <strong id="onTheWayBookings">0</strong></p>
+        <p>Completed: <strong id="completedBookings">0</strong></p>
+        <p>Rejected: <strong id="rejectedBookings">0</strong></p>
+        <p>Total Customers: <strong id="totalCustomers">0</strong></p>
       </div>
 
-
       <h3>All Customer Bookings</h3>
-
       <div id="adminBookings"></div>
 
-
-      <button type="button" id="logoutButton">
-        Admin Logout
-      </button>
-
+      <button id="logoutButton" type="button">Logout</button>
     </div>
 
-  </section>
+  </div>
+</section>
 
-
-  <!-- CONTACT -->
-  <section class="contact-section" id="contact">
-
-    <div class="section-heading">
-
-      <span>CONTACT US</span>
-
-      <h2>We are here to help</h2>
-
-      <p>Have a question about our cleaning services?</p>
-
-    </div>
-
-
-    <div class="contact-info">
-
-      <p>📍 Bengaluru, Karnataka, India</p>
-
-      <p>📞 +91 9187589658</p>
-
-      <a
-        href="https://wa.me/919187589658"
-        target="_blank"
-        rel="noopener"
-      >
-        Chat with us on WhatsApp
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Clenora</h2>
+      <p>Bengaluru, Karnataka</p>
+      <p>Phone: +91 9187589658</p>
+      <a class="main-btn" href="https://wa.me/919187589658">
+        WhatsApp Us
       </a>
-
     </div>
+  </div>
+</section>
 
-  </section>
+</main>
 
+<footer>
+  <div class="container">
+    <h2>Clenora</h2>
+    <p>Professional Home Cleaning Services in Bengaluru.</p>
+    <p>© 2026 Clenora. All Rights Reserved.</p>
+  </div>
+</footer>
 
-  <!-- FOOTER -->
-  <footer class="main-footer">
+<script>
+  function selectService(serviceName) {
+    document.getElementById("service").value = serviceName;
+    document.getElementById("booking").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
 
-    <div class="footer-logo">Clenora</div>
+  function searchServices() {
+    const search = document.getElementById("serviceSearch")
+      .value.toLowerCase().trim();
 
-    <p>
-      Professional Home Cleaning Services in Bengaluru.
-    </p>
+    document.querySelectorAll(".service-card").forEach(card => {
+      card.style.display =
+        card.innerText.toLowerCase().includes(search) ? "" : "none";
+    });
 
-    <p>
-      © 2026 Clenora. All Rights Reserved.
-    </p>
+    document.getElementById("services").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+</script>
 
-  </footer>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
 
-
-  <!-- SERVICE SEARCH AND SELECTION -->
-  <script>
-
-    function selectService(serviceName) {
-
-      const serviceSelect = document.getElementById("service");
-
-      if (serviceSelect) {
-        serviceSelect.value = serviceName;
-      }
-
-    }
-
-
-    function searchServices() {
-
-      const searchInput = document.getElementById("serviceSearch");
-
-      const searchValue = searchInput.value.toLowerCase().trim();
-
-      const cards = document.querySelectorAll(".service-card");
-
-      cards.forEach(function(card) {
-
-        const text = card.innerText.toLowerCase();
-
-        card.style.display =
-          text.includes(searchValue) ? "" : "none";
-
-      });
-
-      document.getElementById("services").scrollIntoView({
-        behavior: "smooth"
-      });
-
-    }
-
-  </script>
-
-
-  <!-- FIREBASE -->
-  <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
-
-  <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
-
-  <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
-
-
-  <!-- MAIN JAVASCRIPT -->
-  <script src="./script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
