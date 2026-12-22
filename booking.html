@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now | Clenora Home Cleaning</title>
+<meta name="description" content="Book professional home cleaning services with Clenora in Bengaluru.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3faf6;
+  color: #18332b;
+}
+
+header {
+  background: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+  color: #16845c;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+header a {
+  text-decoration: none;
+  color: #16845c;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px #0000000c;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 7px;
+  margin-bottom: 25px;
+}
+
+.step {
+  padding: 11px 3px;
+  text-align: center;
+  background: #edf5f0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.step.active {
+  background: #16845c;
+  color: white;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.service {
+  border: 2px solid #e5eee8;
+  border-radius: 12px;
+  padding: 18px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: white;
+  transition: .2s;
+}
+
+.service:hover,
+.service.selected {
+  border-color: #16845c;
+  background: #eaf8f1;
+}
+
+.emoji {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 9px;
+}
+
+.service strong {
+  font-size: 14px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.option {
+  padding: 20px 8px;
+  border: 2px solid #e5eee8;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.option.selected {
+  border-color: #16845c;
+  background: #eaf8f1;
+}
+
+.bhk {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.bhk button {
+  padding: 14px 5px;
+  background: white;
+  border: 2px solid #e5eee8;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #18332b;
+}
+
+.bhk button.selected {
+  border-color: #16845c;
+  background: #eaf8f1;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce6df;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.location {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #eaf8f1;
+  color: #16845c;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #16845c;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn.back {
+  background: #e8eee9;
+  color: #18332b;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.note {
+  color: #777;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.summary {
+  background: #f3faf6;
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.9;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+#message {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+@media(max-width:480px) {
+  .container {
+    margin: 15px auto;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .services {
+    gap: 9px;
+  }
+
+  .service {
+    padding: 15px 5px;
+  }
+
+  .bhk {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Clenora</div>
+  <a href="index.html">Home</a>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h1>Book Your Service</h1>
+<p class="subtitle">
+Professional Home Cleaning Services in Bengaluru
+</p>
+
+<div class="steps">
+  <div class="step active" id="s1">Service</div>
+  <div class="step" id="s2">Details</div>
+  <div class="step" id="s3">Address</div>
+  <div class="step" id="s4">Booking</div>
+</div>
+
+<!-- STEP 1: SERVICES -->
+
+<div class="section active" id="page1">
+
+<h3>Choose Your Service</h3>
+
+<div class="services">
+
+<div class="service" data-service="Home Cleaning">
+<span class="emoji">🏠</span>
+<strong>Home Cleaning</strong>
+</div>
+
+<div class="service" data-service="Deep Cleaning">
+<span class="emoji">✨</span>
+<strong>Deep Cleaning</strong>
+</div>
+
+<div class="service" data-service="Sofa Cleaning">
+<span class="emoji">🛋️</span>
+<strong>Sofa Cleaning</strong>
+</div>
+
+<div class="service" data-service="Bathroom Cleaning">
+<span class="emoji">🚿</span>
+<strong>Bathroom Cleaning</strong>
+</div>
+
+<div class="service" data-service="Kitchen Cleaning">
+<span class="emoji">🍳</span>
+<strong>Kitchen Cleaning</strong>
+</div>
+
+<div class="service" data-service="Window Cleaning">
+<span class="emoji">🪟</span>
+<strong>Window Cleaning</strong>
+</div>
+
+<div class="service" data-service="Balcony Cleaning">
+<span class="emoji">🌿</span>
+<strong>Balcony Cleaning</strong>
+</div>
+
+<div class="service" data-service="Mattress Cleaning">
+<span class="emoji">🛏️</span>
+<strong>Mattress Cleaning</strong>
+</div>
+
+<div class="service" data-service="Carpet Cleaning">
+<span class="emoji">🧹</span>
+<strong>Carpet Cleaning</strong>
+</div>
+
+<div class="service" data-service="Chimney Cleaning">
+<span class="emoji">🍳</span>
+<strong>Chimney Cleaning</strong>
+</div>
+
+<div class="service" data-service="Move-in / Move-out Cleaning">
+<span class="emoji">🏡</span>
+<strong>Move-in / Move-out Cleaning</strong>
+</div>
+
+</div>
+
+<div id="propertyBox" style="display:none">
+
+<h3 style="margin-top:25px">Select Property Type</h3>
+
+<div class="options">
+
+<div class="option" data-property="Furnished">
+<span class="emoji">🛋️</span>
+<strong>Furnished</strong>
+</div>
+
+<div class="option" data-property="Unfurnished">
+<span class="emoji">🏠</span>
+<strong>Unfurnished</strong>
+</div>
+
+</div>
+
+<h3 style="margin-top:25px">Select Property Size</h3>
+
+<div class="bhk">
+
+<button type="button" data-bhk="1 BHK">1 BHK</button>
+<button type="button" data-bhk="2 BHK">2 BHK</button>
+<button type="button" data-bhk="3 BHK">3 BHK</button>
+<button type="button" data-bhk="4 BHK">4 BHK</button>
+<button type="button" data-bhk="Villa">Villa</button>
+
+</div>
+</div>
+
+<div class="btns">
+<button class="btn" type="button" onclick="nextStep()">
+Continue
+</button>
+</div>
+
+</div>
+
+<!-- STEP 2: CUSTOMER DETAILS -->
+
+<div class="section" id="page2">
+
+<h3>Customer Details</h3>
+
+<label>Full Name *</label>
+<input id="name" type="text" placeholder="Enter your full name">
+
+<label>Mobile Number *</label>
+<input id="phone" type="tel" maxlength="10" inputmode="numeric"
+placeholder="Enter 10 digit mobile number">
+
+<div class="btns">
+<button class="btn back" onclick="prevStep()">Back</button>
+<button class="btn" onclick="nextStep()">Continue</button>
+</div>
+
+</div>
+
+<!-- STEP 3: ADDRESS -->
+
+<div class="section" id="page3">
+
+<h3>Your Address</h3>
+
+<label>Full Address *</label>
+
+<textarea id="address"
+placeholder="House number, street, area, Bengaluru"></textarea>
+
+<button class="location" id="getLocation"
+onclick="getCurrentLocation()">
+📍 Use Current Location
+</button>
+
+<p class="note" id="locationMessage">
+Allow location permission to capture your GPS location.
+</p>
+
+<div class="btns">
+<button class="btn back" onclick="prevStep()">Back</button>
+<button class="btn" onclick="nextStep()">Continue</button>
+</div>
+
+</div>
+
+<!-- STEP 4: BOOKING -->
+
+<div class="section" id="page4">
+
+<h3>Confirm Your Booking</h3>
+
+<label>Booking Date *</label>
+<input type="date" id="date">
+
+<label>Preferred Time *</label>
+<select id="time">
+<option value="">Select Time</option>
+<option>9 AM - 11 AM</option>
+<option>11 AM - 1 PM</option>
+<option>1 PM - 3 PM</option>
+<option>3 PM - 5 PM</option>
+<option>5 PM - 7 PM</option>
+</select>
+
+<label>Payment Method</label>
+<input value="Cash" disabled>
+
+<div class="summary" id="summary"></div>
+
+<p class="note">
+Please check your details before confirming.
+</p>
+
+<div class="btns">
+<button class="btn back" onclick="prevStep()">Back</button>
+<button class="btn" id="confirmBtn" onclick="submitBooking()">
+Confirm Booking
+</button>
+</div>
+
+</div>
+
+<p id="message"></p>
+
+</div>
+</div>
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-compat.js"></script>
+
+<script>
+
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
+
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_AUTH_DOMAIN",
+  projectId: "chinthiya-homecare",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// ======================================
+// BOOKING VARIABLES
+// ======================================
+
+let currentStep = 1;
+let selectedService = "";
+let propertyType = "";
+let propertySize = "";
+let latitude = null;
+let longitude = null;
+
+const homeServices = [
+  "Home Cleaning",
+  "Deep Cleaning"
+];
+
+// ======================================
+// SERVICE SELECTION
+// ======================================
+
+document.querySelectorAll(".service").forEach(el => {
+
+  el.addEventListener("click", () => {
+
+    document.querySelectorAll(".service")
+      .forEach(x => x.classList.remove("selected"));
+
+    el.classList.add("selected");
+
+    selectedService = el.dataset.service;
+
+    const showProperty = homeServices.includes(selectedService);
+
+    document.getElementById("propertyBox").style.display =
+      showProperty ? "block" : "none";
+
+    if (!showProperty) {
+
+      propertyType = "";
+      propertySize = "";
+
+      document.querySelectorAll(".option, .bhk button")
+        .forEach(x => x.classList.remove("selected"));
+
+    }
+
+  });
+
+});
+
+// ======================================
+// PROPERTY TYPE
+// ======================================
+
+document.querySelectorAll(".option").forEach(el => {
+
+  el.addEventListener("click", () => {
+
+    document.querySelectorAll(".option")
+      .forEach(x => x.classList.remove("selected"));
+
+    el.classList.add("selected");
+
+    propertyType = el.dataset.property;
+
+  });
+
+});
+
+// ======================================
+// PROPERTY SIZE
+// ======================================
+
+document.querySelectorAll(".bhk button").forEach(el => {
+
+  el.addEventListener("click", () => {
+
+    document.querySelectorAll(".bhk button")
+      .forEach(x => x.classList.remove("selected"));
+
+    el.classList.add("selected");
+
+    propertySize = el.dataset.bhk;
+
+  });
+
+});
+
+// ======================================
+// PAGE NAVIGATION
+// ======================================
+
+function showStep(n) {
+
+  currentStep = n;
+
+  document.querySelectorAll(".section")
+    .forEach(x => x.classList.remove("active"));
+
+  document.getElementById("page" + n)
+    .classList.add("active");
+
+  document.querySelectorAll(".step").forEach((x, i) => {
+    x.classList.toggle("active", i + 1 <= n);
+  });
+
+  document.getElementById("message").textContent = "";
+
+  if (n === 4) updateSummary();
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+
+}
+
+function nextStep() {
+
+  if (currentStep === 1) {
+
+    if (!selectedService) {
+      alert("Please select a service.");
+      return;
+    }
+
+    if (homeServices.includes(selectedService)) {
+
+      if (!propertyType || !propertySize) {
+        alert("Please select property type and size.");
+        return;
+      }
+
+    }
+
+  }
+
+  if (currentStep === 2) {
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !/^[6-9][0-9]{9}$/.test(phone)) {
+      alert("Enter your name and valid mobile number.");
+      return;
+    }
+
+  }
+
+  if (currentStep === 3) {
+
+    if (!document.getElementById("address").value.trim()) {
+      alert("Please enter your full address.");
+      return;
+    }
+
+  }
+
+  if (currentStep < 4) showStep(currentStep + 1);
+
+}
+
+function prevStep() {
+
+  if (currentStep > 1) showStep(currentStep - 1);
+
+}
+
+// ======================================
+// BOOKING SUMMARY
+// ======================================
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+
+}
+
+function updateSummary() {
+
+  let extra = "";
+
+  if (homeServices.includes(selectedService)) {
+    extra = `
+      <br><strong>Property:</strong> ${propertyType}
+      <br><strong>Size:</strong> ${propertySize}
+    `;
+  }
+
+  document.getElementById("summary").innerHTML = `
+    <strong>Service:</strong> ${escapeHTML(selectedService)}
+    ${extra}
+    <br><strong>Name:</strong> ${escapeHTML(document.getElementById("name").value)}
+    <br><strong>Phone:</strong> ${escapeHTML(document.getElementById("phone").value)}
+    <br><strong>Address:</strong> ${escapeHTML(document.getElementById("address").value)}
+    <br><strong>Payment:</strong> Cash
+  `;
+
+}
+
+// ======================================
+// GPS LOCATION
+// ======================================
+
+function getCurrentLocation() {
+
+  const btn = document.getElementById("getLocation");
+  const msg = document.getElementById("locationMessage");
+
+  if (!navigator.geolocation) {
+    msg.textContent = "GPS is not supported by this browser.";
+    return;
+  }
+
+  btn.disabled = true;
+  msg.textContent = "Getting your location...";
+
+  navigator.geolocation.getCurrentPosition(position => {
+
+    latitude = position.coords.latitude;
+    longitude = position.coords.longitude;
+
+    const mapLink =
+      `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+    msg.innerHTML = `
+      Location captured successfully.
+      <a href="${mapLink}" target="_blank" rel="noopener">
+      View on Google Maps</a>
+    `;
+
+    btn.disabled = false;
+
+  }, error => {
+
+    msg.textContent =
+      "Location unavailable. Please allow location permission or enter address manually.";
+
+    btn.disabled = false;
+
+  }, {
+    enableHighAccuracy: true,
+    timeout: 15000
+  });
+
+}
+
+// ======================================
+// BOOKING DATE
+// ======================================
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// ======================================
+// FIREBASE BOOKING SUBMISSION
+// ======================================
+
+async function submitBooking() {
+
+  const date = dateInput.value;
+  const time = document.getElementById("time").value;
+
+  const btn = document.getElementById("confirmBtn");
+  const msg = document.getElementById("message");
+
+  if (!date || date < localToday || !time) {
+    alert("Please select a valid booking date and time.");
+    return;
+  }
+
+  if (!auth.currentUser) {
+    alert("Customer login is required to submit a booking.");
+    return;
+  }
+
+  let service = selectedService;
+
+  if (homeServices.includes(selectedService)) {
+    service += ` - ${propertyType} - ${propertySize}`;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  try {
+
+    const user = auth.currentUser;
+
+    await db.collection("bookings").add({
+
+      customerId: user.uid,
+
+      name: document.getElementById("name").value.trim(),
+
+      phone: document.getElementById("phone").value.trim(),
+
+      address: document.getElementById("address").value.trim(),
+
+      service: service,
+
+      date: date + " | " + time,
+
+      payment: "Cash",
+
+      status: "Pending",
+
+      createdAt:
+        firebase.firestore.FieldValue.serverTimestamp(),
+
+      latitude: latitude,
+
+      longitude: longitude
+
+    });
+
+    msg.style.color = "#16845c";
+
+    msg.textContent =
+      "Booking submitted successfully! Thank you for choosing Clenora.";
+
+    btn.textContent = "Booking Confirmed";
+
+  } catch (error) {
+
+    console.error(error);
+
+    msg.style.color = "red";
+
+    msg.textContent = "Booking failed. Please try again.";
+
+    btn.disabled = false;
+
+    btn.textContent = "Confirm Booking";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
