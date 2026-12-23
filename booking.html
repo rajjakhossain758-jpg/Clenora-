@@ -5,200 +5,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clenora | Booking Portal</title>
+<meta name="description" content="Book professional home cleaning services in Bengaluru with Clenora.">
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f9f6;
-  color: #18332b;
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f9f6;
+  color:#18332b;
 }
 
-.booking-header {
-  background: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 10px #0000000a;
+.booking-header{
+  background:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px #0000000a;
 }
 
-.logo {
-  color: #16845c;
-  font-size: 30px;
-  font-weight: 800;
-  text-decoration: none;
+.logo{
+  color:#16845c;
+  font-size:32px;
+  font-weight:800;
+  text-decoration:none;
 }
 
-.booking-header span {
-  font-size: 12px;
-  font-weight: bold;
-  color: #16845c;
-  letter-spacing: 1px;
+.booking-header span{
+  font-size:12px;
+  font-weight:bold;
+  color:#16845c;
+  letter-spacing:1px;
 }
 
-.booking-hero {
-  background: linear-gradient(135deg, #e4f7ed, #c9efdc);
-  text-align: center;
-  padding: 45px 15px;
+.booking-hero{
+  background:linear-gradient(135deg,#e4f7ed,#c9efdc);
+  text-align:center;
+  padding:45px 15px;
 }
 
-.booking-hero h1 {
-  font-size: 34px;
-  margin: 0 0 12px;
+.booking-hero h1{
+  font-size:34px;
+  margin:0 0 12px;
 }
 
-.booking-hero p {
-  color: #52645c;
-  line-height: 1.6;
+.booking-hero p{
+  color:#52645c;
+  line-height:1.6;
 }
 
 .account-container,
-.booking-container {
-  background: white;
-  width: 92%;
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 30px;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px #0000000b;
+.booking-container,
+.tracking-container{
+  background:white;
+  width:92%;
+  max-width:700px;
+  margin:30px auto;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 5px 25px #0000000b;
 }
 
 .account-container h2,
-.booking-heading h2 {
-  color: #16845c;
-  text-align: center;
+.booking-heading h2,
+.tracking-container h2{
+  color:#16845c;
+  text-align:center;
 }
 
-.account-container > p {
-  text-align: center;
+.account-container>p{
+  text-align:center;
 }
 
-.account-section {
-  padding: 18px;
-  margin-top: 20px;
-  border: 1px solid #e5eee9;
-  border-radius: 10px;
+.account-section{
+  padding:18px;
+  margin-top:20px;
+  border:1px solid #e5eee9;
+  border-radius:10px;
 }
 
 .account-container h3,
-.booking-container h3 {
-  color: #16845c;
-  font-size: 18px;
-  margin-top: 25px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e5eee9;
+.booking-container h3{
+  color:#16845c;
+  font-size:18px;
+  margin-top:25px;
+  padding-bottom:12px;
+  border-bottom:1px solid #e5eee9;
 }
 
-.booking-heading {
-  text-align: center;
-  margin-bottom: 30px;
+.booking-heading{
+  text-align:center;
+  margin-bottom:30px;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  font-size: 14px;
-  margin-top: 15px;
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin-top:15px;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 14px;
-  margin-top: 8px;
-  border: 1px solid #d5ded9;
-  border-radius: 7px;
-  font-size: 15px;
-  background: #fff;
-  outline: none;
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  border:1px solid #d5ded9;
+  border-radius:7px;
+  font-size:15px;
+  background:white;
+  outline:none;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: #16845c;
+input:focus,select:focus,textarea:focus{
+  border-color:#16845c;
 }
 
-textarea {
-  min-height: 100px;
-  resize: vertical;
+textarea{
+  min-height:100px;
+  resize:vertical;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 7px;
-  padding: 13px 18px;
-  font-weight: bold;
-  margin-top: 15px;
-  background: #16845c;
-  color: white;
+button{
+  cursor:pointer;
+  border:none;
+  border-radius:7px;
+  padding:13px 18px;
+  font-weight:bold;
+  margin-top:15px;
+  background:#16845c;
+  color:white;
 }
 
-button:hover { background: #116b49; }
-
-#customerLogout { background: #52645c; }
-
-#locationButton {
-  background: #eaf8f1;
-  color: #16845c;
+button:hover{
+  background:#116b49;
 }
 
-.payment-box {
-  background: #eaf8f1;
-  border: 1px solid #cce8d8;
-  padding: 18px;
-  border-radius: 8px;
-  margin-top: 12px;
+#customerLogout{
+  background:#52645c;
 }
 
-.payment-box strong { color: #16845c; }
-
-.payment-box p {
-  margin-bottom: 0;
-  font-size: 14px;
+#locationButton{
+  background:#eaf8f1;
+  color:#16845c;
 }
 
-.submit-btn {
-  width: 100%;
-  margin-top: 25px;
-  font-size: 16px;
-  padding: 16px;
+.payment-box{
+  background:#eaf8f1;
+  border:1px solid #cce8d8;
+  padding:18px;
+  border-radius:8px;
+  margin-top:12px;
 }
 
-#bookingMessage {
-  text-align: center;
-  font-weight: bold;
+.payment-box strong{
+  color:#16845c;
+}
+
+.payment-box p{
+  margin-bottom:0;
+  font-size:14px;
+}
+
+.submit-btn{
+  width:100%;
+  margin-top:25px;
+  font-size:16px;
+  padding:16px;
+}
+
+#bookingMessage{
+  text-align:center;
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
 
 #customerBookings,
-#notificationList { margin-top: 20px; }
-
-.booking-card {
-  border: 1px solid #d5ded9;
-  border-radius: 8px;
-  padding: 15px;
-  margin-top: 12px;
+#notificationList{
+  margin-top:20px;
 }
 
-footer {
-  background: #18332b;
-  color: white;
-  text-align: center;
-  padding: 25px 10px;
-  margin-top: 40px;
+.booking-card{
+  border:1px solid #d5ded9;
+  border-radius:8px;
+  padding:15px;
+  margin-top:12px;
+  overflow-wrap:anywhere;
 }
 
-@media (max-width: 600px) {
-  .booking-header { padding: 15px 5%; }
-  .booking-hero h1 { font-size: 27px; }
+#trackingResult{
+  margin-top:20px;
+  padding:15px;
+  border-radius:8px;
+  background:#eaf8f1;
+  overflow-wrap:anywhere;
+}
+
+footer{
+  background:#18332b;
+  color:white;
+  text-align:center;
+  padding:25px 10px;
+  margin-top:40px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+@media(max-width:600px){
+  .booking-header{
+    padding:15px 5%;
+  }
+
+  .booking-hero h1{
+    font-size:27px;
+  }
 
   .account-container,
-  .booking-container {
-    padding: 20px;
-    margin: 20px auto;
+  .booking-container,
+  .tracking-container{
+    padding:20px;
+    margin:20px auto;
   }
 }
 </style>
@@ -216,14 +245,22 @@ footer {
   <p>Professional Home Cleaning Services in Bengaluru</p>
 </section>
 
+<!-- CUSTOMER ACCOUNT -->
+
 <div class="account-container" id="customerAccount">
+
   <h2>Customer Account</h2>
-  <p id="customerStatus">Please login to book a service.</p>
+
+  <p id="customerStatus">
+    Please login to book a service.
+  </p>
 
   <div class="account-section">
+
     <h3>Create New Account</h3>
 
     <form id="customerRegisterForm">
+
       <label>Full Name</label>
       <input id="customerName" type="text"
         placeholder="Enter your full name" required>
@@ -234,16 +271,20 @@ footer {
 
       <label>Password</label>
       <input id="customerPassword" type="password"
-        minlength="6" placeholder="Minimum 6 characters" required>
+        minlength="6"
+        placeholder="Minimum 6 characters" required>
 
       <button type="submit">Create Account</button>
+
     </form>
   </div>
 
   <div class="account-section">
+
     <h3>Already Have an Account?</h3>
 
     <form id="customerLoginForm">
+
       <label>Email Address</label>
       <input id="loginEmail" type="email"
         placeholder="Enter your email" required>
@@ -253,16 +294,23 @@ footer {
         placeholder="Enter your password" required>
 
       <button type="submit">Login</button>
+
     </form>
   </div>
 
-  <button type="button" id="customerLogout">Logout</button>
+  <button type="button" id="customerLogout" class="hidden">
+    Logout
+  </button>
 
   <div id="customerBookings"></div>
   <div id="notificationList"></div>
+
 </div>
 
+<!-- BOOKING FORM -->
+
 <div class="booking-container">
+
   <div class="booking-heading">
     <h2>Cleaning Service Booking</h2>
     <p>Fill in your details to schedule your service.</p>
@@ -273,6 +321,7 @@ footer {
     <h3>01. Select Your Service</h3>
 
     <label>Cleaning Service</label>
+
     <select id="service" name="service" required>
       <option value="">Choose Service</option>
       <option>Home Cleaning</option>
@@ -288,10 +337,12 @@ footer {
       <option>Move-in / Move-out Cleaning</option>
     </select>
 
-    <div id="propertyDetails" style="display:none">
+    <div id="propertyDetails" class="hidden">
+
       <h3>02. Property Details</h3>
 
       <label>Property Condition</label>
+
       <select id="propertyType">
         <option value="">Select Condition</option>
         <option>Furnished</option>
@@ -299,6 +350,7 @@ footer {
       </select>
 
       <label>Property Size</label>
+
       <select id="propertySize">
         <option value="">Select Size</option>
         <option>1 BHK</option>
@@ -307,19 +359,24 @@ footer {
         <option>4 BHK</option>
         <option>Villa</option>
       </select>
+
     </div>
 
     <h3>03. Customer Details</h3>
 
     <label>Full Name</label>
+
     <input id="name" name="name" type="text"
       placeholder="Enter your full name" required>
 
     <label>Mobile Number</label>
+
     <input id="phone" name="phone" type="tel"
+      inputmode="tel"
       placeholder="Enter mobile number" required>
 
     <label>Full Address</label>
+
     <textarea id="address" name="address"
       placeholder="Enter your complete address" required></textarea>
 
@@ -332,9 +389,11 @@ footer {
     <h3>04. Booking Schedule</h3>
 
     <label>Booking Date</label>
+
     <input id="date" name="date" type="date" required>
 
     <label>Preferred Time</label>
+
     <select id="preferredTime" required>
       <option value="">Select Time</option>
       <option>8 AM - 10 AM</option>
@@ -357,8 +416,41 @@ footer {
       Confirm Booking
     </button>
 
-    <p id="bookingMessage"></p>
+    <p id="bookingMessage" role="status"></p>
+
   </form>
+
+</div>
+
+<!-- TRACKING SECTION -->
+
+<div class="tracking-container">
+
+  <h2>Track Your Booking</h2>
+
+  <p>
+    Enter your Booking ID to check your booking status.
+  </p>
+
+  <form id="trackingForm">
+
+    <label>Booking ID</label>
+
+    <input
+      id="trackingBookingId"
+      type="text"
+      placeholder="Example: CH1798024610165"
+      required
+    >
+
+    <button type="submit">
+      Track Booking
+    </button>
+
+  </form>
+
+  <div id="trackingResult" role="status"></div>
+
 </div>
 
 <footer>
@@ -368,13 +460,15 @@ footer {
 </footer>
 
 <!-- FIREBASE SDK -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+
 // ==========================================
-// CLENORA - BOOKING PAGE FIREBASE SYSTEM
+// CLENORA BOOKING PORTAL
 // ==========================================
 
 const firebaseConfig = {
@@ -392,13 +486,16 @@ if (!firebase.apps.length) {
 
 const auth = firebase.auth();
 const db = firebase.firestore();
+
 const $ = id => document.getElementById(id);
 
 let currentLocationLink = "";
 let customerListener = null;
 let notificationListener = null;
 
-// DATE SETUP
+// ==========================================
+// BOOKING DATE
+// ==========================================
 
 const bookingDate = $("date");
 const today = new Date();
@@ -409,7 +506,9 @@ const localDate = new Date(
 
 bookingDate.min = localDate;
 
+// ==========================================
 // PROPERTY DETAILS
+// ==========================================
 
 const serviceSelect = $("service");
 const propertyDetails = $("propertyDetails");
@@ -417,14 +516,14 @@ const propertyType = $("propertyType");
 const propertySize = $("propertySize");
 
 function updatePropertyDetails() {
+
   const service = serviceSelect.value;
 
   const showProperty =
     service === "Home Cleaning" ||
     service === "Deep Cleaning";
 
-  propertyDetails.style.display =
-    showProperty ? "block" : "none";
+  propertyDetails.classList.toggle("hidden", !showProperty);
 
   propertyType.required = showProperty;
   propertySize.required = showProperty;
@@ -435,9 +534,14 @@ function updatePropertyDetails() {
   }
 }
 
-serviceSelect.addEventListener("change", updatePropertyDetails);
+serviceSelect.addEventListener(
+  "change",
+  updatePropertyDetails
+);
 
+// ==========================================
 // HOME PAGE SERVICE SELECTION
+// ==========================================
 
 const params = new URLSearchParams(window.location.search);
 const selectedService = params.get("service");
@@ -447,290 +551,561 @@ if (selectedService) {
   updatePropertyDetails();
 }
 
+// ==========================================
 // CUSTOMER REGISTRATION
+// ==========================================
 
-$("customerRegisterForm").addEventListener("submit", async event => {
-  event.preventDefault();
+$("customerRegisterForm").addEventListener(
+  "submit",
+  async event => {
 
-  const name = $("customerName").value.trim();
-  const email = $("customerEmail").value.trim();
-  const password = $("customerPassword").value;
+    event.preventDefault();
 
-  if (password.length < 6) {
-    alert("Password must be at least 6 characters.");
-    return;
-  }
+    const name = $("customerName").value.trim();
+    const email = $("customerEmail").value.trim();
+    const password = $("customerPassword").value;
 
-  try {
-    const result = await auth.createUserWithEmailAndPassword(
-      email, password
-    );
-
-    await result.user.updateProfile({ displayName: name });
-
-    await db.collection("customers").doc(result.user.uid).set({
-      name: name,
-      email: result.user.email,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    $("customerRegisterForm").reset();
-    alert("Account created successfully!");
-
-  } catch (error) {
-    console.error(error);
-    alert("Registration failed: " + error.message);
-  }
-});
-
-// CUSTOMER LOGIN
-
-$("customerLoginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  try {
-    await auth.signInWithEmailAndPassword(
-      $("loginEmail").value.trim(),
-      $("loginPassword").value
-    );
-
-    $("customerLoginForm").reset();
-    alert("Login successful!");
-
-  } catch (error) {
-    alert("Login failed: " + error.message);
-  }
-});
-
-// CUSTOMER LOGOUT
-
-$("customerLogout").addEventListener("click", async () => {
-  try {
-    await auth.signOut();
-  } catch (error) {
-    alert(error.message);
-  }
-});
-
-// CURRENT LOCATION
-
-$("locationButton").addEventListener("click", () => {
-  const output = $("locationMessage");
-
-  if (!navigator.geolocation) {
-    output.textContent =
-      "Location is not supported by this browser.";
-    return;
-  }
-
-  output.textContent = "Getting your location...";
-
-  navigator.geolocation.getCurrentPosition(
-    position => {
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-
-      currentLocationLink =
-        `https://www.google.com/maps?q=${latitude},${longitude}`;
-
-      output.textContent = "Location added successfully.";
-    },
-    error => {
-      console.error(error);
-      output.textContent =
-        "Could not get location. Please enter your address manually.";
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000
-    }
-  );
-});
-
-// BOOKING SUBMISSION
-
-$("bookingForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const user = auth.currentUser;
-
-  if (!user) {
-    alert("Please login before booking.");
-
-    $("customerAccount").scrollIntoView({
-      behavior: "smooth"
-    });
-    return;
-  }
-
-  const name = $("name").value.trim();
-  const phone = $("phone").value.trim();
-  let address = $("address").value.trim();
-  let service = $("service").value;
-
-  const date = $("date").value;
-  const time = $("preferredTime").value;
-
-  if (!name || !phone || !address || !service || !date || !time) {
-    alert("Please fill all required fields.");
-    return;
-  }
-
-  if (service === "Home Cleaning" || service === "Deep Cleaning") {
-    if (!propertyType.value || !propertySize.value) {
-      alert("Please select property condition and size.");
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters.");
       return;
     }
 
-    service += ` - ${propertyType.value} - ${propertySize.value}`;
-  }
+    try {
 
-  if (currentLocationLink) {
-    address += " | Google Maps Location: " + currentLocationLink;
-  }
+      const result =
+        await auth.createUserWithEmailAndPassword(
+          email,
+          password
+        );
 
-  try {
-    const bookingId = "CH" + Date.now();
-
-    await db.collection("bookings").doc(bookingId).set({
-      customerId: user.uid,
-      name: name,
-      phone: phone,
-      address: address,
-      service: service,
-      date: date + " | " + time,
-      payment: "Cash",
-      status: "Pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    $("bookingMessage").textContent =
-      "Booking successful! Your Booking ID: " + bookingId;
-
-    $("bookingMessage").style.color = "#16845c";
-
-    $("bookingForm").reset();
-    updatePropertyDetails();
-
-    $("locationMessage").textContent = "";
-    currentLocationLink = "";
-
-    alert("Booking successful! Your Booking ID: " + bookingId);
-
-  } catch (error) {
-    console.error(error);
-
-    $("bookingMessage").textContent =
-      "Booking failed: " + error.message;
-
-    $("bookingMessage").style.color = "#d93025";
-  }
-});
-
-// CUSTOMER BOOKING HISTORY
-
-function loadCustomerBookings(user) {
-  const list = $("customerBookings");
-
-  if (customerListener) customerListener();
-
-  customerListener = db.collection("bookings")
-    .where("customerId", "==", user.uid)
-    .onSnapshot(snapshot => {
-
-      const bookings = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-
-      bookings.sort((a, b) => {
-        const timeA = a.createdAt?.toMillis?.() || 0;
-        const timeB = b.createdAt?.toMillis?.() || 0;
-        return timeB - timeA;
+      await result.user.updateProfile({
+        displayName: name
       });
 
-      list.innerHTML = "<h3>My Bookings</h3>";
+      await db.collection("customers")
+        .doc(result.user.uid)
+        .set({
+          name: name,
+          email: result.user.email,
+          createdAt:
+            firebase.firestore.FieldValue.serverTimestamp()
+        });
 
-      if (!bookings.length) {
-        list.innerHTML += "<p>No bookings yet.</p>";
+      $("customerRegisterForm").reset();
+
+      alert("Account created successfully!");
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert("Registration failed: " + error.message);
+
+    }
+  }
+);
+
+// ==========================================
+// CUSTOMER LOGIN
+// ==========================================
+
+$("customerLoginForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    try {
+
+      await auth.signInWithEmailAndPassword(
+        $("loginEmail").value.trim(),
+        $("loginPassword").value
+      );
+
+      $("customerLoginForm").reset();
+
+      alert("Login successful!");
+
+    } catch (error) {
+
+      alert("Login failed: " + error.message);
+
+    }
+  }
+);
+
+// ==========================================
+// CUSTOMER LOGOUT
+// ==========================================
+
+$("customerLogout").addEventListener(
+  "click",
+  async () => {
+
+    try {
+
+      await auth.signOut();
+
+    } catch (error) {
+
+      alert(error.message);
+
+    }
+  }
+);
+
+// ==========================================
+// CURRENT LOCATION
+// ==========================================
+
+$("locationButton").addEventListener(
+  "click",
+  () => {
+
+    const output = $("locationMessage");
+
+    if (!navigator.geolocation) {
+
+      output.textContent =
+        "Location is not supported by this browser.";
+
+      return;
+    }
+
+    output.textContent = "Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+      position => {
+
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        currentLocationLink =
+          `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+        output.textContent =
+          "Location added successfully.";
+
+      },
+
+      error => {
+
+        console.error(error);
+
+        output.textContent =
+          "Could not get location. Please enter your address manually.";
+
+      },
+
+      {
+        enableHighAccuracy: true,
+        timeout: 15000
+      }
+    );
+  }
+);
+
+// ==========================================
+// BOOKING SUBMISSION
+// ==========================================
+
+$("bookingForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+      alert("Please login before booking.");
+
+      $("customerAccount").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      return;
+    }
+
+    const name = $("name").value.trim();
+    const phone = $("phone").value.trim();
+    let address = $("address").value.trim();
+    let service = $("service").value;
+
+    const date = $("date").value;
+    const time = $("preferredTime").value;
+
+    if (
+      !name ||
+      !phone ||
+      !address ||
+      !service ||
+      !date ||
+      !time
+    ) {
+
+      alert("Please fill all required fields.");
+
+      return;
+    }
+
+    if (
+      service === "Home Cleaning" ||
+      service === "Deep Cleaning"
+    ) {
+
+      if (!propertyType.value || !propertySize.value) {
+
+        alert("Please select property condition and size.");
+
         return;
       }
 
-      bookings.forEach(booking => {
-        const card = document.createElement("div");
-        card.className = "booking-card";
+      service +=
+        ` - ${propertyType.value} - ${propertySize.value}`;
+    }
 
-        const details = [
-          ["Booking ID", booking.id],
-          ["Service", booking.service],
-          ["Date", booking.date],
-          ["Status", booking.status],
-          ["Payment", booking.payment]
-        ];
+    if (currentLocationLink) {
 
-        details.forEach(([label, value]) => {
-          const p = document.createElement("p");
-          const strong = document.createElement("strong");
+      address +=
+        " | Google Maps Location: " + currentLocationLink;
 
-          strong.textContent = label + ": ";
-          p.appendChild(strong);
-          p.appendChild(document.createTextNode(value || ""));
+    }
 
-          card.appendChild(p);
+    try {
+
+      const bookingId = "CH" + Date.now();
+
+      await db.collection("bookings")
+        .doc(bookingId)
+        .set({
+
+          customerId: user.uid,
+          name: name,
+          phone: phone,
+          address: address,
+          service: service,
+          date: date + " | " + time,
+          payment: "Cash",
+          status: "Pending",
+
+          createdAt:
+            firebase.firestore.FieldValue.serverTimestamp()
+
         });
 
-        list.appendChild(card);
-      });
+      $("bookingMessage").textContent =
+        "Booking successful! Your Booking ID: " + bookingId;
 
-    }, error => {
+      $("bookingMessage").style.color = "#16845c";
+
+      $("bookingForm").reset();
+
+      updatePropertyDetails();
+
+      $("locationMessage").textContent = "";
+      currentLocationLink = "";
+
+      $("trackingBookingId").value = bookingId;
+
+      alert(
+        "Booking successful! Your Booking ID: " + bookingId
+      );
+
+    } catch (error) {
+
       console.error(error);
-      list.textContent = "Unable to load bookings: " + error.message;
-    });
+
+      $("bookingMessage").textContent =
+        "Booking failed: " + error.message;
+
+      $("bookingMessage").style.color = "#d93025";
+
+    }
+  }
+);
+
+// ==========================================
+// CUSTOMER BOOKING HISTORY
+// ==========================================
+
+function loadCustomerBookings(user) {
+
+  const list = $("customerBookings");
+
+  if (customerListener) {
+    customerListener();
+  }
+
+  customerListener =
+    db.collection("bookings")
+      .where("customerId", "==", user.uid)
+      .onSnapshot(
+
+        snapshot => {
+
+          const bookings = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }));
+
+          bookings.sort((a, b) => {
+
+            const timeA =
+              a.createdAt?.toMillis?.() || 0;
+
+            const timeB =
+              b.createdAt?.toMillis?.() || 0;
+
+            return timeB - timeA;
+
+          });
+
+          list.innerHTML = "<h3>My Bookings</h3>";
+
+          if (!bookings.length) {
+
+            list.innerHTML += "<p>No bookings yet.</p>";
+
+            return;
+          }
+
+          bookings.forEach(booking => {
+
+            const card = document.createElement("div");
+
+            card.className = "booking-card";
+
+            const details = [
+
+              ["Booking ID", booking.id],
+              ["Service", booking.service],
+              ["Date", booking.date],
+              ["Status", booking.status],
+              ["Payment", booking.payment]
+
+            ];
+
+            details.forEach(([label, value]) => {
+
+              const p = document.createElement("p");
+              const strong = document.createElement("strong");
+
+              strong.textContent = label + ": ";
+
+              p.appendChild(strong);
+
+              p.appendChild(
+                document.createTextNode(value || "")
+              );
+
+              card.appendChild(p);
+
+            });
+
+            list.appendChild(card);
+
+          });
+
+        },
+
+        error => {
+
+          console.error(error);
+
+          list.textContent =
+            "Unable to load bookings: " + error.message;
+
+        }
+      );
 }
 
+// ==========================================
 // CUSTOMER NOTIFICATIONS
+// ==========================================
 
 function loadNotifications(user) {
+
   const list = $("notificationList");
 
-  if (notificationListener) notificationListener();
+  if (notificationListener) {
+    notificationListener();
+  }
 
-  notificationListener = db.collection("bookings")
-    .where("customerId", "==", user.uid)
-    .onSnapshot(snapshot => {
+  notificationListener =
+    db.collection("bookings")
+      .where("customerId", "==", user.uid)
+      .onSnapshot(
 
-      list.innerHTML = "<h3>Notifications</h3>";
+        snapshot => {
 
-      snapshot.docChanges().forEach(change => {
-        if (change.type === "modified") {
-          const booking = change.doc.data();
-          const item = document.createElement("p");
+          list.innerHTML = "<h3>Notifications</h3>";
 
-          item.textContent =
-            "Booking " + change.doc.id +
-            " updated: " + booking.status;
+          snapshot.docChanges().forEach(change => {
 
-          list.appendChild(item);
+            if (change.type === "modified") {
+
+              const booking = change.doc.data();
+
+              const item = document.createElement("p");
+
+              item.textContent =
+                "Booking " +
+                change.doc.id +
+                " updated: " +
+                booking.status;
+
+              list.appendChild(item);
+
+            }
+
+          });
+
+        },
+
+        error => {
+
+          console.error(error);
+
         }
-      });
-
-    }, error => {
-      console.error(error);
-    });
+      );
 }
 
+// ==========================================
+// BOOKING TRACKING
+// ==========================================
+
+$("trackingForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    const user = auth.currentUser;
+
+    const bookingId =
+      $("trackingBookingId").value.trim();
+
+    const result = $("trackingResult");
+
+    result.textContent = "";
+
+    if (!user) {
+
+      result.textContent =
+        "Please login to track your booking.";
+
+      $("customerAccount").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      return;
+    }
+
+    if (!bookingId) {
+
+      result.textContent =
+        "Please enter your Booking ID.";
+
+      return;
+    }
+
+    result.textContent = "Checking booking...";
+
+    try {
+
+      const doc =
+        await db.collection("bookings")
+          .doc(bookingId)
+          .get();
+
+      if (!doc.exists) {
+
+        result.textContent =
+          "Booking not found. Please check your Booking ID.";
+
+        return;
+      }
+
+      const booking = doc.data();
+
+      if (booking.customerId !== user.uid) {
+
+        result.textContent =
+          "Booking not found. Please check your Booking ID.";
+
+        return;
+      }
+
+      result.innerHTML = "";
+
+      const heading = document.createElement("h3");
+
+      heading.textContent = "Booking Details";
+
+      result.appendChild(heading);
+
+      const details = [
+
+        ["Booking ID", doc.id],
+        ["Service", booking.service],
+        ["Booking Date", booking.date],
+        ["Payment", booking.payment],
+        ["Current Status", booking.status]
+
+      ];
+
+      details.forEach(([label, value]) => {
+
+        const p = document.createElement("p");
+
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+
+        p.appendChild(strong);
+
+        p.appendChild(
+          document.createTextNode(value || "Not available")
+        );
+
+        result.appendChild(p);
+
+      });
+
+    } catch (error) {
+
+      console.error(error);
+
+      result.textContent =
+        "Unable to track booking: " + error.message;
+
+    }
+  }
+);
+
+// ==========================================
 // LOGIN STATE
+// ==========================================
 
 auth.onAuthStateChanged(user => {
 
   if (customerListener) {
+
     customerListener();
+
     customerListener = null;
+
   }
 
   if (notificationListener) {
+
     notificationListener();
+
     notificationListener = null;
+
   }
 
   const registerForm = $("customerRegisterForm");
@@ -738,9 +1113,10 @@ auth.onAuthStateChanged(user => {
   const logoutButton = $("customerLogout");
 
   if (user) {
-    registerForm.style.display = "none";
-    loginForm.style.display = "none";
-    logoutButton.style.display = "block";
+
+    registerForm.classList.add("hidden");
+    loginForm.classList.add("hidden");
+    logoutButton.classList.remove("hidden");
 
     $("customerStatus").textContent =
       "Logged in as " + (user.displayName || user.email);
@@ -751,19 +1127,23 @@ auth.onAuthStateChanged(user => {
     $("name").value = user.displayName || "";
 
   } else {
-    registerForm.style.display = "block";
-    loginForm.style.display = "block";
-    logoutButton.style.display = "none";
+
+    registerForm.classList.remove("hidden");
+    loginForm.classList.remove("hidden");
+    logoutButton.classList.add("hidden");
 
     $("customerStatus").textContent =
       "Please login to book a service.";
 
     $("customerBookings").innerHTML = "";
     $("notificationList").innerHTML = "";
+    $("trackingResult").textContent = "";
+
   }
 });
 
-console.log("Clenora Booking Firebase Loaded");
+console.log("Clenora Booking Portal Loaded");
+
 </script>
 
 </body>
