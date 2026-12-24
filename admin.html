@@ -8,12 +8,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:#f2f7f4;
   color:#18332b;
 }
+
 header{
   background:#18332b;
   color:white;
@@ -23,8 +25,19 @@ header{
   align-items:center;
   flex-wrap:wrap;
 }
-.logo{font-size:27px;font-weight:800;color:#55d69d}
-.container{width:94%;max-width:1150px;margin:25px auto}
+
+.logo{
+  font-size:27px;
+  font-weight:800;
+  color:#55d69d;
+}
+
+.container{
+  width:94%;
+  max-width:1150px;
+  margin:25px auto;
+}
+
 .panel{
   background:white;
   padding:25px;
@@ -32,7 +45,9 @@ header{
   box-shadow:0 4px 15px #0000000b;
   margin-bottom:20px;
 }
+
 h2{color:#16845c}
+
 input{
   width:100%;
   padding:13px;
@@ -40,6 +55,7 @@ input{
   border:1px solid #ddd;
   border-radius:7px;
 }
+
 button{
   background:#16845c;
   color:white;
@@ -50,21 +66,32 @@ button{
   margin:4px;
   font-weight:bold;
 }
+
 button:hover{background:#116b49}
+button:disabled{opacity:.5;cursor:not-allowed}
+
 .logout{background:#c0392b}
 .hidden{display:none!important}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:15px;
 }
+
 .stat{
   background:#eaf8f1;
   padding:20px;
   border-radius:10px;
   text-align:center;
 }
-.stat h3{font-size:27px;margin:5px;color:#16845c}
+
+.stat h3{
+  font-size:27px;
+  margin:5px;
+  color:#16845c;
+}
+
 .booking{
   border:1px solid #dce8e1;
   padding:18px;
@@ -72,19 +99,40 @@ button:hover{background:#116b49}
   margin:15px 0;
   overflow-wrap:anywhere;
 }
+
 .booking p{line-height:1.5}
+
 .status{
   display:inline-block;
   background:#eaf8f1;
   color:#16845c;
-  padding:6px 10px;
+  padding:8px 12px;
   border-radius:5px;
   font-weight:bold;
+  margin:10px 0;
 }
+
+.map-link{
+  display:inline-block;
+  background:#16845c;
+  color:white;
+  padding:12px 18px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:8px 0 15px;
+}
+
+.map-link:hover{background:#116b49}
+
+.no-map{color:#c0392b}
+
 #message{font-weight:bold}
+
 @media(max-width:650px){
   .stats{grid-template-columns:repeat(2,1fr)}
   header{gap:12px}
+  .panel{padding:17px}
 }
 </style>
 </head>
@@ -98,23 +146,35 @@ button:hover{background:#116b49}
 
 <div class="container">
 
-  <!-- LOGIN -->
+  <!-- ADMIN LOGIN -->
 
   <div class="panel" id="loginPanel">
+
     <h2>Admin Login</h2>
     <p>Login with your authorized administrator account.</p>
 
     <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Admin Email" required>
 
-      <input id="password" type="password"
-        placeholder="Password" required>
+      <input
+        id="email"
+        type="email"
+        placeholder="Admin Email"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        required
+      >
 
       <button type="submit">Login</button>
+
     </form>
 
     <p id="message"></p>
+
   </div>
 
   <!-- DASHBOARD -->
@@ -122,10 +182,13 @@ button:hover{background:#116b49}
   <div id="dashboard" class="hidden">
 
     <div class="panel">
+
       <h2>Dashboard Overview</h2>
+
       <p>Welcome to Clenora Booking Management.</p>
 
       <div class="stats">
+
         <div class="stat">
           Total Bookings
           <h3 id="totalCount">0</h3>
@@ -145,18 +208,26 @@ button:hover{background:#116b49}
           Completed
           <h3 id="completedCount">0</h3>
         </div>
+
       </div>
+
     </div>
 
     <div class="panel">
+
       <h2>All Customer Bookings</h2>
+
       <p id="bookingMessage">Loading bookings...</p>
+
       <div id="bookingList"></div>
+
     </div>
 
   </div>
 
 </div>
+
+<!-- FIREBASE -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -175,7 +246,7 @@ const firebaseConfig = {
   appId: "1:34600036189:web:2b47944b8c461274f4aab4"
 };
 
-// YOUR AUTHORIZED ADMIN UID
+// AUTHORIZED ADMIN UID
 
 const ADMIN_UID = "JF5Ww941KogUn9idDtv6GswbW692";
 
@@ -190,31 +261,41 @@ const $ = id => document.getElementById(id);
 
 let bookingListener = null;
 
-// LOGIN
+
+// ADMIN LOGIN
 
 $("loginForm").addEventListener("submit", async e => {
+
   e.preventDefault();
 
   $("message").textContent = "Checking login...";
 
   try {
+
     const result = await auth.signInWithEmailAndPassword(
       $("email").value.trim(),
       $("password").value
     );
 
     if (result.user.uid !== ADMIN_UID) {
+
       await auth.signOut();
+
       $("message").textContent = "Access denied.";
+
       return;
     }
 
     $("message").textContent = "";
 
   } catch(error) {
+
     $("message").textContent = error.message;
+
   }
+
 });
+
 
 // AUTH CHECK
 
@@ -242,9 +323,11 @@ auth.onAuthStateChanged(user => {
     if (user) auth.signOut();
 
   }
+
 });
 
-// LOAD ALL BOOKINGS
+
+// LOAD BOOKINGS
 
 function loadBookings() {
 
@@ -259,9 +342,12 @@ function loadBookings() {
       }));
 
       bookings.sort((a,b) => {
+
         const ta = a.createdAt?.toMillis?.() || 0;
         const tb = b.createdAt?.toMillis?.() || 0;
+
         return tb - ta;
+
       });
 
       updateStats(bookings);
@@ -270,11 +356,14 @@ function loadBookings() {
     }, error => {
 
       console.error(error);
+
       $("bookingMessage").textContent =
         "Unable to load bookings: " + error.message;
 
     });
+
 }
+
 
 // UPDATE COUNTS
 
@@ -293,11 +382,82 @@ function updateStats(bookings) {
 
 }
 
+
+// GOOGLE MAPS URL
+
+function getMapUrl(booking) {
+
+  let rawUrl = booking.mapsUrl || "";
+
+  // Find Google Maps URL inside address
+
+  if (!rawUrl && booking.address) {
+
+    const match = String(booking.address)
+      .match(/https?:\/\/[^\s]+/i);
+
+    if (match) {
+      rawUrl = match[0].replace(/[),.;]+$/, "");
+    }
+
+  }
+
+  // Validate Maps URL
+
+  if (rawUrl) {
+
+    try {
+
+      const url = new URL(rawUrl);
+      const host = url.hostname.toLowerCase();
+
+      if (
+        url.protocol === "https:" &&
+        (
+          host === "google.com" ||
+          host.endsWith(".google.com") ||
+          host === "maps.app.goo.gl" ||
+          host === "goo.gl"
+        )
+      ) {
+
+        return url.href;
+
+      }
+
+    } catch(error) {}
+
+  }
+
+  // Use saved coordinates if available
+
+  const lat = Number(booking.latitude);
+  const lng = Number(booking.longitude);
+
+  if (
+    booking.latitude !== undefined &&
+    booking.longitude !== undefined &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 &&
+    lng >= -180 && lng <= 180
+  ) {
+
+    return `https://www.google.com/maps?q=${lat},${lng}`;
+
+  }
+
+  return "";
+
+}
+
+
 // DISPLAY BOOKINGS
 
 function renderBookings(bookings) {
 
   const list = $("bookingList");
+
   list.innerHTML = "";
 
   $("bookingMessage").textContent =
@@ -306,13 +466,13 @@ function renderBookings(bookings) {
   bookings.forEach(booking => {
 
     const card = document.createElement("div");
+
     card.className = "booking";
 
     const fields = [
       ["Booking ID", booking.id],
       ["Customer Name", booking.name],
       ["Phone", booking.phone],
-      ["Address", booking.address],
       ["Service", booking.service],
       ["Date & Time", booking.date],
       ["Payment", booking.payment]
@@ -321,10 +481,13 @@ function renderBookings(bookings) {
     fields.forEach(([label,value]) => {
 
       const p = document.createElement("p");
+
       const strong = document.createElement("strong");
 
       strong.textContent = label + ": ";
+
       p.appendChild(strong);
+
       p.appendChild(
         document.createTextNode(value || "Not available")
       );
@@ -333,10 +496,73 @@ function renderBookings(bookings) {
 
     });
 
+
+    // CUSTOMER ADDRESS
+
+    const address = document.createElement("p");
+
+    const addressLabel = document.createElement("strong");
+
+    addressLabel.textContent = "Address: ";
+
+    address.appendChild(addressLabel);
+
+    address.appendChild(
+      document.createTextNode(
+        booking.address || "Not available"
+      )
+    );
+
+    card.appendChild(address);
+
+
+    // GOOGLE MAPS BUTTON
+
+    const mapUrl = getMapUrl(booking);
+
+    if (mapUrl) {
+
+      const mapLink = document.createElement("a");
+
+      mapLink.href = mapUrl;
+
+      mapLink.target = "_blank";
+
+      mapLink.rel = "noopener noreferrer";
+
+      mapLink.className = "map-link";
+
+      mapLink.textContent = "📍 Open Google Maps";
+
+      card.appendChild(mapLink);
+
+    } else {
+
+      const noMap = document.createElement("p");
+
+      noMap.className = "no-map";
+
+      noMap.textContent =
+        "Location link not available for this booking.";
+
+      card.appendChild(noMap);
+
+    }
+
+
+    // BOOKING STATUS
+
     const status = document.createElement("p");
+
     status.className = "status";
-    status.textContent = "Status: " + (booking.status || "Pending");
+
+    status.textContent =
+      "Status: " + (booking.status || "Pending");
+
     card.appendChild(status);
+
+
+    // STATUS BUTTONS
 
     const actions = [
       ["Accept", "Accepted"],
@@ -348,12 +574,15 @@ function renderBookings(bookings) {
     actions.forEach(([label,value]) => {
 
       const btn = document.createElement("button");
+
       btn.textContent = label;
 
       btn.disabled = booking.status === value;
 
       btn.addEventListener("click", () => {
+
         updateStatus(booking.id, value);
+
       });
 
       card.appendChild(btn);
@@ -366,14 +595,20 @@ function renderBookings(bookings) {
 
 }
 
-// UPDATE BOOKING STATUS
+
+// UPDATE STATUS
 
 async function updateStatus(bookingId, newStatus) {
 
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== ADMIN_UID) {
+  if (
+    !auth.currentUser ||
+    auth.currentUser.uid !== ADMIN_UID
+  ) {
+
     alert("Unauthorized access.");
+
     return;
+
   }
 
   const allowed = [
@@ -398,18 +633,24 @@ async function updateStatus(bookingId, newStatus) {
   } catch(error) {
 
     console.error(error);
+
     alert("Update failed: " + error.message);
 
   }
+
 }
+
 
 // LOGOUT
 
 $("logoutBtn").addEventListener("click", async () => {
 
   if (bookingListener) {
+
     bookingListener();
+
     bookingListener = null;
+
   }
 
   await auth.signOut();
