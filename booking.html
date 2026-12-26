@@ -9,217 +9,91 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f9f6;
-  color:#18332b;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f9f6;color:#18332b}
 
 .booking-header{
-  background:white;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 10px #0000000a;
+  background:white;padding:18px 6%;display:flex;
+  justify-content:space-between;align-items:center;
+  box-shadow:0 2px 10px #0000000a
 }
-
-.logo{
-  color:#16845c;
-  font-size:30px;
-  font-weight:800;
-  text-decoration:none;
-}
-
-.booking-header span{
-  font-size:12px;
-  font-weight:bold;
-  color:#16845c;
-  letter-spacing:1px;
-}
+.logo{color:#16845c;font-size:30px;font-weight:800;text-decoration:none}
+.booking-header span{font-size:12px;font-weight:bold;color:#16845c;letter-spacing:1px}
 
 .booking-hero{
   background:linear-gradient(135deg,#e4f7ed,#c9efdc);
-  text-align:center;
-  padding:45px 15px;
+  text-align:center;padding:45px 15px
 }
+.booking-hero h1{font-size:34px;margin:0 0 12px}
+.booking-hero p{color:#52645c;line-height:1.6}
 
-.booking-hero h1{
-  font-size:34px;
-  margin:0 0 12px;
+.account-container,.booking-container{
+  background:white;width:92%;max-width:700px;
+  margin:30px auto;padding:30px;border-radius:14px;
+  box-shadow:0 5px 25px #0000000b
 }
-
-.booking-hero p{
-  color:#52645c;
-  line-height:1.6;
-}
-
-.account-container,
-.booking-container{
-  background:white;
-  width:92%;
-  max-width:700px;
-  margin:30px auto;
-  padding:30px;
-  border-radius:14px;
-  box-shadow:0 5px 25px #0000000b;
-}
-
-.account-container h2,
-.booking-heading h2{
-  color:#16845c;
-  text-align:center;
-}
-
-.account-container>p{
-  text-align:center;
-}
-
+.account-container h2,.booking-heading h2{color:#16845c;text-align:center}
+.account-container>p{text-align:center}
 .account-section{
-  padding:18px;
-  margin-top:20px;
-  border:1px solid #e5eee9;
-  border-radius:10px;
+  padding:18px;margin-top:20px;
+  border:1px solid #e5eee9;border-radius:10px
 }
-
-.account-container h3,
-.booking-container h3{
-  color:#16845c;
-  font-size:18px;
-  margin-top:25px;
-  padding-bottom:12px;
-  border-bottom:1px solid #e5eee9;
+.account-container h3,.booking-container h3{
+  color:#16845c;font-size:18px;margin-top:25px;
+  padding-bottom:12px;border-bottom:1px solid #e5eee9
 }
+.booking-heading{text-align:center;margin-bottom:30px}
 
-.booking-heading{
-  text-align:center;
-  margin-bottom:30px;
-}
-
-label{
-  display:block;
-  font-weight:bold;
-  font-size:14px;
-  margin-top:15px;
-}
-
+label{display:block;font-weight:bold;font-size:14px;margin-top:15px}
 input,select,textarea{
-  width:100%;
-  padding:14px;
-  margin-top:8px;
-  border:1px solid #d5ded9;
-  border-radius:7px;
-  font-size:15px;
-  background:#fff;
-  outline:none;
+  width:100%;padding:14px;margin-top:8px;
+  border:1px solid #d5ded9;border-radius:7px;
+  font-size:15px;background:#fff;outline:none
 }
-
-input:focus,
-select:focus,
-textarea:focus{
-  border-color:#16845c;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
+input:focus,select:focus,textarea:focus{border-color:#16845c}
+textarea{min-height:100px;resize:vertical}
 
 button{
-  cursor:pointer;
-  border:none;
-  border-radius:7px;
-  padding:13px 18px;
-  font-weight:bold;
-  margin-top:15px;
-  background:#16845c;
-  color:white;
+  cursor:pointer;border:none;border-radius:7px;
+  padding:13px 18px;font-weight:bold;margin-top:15px;
+  background:#16845c;color:white
 }
-
-button:hover{
-  background:#116b49;
-}
-
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-#customerLogout{
-  background:#52645c;
-}
-
-#locationButton{
-  background:#eaf8f1;
-  color:#16845c;
-}
+button:hover{background:#116b49}
+button:disabled{opacity:.6;cursor:not-allowed}
+#customerLogout{background:#52645c}
+#locationButton{background:#eaf8f1;color:#16845c}
 
 .payment-box{
-  background:#eaf8f1;
-  border:1px solid #cce8d8;
-  padding:18px;
-  border-radius:8px;
-  margin-top:12px;
+  background:#eaf8f1;border:1px solid #cce8d8;
+  padding:18px;border-radius:8px;margin-top:12px
 }
+.payment-box strong{color:#16845c}
+.payment-box p{margin-bottom:0;font-size:14px}
 
-.payment-box strong{
-  color:#16845c;
+.price-box{
+  background:#eaf8f1;border:1px solid #cce8d8;
+  border-radius:10px;padding:18px;margin-top:15px;
 }
-
-.payment-box p{
-  margin-bottom:0;
-  font-size:14px;
-}
+.price-box p{margin:7px 0}
+.price-label{font-size:14px;color:#52645c}
+.price-amount{font-size:25px;font-weight:bold;color:#16845c}
+.price-note{font-size:12px;color:#64756d;line-height:1.5}
 
 .submit-btn{
-  width:100%;
-  margin-top:25px;
-  font-size:16px;
-  padding:16px;
+  width:100%;margin-top:25px;font-size:16px;padding:16px
 }
-
-#bookingMessage{
-  text-align:center;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-
-#customerBookings,
-#notificationList{
-  margin-top:20px;
-}
-
-.booking-card{
-  border:1px solid #d5ded9;
-  border-radius:8px;
-  padding:15px;
-  margin-top:12px;
-}
+#bookingMessage{text-align:center;font-weight:bold;overflow-wrap:anywhere}
+#customerBookings,#notificationList{margin-top:20px}
+.booking-card{border:1px solid #d5ded9;border-radius:8px;padding:15px;margin-top:12px}
 
 footer{
-  background:#18332b;
-  color:white;
-  text-align:center;
-  padding:25px 10px;
-  margin-top:40px;
+  background:#18332b;color:white;text-align:center;
+  padding:25px 10px;margin-top:40px
 }
 
 @media(max-width:600px){
-  .booking-header{
-    padding:15px 5%;
-  }
-
-  .booking-hero h1{
-    font-size:27px;
-  }
-
-  .account-container,
-  .booking-container{
-    padding:20px;
-    margin:20px auto;
-  }
+  .booking-header{padding:15px 5%}
+  .booking-hero h1{font-size:27px}
+  .account-container,.booking-container{padding:20px;margin:20px auto}
 }
 </style>
 </head>
@@ -236,70 +110,45 @@ footer{
   <p>Professional Home Cleaning Services in Bengaluru</p>
 </section>
 
-<!-- CUSTOMER ACCOUNT -->
-
 <div class="account-container" id="customerAccount">
-
   <h2>Customer Account</h2>
   <p id="customerStatus">Please login to book a service.</p>
 
   <div class="account-section" id="registerSection">
-
     <h3>Create New Account</h3>
-
     <form id="customerRegisterForm">
-
       <label>Full Name</label>
-      <input id="customerName" type="text"
-        placeholder="Enter your full name" required>
+      <input id="customerName" type="text" placeholder="Enter your full name" required>
 
       <label>Email Address</label>
-      <input id="customerEmail" type="email"
-        placeholder="Enter your email" required>
+      <input id="customerEmail" type="email" placeholder="Enter your email" required>
 
       <label>Password</label>
-      <input id="customerPassword" type="password"
-        minlength="6" placeholder="Minimum 6 characters" required>
+      <input id="customerPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
 
-      <button type="submit" id="registerButton">
-        Create Account
-      </button>
-
+      <button type="submit" id="registerButton">Create Account</button>
     </form>
   </div>
 
   <div class="account-section" id="loginSection">
-
     <h3>Already Have an Account?</h3>
-
     <form id="customerLoginForm">
-
       <label>Email Address</label>
-      <input id="loginEmail" type="email"
-        placeholder="Enter your email" required>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required>
 
       <label>Password</label>
-      <input id="loginPassword" type="password"
-        placeholder="Enter your password" required>
+      <input id="loginPassword" type="password" placeholder="Enter your password" required>
 
       <button type="submit">Login</button>
-
     </form>
   </div>
 
-  <button type="button" id="customerLogout" style="display:none">
-    Logout
-  </button>
-
+  <button type="button" id="customerLogout" style="display:none">Logout</button>
   <div id="customerBookings"></div>
   <div id="notificationList"></div>
-
 </div>
 
-<!-- BOOKING FORM -->
-
 <div class="booking-container">
-
   <div class="booking-heading">
     <h2>Cleaning Service Booking</h2>
     <p>Fill in your details to schedule your service.</p>
@@ -310,7 +159,6 @@ footer{
     <h3>01. Select Your Service</h3>
 
     <label>Cleaning Service</label>
-
     <select id="service" required>
       <option value="">Choose Service</option>
       <option>Home Cleaning</option>
@@ -326,14 +174,17 @@ footer{
       <option>Move-in / Move-out Cleaning</option>
     </select>
 
-    <!-- PROPERTY DETAILS -->
+    <!-- SERVICE PRICE DISPLAY -->
+    <div class="price-box" id="servicePriceBox" aria-live="polite">
+      <p class="price-label">Selected Service Price</p>
+      <p class="price-amount" id="servicePrice">Select a service</p>
+      <p class="price-note" id="priceNote">Choose a cleaning service to view its price.</p>
+    </div>
 
     <div id="propertyDetails" style="display:none">
-
       <h3>02. Property Details</h3>
 
       <label>Property Condition</label>
-
       <select id="propertyType">
         <option value="">Select Condition</option>
         <option>Furnished</option>
@@ -341,7 +192,6 @@ footer{
       </select>
 
       <label>Property Size</label>
-
       <select id="propertySize">
         <option value="">Select Size</option>
         <option>1 BHK</option>
@@ -350,27 +200,20 @@ footer{
         <option>4 BHK</option>
         <option>Villa</option>
       </select>
-
     </div>
 
     <h3>03. Customer Details</h3>
 
     <label>Full Name</label>
-    <input id="name" type="text"
-      placeholder="Enter your full name" required>
+    <input id="name" type="text" placeholder="Enter your full name" required>
 
     <label>Mobile Number</label>
-    <input id="phone" type="tel"
-      placeholder="Enter mobile number" required>
+    <input id="phone" type="tel" placeholder="Enter mobile number" required>
 
     <label>Full Address</label>
-    <textarea id="address"
-      placeholder="Enter your complete address" required></textarea>
+    <textarea id="address" placeholder="Enter your complete address" required></textarea>
 
-    <button type="button" id="locationButton">
-      📍 Use My Current Location
-    </button>
-
+    <button type="button" id="locationButton">📍 Use My Current Location</button>
     <p id="locationMessage"></p>
 
     <h3>04. Booking Schedule</h3>
@@ -379,7 +222,6 @@ footer{
     <input id="date" type="date" required>
 
     <label>Preferred Time</label>
-
     <select id="preferredTime" required>
       <option value="">Select Time</option>
       <option>8 AM - 10 AM</option>
@@ -396,14 +238,10 @@ footer{
       <p>Pay after service completion.</p>
     </div>
 
-    <button type="submit" class="submit-btn" id="bookingButton">
-      Confirm Booking
-    </button>
-
+    <button type="submit" class="submit-btn" id="bookingButton">Confirm Booking</button>
     <p id="bookingMessage"></p>
 
   </form>
-
 </div>
 
 <footer>
@@ -412,16 +250,13 @@ footer{
   <p>© 2026 Clenora. All Rights Reserved.</p>
 </footer>
 
-<!-- FIREBASE SDK -->
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
 // =====================================
-// CLENORA FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 // =====================================
 
 const firebaseConfig = {
@@ -439,7 +274,6 @@ if (!firebase.apps.length) {
 
 const auth = firebase.auth();
 const db = firebase.firestore();
-
 const $ = id => document.getElementById(id);
 
 let currentLocationLink = "";
@@ -448,16 +282,67 @@ let notificationListener = null;
 let bookingInProgress = false;
 
 // =====================================
+// SERVICE PRICES
+// =====================================
+
+const servicePrices = {
+  "Home Cleaning": {
+    price: 3999,
+    type: "starting"
+  },
+  "Deep Cleaning": {
+    price: 3999,
+    type: "starting"
+  },
+  "Bathroom Cleaning": {
+    price: 450,
+    type: "fixed"
+  },
+  "Kitchen Cleaning": {
+    price: 1999,
+    type: "fixed"
+  }
+};
+
+function updateServicePrice() {
+  const service = $("service").value;
+  const price = servicePrices[service];
+
+  if (!service) {
+    $("servicePrice").textContent = "Select a service";
+    $("priceNote").textContent =
+      "Choose a cleaning service to view its price.";
+    return;
+  }
+
+  if (!price) {
+    $("servicePrice").textContent = "Price on request";
+    $("priceNote").textContent =
+      "Our team will confirm the price for this service.";
+    return;
+  }
+
+  $("servicePrice").textContent =
+    "₹" + price.price.toLocaleString("en-IN");
+
+  if (price.type === "starting") {
+    $("priceNote").textContent =
+      "Starting price. Final price may vary depending on property details.";
+  } else {
+    $("priceNote").textContent =
+      "Listed service price. Cash payment after service completion.";
+  }
+}
+
+// =====================================
 // DATE SETUP
 // =====================================
 
 const bookingDate = $("date");
-
 const today = new Date();
 
 const localDate = new Date(
-  today.getTime() -
-  today.getTimezoneOffset() * 60000
+  today.getTime() - today.getTimezoneOffset() * 60000
 ).toISOString().split("T")[0];
 
 bookingDate.min = localDate;
@@ -472,7 +357,6 @@ const propertyType = $("propertyType");
 const propertySize = $("propertySize");
 
 function updatePropertyDetails() {
-
   const service = serviceSelect.value;
 
   const showProperty =
@@ -489,484 +373,297 @@ function updatePropertyDetails() {
     propertyType.value = "";
     propertySize.value = "";
   }
+
+  updateServicePrice();
 }
 
-serviceSelect.addEventListener(
-  "change",
-  updatePropertyDetails
-);
+serviceSelect.addEventListener("change", updatePropertyDetails);
 
 // =====================================
 // HOME PAGE SERVICE SELECTION
 // =====================================
 
-const params = new URLSearchParams(
-  window.location.search
-);
-
+const params = new URLSearchParams(window.location.search);
 const selectedService = params.get("service");
 
 if (selectedService) {
   serviceSelect.value = selectedService;
   updatePropertyDetails();
+} else {
+  updateServicePrice();
 }
 
 // =====================================
 // CUSTOMER REGISTRATION
 // =====================================
 
-$("customerRegisterForm").addEventListener(
-  "submit",
-  async event => {
+$("customerRegisterForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    event.preventDefault();
+  const name = $("customerName").value.trim();
+  const email = $("customerEmail").value.trim();
+  const password = $("customerPassword").value;
 
-    const name = $("customerName").value.trim();
-    const email = $("customerEmail").value.trim();
-    const password = $("customerPassword").value;
-
-    if (password.length < 6) {
-      alert("Password must be at least 6 characters.");
-      return;
-    }
-
-    const button = $("registerButton");
-    button.disabled = true;
-    button.textContent = "Creating Account...";
-
-    try {
-
-      const result =
-        await auth.createUserWithEmailAndPassword(
-          email,
-          password
-        );
-
-      await result.user.updateProfile({
-        displayName: name
-      });
-
-      await db.collection("customers")
-        .doc(result.user.uid)
-        .set({
-
-          name: name,
-          email: result.user.email,
-
-          createdAt:
-            firebase.firestore.FieldValue.serverTimestamp()
-
-        });
-
-      $("customerRegisterForm").reset();
-
-      alert("Account created successfully!");
-
-    } catch (error) {
-
-      console.error("REGISTRATION ERROR:", error.code, error.message);
-
-      alert(
-        "Registration failed:\n" +
-        error.code + "\n" +
-        error.message
-      );
-
-    } finally {
-
-      button.disabled = false;
-      button.textContent = "Create Account";
-
-    }
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters.");
+    return;
   }
-);
+
+  const button = $("registerButton");
+  button.disabled = true;
+  button.textContent = "Creating Account...";
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(
+      email, password
+    );
+
+    await result.user.updateProfile({displayName: name});
+
+    await db.collection("customers").doc(result.user.uid).set({
+      name: name,
+      email: result.user.email,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    $("customerRegisterForm").reset();
+    alert("Account created successfully!");
+
+  } catch (error) {
+    console.error("REGISTRATION ERROR:", error.code, error.message);
+    alert("Registration failed:\n" + error.code + "\n" + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
+});
 
 // =====================================
 // CUSTOMER LOGIN
 // =====================================
 
-$("customerLoginForm").addEventListener(
-  "submit",
-  async event => {
+$("customerLoginForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    event.preventDefault();
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
 
-    try {
+    $("customerLoginForm").reset();
+    alert("Login successful!");
 
-      await auth.signInWithEmailAndPassword(
-        $("loginEmail").value.trim(),
-        $("loginPassword").value
-      );
-
-      $("customerLoginForm").reset();
-
-      alert("Login successful!");
-
-    } catch (error) {
-
-      console.error("LOGIN ERROR:", error);
-
-      alert(
-        "Login failed:\n" +
-        error.code + "\n" +
-        error.message
-      );
-
-    }
+  } catch (error) {
+    console.error("LOGIN ERROR:", error);
+    alert("Login failed:\n" + error.code + "\n" + error.message);
   }
-);
+});
 
 // =====================================
 // CUSTOMER LOGOUT
 // =====================================
 
-$("customerLogout").addEventListener(
-  "click",
-  async () => {
-
-    try {
-
-      await auth.signOut();
-
-    } catch (error) {
-
-      alert(error.message);
-
-    }
+$("customerLogout").addEventListener("click", async () => {
+  try {
+    await auth.signOut();
+  } catch (error) {
+    alert(error.message);
   }
-);
+});
 
 // =====================================
 // CURRENT LOCATION
 // =====================================
 
-$("locationButton").addEventListener(
-  "click",
-  () => {
+$("locationButton").addEventListener("click", () => {
+  const output = $("locationMessage");
 
-    const output = $("locationMessage");
-
-    if (!navigator.geolocation) {
-
-      output.textContent =
-        "Location is not supported by this browser.";
-
-      return;
-    }
-
-    output.textContent = "Getting your location...";
-
-    navigator.geolocation.getCurrentPosition(
-
-      position => {
-
-        const latitude = position.coords.latitude;
-        const longitude = position.coords.longitude;
-
-        currentLocationLink =
-          `https://www.google.com/maps?q=${latitude},${longitude}`;
-
-        output.textContent =
-          "Location added successfully.";
-
-      },
-
-      error => {
-
-        console.error("LOCATION ERROR:", error);
-
-        output.textContent =
-          "Could not get location. Please enter your address manually.";
-
-      },
-
-      {
-        enableHighAccuracy: true,
-        timeout: 15000
-      }
-
-    );
+  if (!navigator.geolocation) {
+    output.textContent = "Location is not supported by this browser.";
+    return;
   }
-);
+
+  output.textContent = "Getting your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      currentLocationLink =
+        `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+      output.textContent = "Location added successfully.";
+    },
+    error => {
+      console.error("LOCATION ERROR:", error);
+      output.textContent =
+        "Could not get location. Please enter your address manually.";
+    },
+    {enableHighAccuracy:true, timeout:15000}
+  );
+});
 
 // =====================================
 // BOOKING SUBMISSION
 // =====================================
 
-$("bookingForm").addEventListener(
-  "submit",
-  async event => {
+$("bookingForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    event.preventDefault();
+  if (bookingInProgress) return;
 
-    if (bookingInProgress) return;
+  const user = auth.currentUser;
 
-    const user = auth.currentUser;
-
-    if (!user) {
-
-      alert("Please login before booking.");
-
-      $("customerAccount").scrollIntoView({
-        behavior: "smooth"
-      });
-
-      return;
-    }
-
-    const name = $("name").value.trim();
-    const phone = $("phone").value.trim();
-    let address = $("address").value.trim();
-    let service = $("service").value;
-
-    const date = $("date").value;
-    const time = $("preferredTime").value;
-
-    if (
-      !name ||
-      !phone ||
-      !address ||
-      !service ||
-      !date ||
-      !time
-    ) {
-
-      alert("Please fill all required fields.");
-      return;
-    }
-
-    if (
-      service === "Home Cleaning" ||
-      service === "Deep Cleaning"
-    ) {
-
-      if (!propertyType.value || !propertySize.value) {
-
-        alert(
-          "Please select property condition and size."
-        );
-
-        return;
-      }
-
-      service +=
-        " - " +
-        propertyType.value +
-        " - " +
-        propertySize.value;
-    }
-
-    if (currentLocationLink) {
-
-      address +=
-        " | Google Maps Location: " +
-        currentLocationLink;
-
-    }
-
-    const button = $("bookingButton");
-    const message = $("bookingMessage");
-
-    bookingInProgress = true;
-
-    button.disabled = true;
-    button.textContent = "Processing Booking...";
-
-    message.textContent = "Please wait...";
-
-    try {
-
-      // Refresh authentication token
-
-      await user.getIdToken(true);
-
-      // Generate Booking ID
-
-      const bookingId = "CH" + Date.now();
-
-      // Data must match Firestore Rules
-
-      const bookingData = {
-
-        customerId: user.uid,
-
-        name: name,
-
-        phone: phone,
-
-        address: address,
-
-        service: service,
-
-        date: date + " | " + time,
-
-        payment: "Cash",
-
-        status: "Pending",
-
-        createdAt:
-          firebase.firestore.FieldValue.serverTimestamp()
-
-      };
-
-      // Save booking in Firestore
-
-      await db.collection("bookings")
-        .doc(bookingId)
-        .set(bookingData);
-
-      // Success message
-
-      message.textContent =
-        "Booking successful! Your Booking ID: " +
-        bookingId;
-
-      message.style.color = "#16845c";
-
-      $("bookingForm").reset();
-
-      updatePropertyDetails();
-
-      $("locationMessage").textContent = "";
-
-      currentLocationLink = "";
-
-      alert(
-        "Booking successful!\nYour Booking ID: " +
-        bookingId
-      );
-
-    } catch (error) {
-
-      console.error(
-        "BOOKING ERROR CODE:",
-        error.code
-      );
-
-      console.error(
-        "BOOKING ERROR MESSAGE:",
-        error.message
-      );
-
-      message.textContent =
-        "Booking failed: " +
-        error.code +
-        " - " +
-        error.message;
-
-      message.style.color = "#d93025";
-
-    } finally {
-
-      bookingInProgress = false;
-
-      button.disabled = false;
-      button.textContent = "Confirm Booking";
-
-    }
+  if (!user) {
+    alert("Please login before booking.");
+    $("customerAccount").scrollIntoView({behavior:"smooth"});
+    return;
   }
-);
+
+  const name = $("name").value.trim();
+  const phone = $("phone").value.trim();
+  let address = $("address").value.trim();
+  let service = $("service").value;
+
+  const date = $("date").value;
+  const time = $("preferredTime").value;
+
+  if (!name || !phone || !address || !service || !date || !time) {
+    alert("Please fill all required fields.");
+    return;
+  }
+
+  if (
+    service === "Home Cleaning" ||
+    service === "Deep Cleaning"
+  ) {
+    if (!propertyType.value || !propertySize.value) {
+      alert("Please select property condition and size.");
+      return;
+    }
+
+    service += " - " + propertyType.value + " - " + propertySize.value;
+  }
+
+  if (currentLocationLink) {
+    address += " | Google Maps Location: " + currentLocationLink;
+  }
+
+  const button = $("bookingButton");
+  const message = $("bookingMessage");
+
+  bookingInProgress = true;
+  button.disabled = true;
+  button.textContent = "Processing Booking...";
+  message.textContent = "Please wait...";
+
+  try {
+    await user.getIdToken(true);
+
+    const bookingId = "CH" + Date.now();
+
+    const bookingData = {
+      customerId: user.uid,
+      name: name,
+      phone: phone,
+      address: address,
+      service: service,
+      date: date + " | " + time,
+      payment: "Cash",
+      status: "Pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    await db.collection("bookings").doc(bookingId).set(bookingData);
+
+    message.textContent =
+      "Booking successful! Your Booking ID: " + bookingId;
+    message.style.color = "#16845c";
+
+    $("bookingForm").reset();
+    updatePropertyDetails();
+    $("locationMessage").textContent = "";
+    currentLocationLink = "";
+
+    alert("Booking successful!\nYour Booking ID: " + bookingId);
+
+  } catch (error) {
+    console.error("BOOKING ERROR CODE:", error.code);
+    console.error("BOOKING ERROR MESSAGE:", error.message);
+
+    message.textContent =
+      "Booking failed: " + error.code + " - " + error.message;
+    message.style.color = "#d93025";
+
+  } finally {
+    bookingInProgress = false;
+    button.disabled = false;
+    button.textContent = "Confirm Booking";
+  }
+});
 
 // =====================================
 // CUSTOMER BOOKING HISTORY
 // =====================================
 
 function loadCustomerBookings(user) {
-
   const list = $("customerBookings");
 
-  if (customerListener) {
-    customerListener();
-  }
+  if (customerListener) customerListener();
 
   customerListener = db.collection("bookings")
-
     .where("customerId", "==", user.uid)
+    .onSnapshot(snapshot => {
 
-    .onSnapshot(
+      const bookings = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
 
-      snapshot => {
+      bookings.sort((a, b) => {
+        const timeA = a.createdAt?.toMillis?.() || 0;
+        const timeB = b.createdAt?.toMillis?.() || 0;
+        return timeB - timeA;
+      });
 
-        const bookings = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
+      list.innerHTML = "<h3>My Bookings</h3>";
 
-        bookings.sort((a, b) => {
-
-          const timeA =
-            a.createdAt?.toMillis?.() || 0;
-
-          const timeB =
-            b.createdAt?.toMillis?.() || 0;
-
-          return timeB - timeA;
-
-        });
-
-        list.innerHTML = "<h3>My Bookings</h3>";
-
-        if (!bookings.length) {
-
-          list.innerHTML += "<p>No bookings yet.</p>";
-
-          return;
-        }
-
-        bookings.forEach(booking => {
-
-          const card = document.createElement("div");
-
-          card.className = "booking-card";
-
-          const details = [
-
-            ["Booking ID", booking.id],
-            ["Service", booking.service],
-            ["Date", booking.date],
-            ["Status", booking.status],
-            ["Payment", booking.payment]
-
-          ];
-
-          details.forEach(([label, value]) => {
-
-            const p = document.createElement("p");
-
-            const strong = document.createElement("strong");
-
-            strong.textContent = label + ": ";
-
-            p.appendChild(strong);
-
-            p.appendChild(
-              document.createTextNode(value || "")
-            );
-
-            card.appendChild(p);
-
-          });
-
-          list.appendChild(card);
-
-        });
-
-      },
-
-      error => {
-
-        console.error(
-          "BOOKING HISTORY ERROR:",
-          error
-        );
-
-        list.textContent =
-          "Unable to load bookings: " +
-          error.message;
-
+      if (!bookings.length) {
+        list.innerHTML += "<p>No bookings yet.</p>";
+        return;
       }
 
-    );
+      bookings.forEach(booking => {
+        const card = document.createElement("div");
+        card.className = "booking-card";
+
+        const details = [
+          ["Booking ID", booking.id],
+          ["Service", booking.service],
+          ["Date", booking.date],
+          ["Status", booking.status],
+          ["Payment", booking.payment]
+        ];
+
+        details.forEach(([label, value]) => {
+          const p = document.createElement("p");
+          const strong = document.createElement("strong");
+
+          strong.textContent = label + ": ";
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(value || ""));
+          card.appendChild(p);
+        });
+
+        list.appendChild(card);
+      });
+
+    }, error => {
+      console.error("BOOKING HISTORY ERROR:", error);
+      list.textContent = "Unable to load bookings: " + error.message;
+    });
 }
 
 // =====================================
@@ -974,55 +671,31 @@ function loadCustomerBookings(user) {
 // =====================================
 
 function loadNotifications(user) {
-
   const list = $("notificationList");
 
-  if (notificationListener) {
-    notificationListener();
-  }
+  if (notificationListener) notificationListener();
 
   notificationListener = db.collection("bookings")
-
     .where("customerId", "==", user.uid)
+    .onSnapshot(snapshot => {
 
-    .onSnapshot(
+      list.innerHTML = "<h3>Notifications</h3>";
 
-      snapshot => {
+      snapshot.docChanges().forEach(change => {
+        if (change.type === "modified") {
+          const booking = change.doc.data();
+          const item = document.createElement("p");
 
-        list.innerHTML = "<h3>Notifications</h3>";
+          item.textContent =
+            "Booking " + change.doc.id + " updated: " + booking.status;
 
-        snapshot.docChanges().forEach(change => {
+          list.appendChild(item);
+        }
+      });
 
-          if (change.type === "modified") {
-
-            const booking = change.doc.data();
-
-            const item = document.createElement("p");
-
-            item.textContent =
-              "Booking " +
-              change.doc.id +
-              " updated: " +
-              booking.status;
-
-            list.appendChild(item);
-
-          }
-
-        });
-
-      },
-
-      error => {
-
-        console.error(
-          "NOTIFICATION ERROR:",
-          error
-        );
-
-      }
-
-    );
+    }, error => {
+      console.error("NOTIFICATION ERROR:", error);
+    });
 }
 
 // =====================================
@@ -1032,17 +705,13 @@ function loadNotifications(user) {
 auth.onAuthStateChanged(user => {
 
   if (customerListener) {
-
     customerListener();
     customerListener = null;
-
   }
 
   if (notificationListener) {
-
     notificationListener();
     notificationListener = null;
-
   }
 
   const registerSection = $("registerSection");
@@ -1050,15 +719,12 @@ auth.onAuthStateChanged(user => {
   const logoutButton = $("customerLogout");
 
   if (user) {
-
     registerSection.style.display = "none";
     loginSection.style.display = "none";
-
     logoutButton.style.display = "block";
 
     $("customerStatus").textContent =
-      "Logged in as " +
-      (user.displayName || user.email);
+      "Logged in as " + (user.displayName || user.email);
 
     loadCustomerBookings(user);
     loadNotifications(user);
@@ -1066,10 +732,8 @@ auth.onAuthStateChanged(user => {
     $("name").value = user.displayName || "";
 
   } else {
-
     registerSection.style.display = "block";
     loginSection.style.display = "block";
-
     logoutButton.style.display = "none";
 
     $("customerStatus").textContent =
@@ -1077,13 +741,11 @@ auth.onAuthStateChanged(user => {
 
     $("customerBookings").innerHTML = "";
     $("notificationList").innerHTML = "";
-
   }
 
 });
 
 console.log("Clenora Booking Firebase Loaded");
-
 </script>
 
 </body>
