@@ -46,288 +46,240 @@ footer{text-align:center;color:#718078;font-size:13px;padding:25px 10px}
 </head>
 
 <body>
-
 <header>
-  <h1>Clenora</h1>
-  <p>Professional Home Cleaning Services in Bengaluru</p>
+<h1>Clenora</h1>
+<p>Professional Home Cleaning Services in Bengaluru</p>
 </header>
 
 <div class="container">
 
-  <section class="card">
-    <h2>Customer Account</h2>
-    <div id="accountMessage" class="message"></div>
+<section class="card">
+<h2>Customer Account</h2>
+<div id="accountMessage" class="message"></div>
 
-    <div id="loggedOut">
-      <label>Email Address</label>
-      <input type="email" id="email" placeholder="Enter your email">
+<div id="loggedOut">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email">
 
-      <label>Password</label>
-      <input type="password" id="password" placeholder="Enter password">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
 
-      <div class="row" style="margin-top:15px">
-        <button type="button" onclick="registerUser()">Create Account</button>
-        <button type="button" class="secondary" onclick="loginUser()">Login</button>
-      </div>
-      <p class="note">Create an account or log in before placing a booking.</p>
-    </div>
+<div class="row" style="margin-top:15px">
+<button type="button" onclick="registerUser()">Create Account</button>
+<button type="button" class="secondary" onclick="loginUser()">Login</button>
+</div>
+<p class="note">Create an account or log in before placing a booking.</p>
+</div>
 
-    <div id="loggedIn" class="hidden">
-      <p>Logged in as: <strong id="userEmail"></strong></p>
-      <button type="button" class="secondary" onclick="logoutUser()">Logout</button>
-    </div>
-  </section>
+<div id="loggedIn" class="hidden">
+<p>Logged in as: <strong id="userEmail"></strong></p>
+<button type="button" class="secondary" onclick="logoutUser()">Logout</button>
+</div>
+</section>
 
-  <section class="card">
-    <h2>Select Your Services</h2>
-    <p class="note">You can select more than one service. The relevant options will appear below.</p>
+<section class="card">
+<h2>Select Your Services</h2>
+<p class="note">You can select more than one service.</p>
 
-    <div class="service-grid">
+<div class="service-grid">
+<label class="service-option"><input type="checkbox" class="service-check" value="Home Cleaning"><span><strong>Home Cleaning</strong><small>Starting from ₹3,999</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Home Cleaning">
-        <span><strong>Home Cleaning</strong><small>Starting from ₹3,999</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Full House Deep Cleaning"><span><strong>Full House Deep Cleaning</strong><small>Starting from ₹5,749</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Full House Deep Cleaning">
-        <span><strong>Full House Deep Cleaning</strong><small>Starting from ₹5,749</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Sofa Cleaning"><span><strong>Sofa Cleaning</strong><small>From ₹150 per seat</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Sofa Cleaning">
-        <span><strong>Sofa Cleaning</strong><small>From ₹150 per seat</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Bathroom Cleaning"><span><strong>Bathroom Cleaning</strong><small>₹450 per bathroom</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Bathroom Cleaning">
-        <span><strong>Bathroom Cleaning</strong><small>₹450 per bathroom</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Kitchen Cleaning"><span><strong>Kitchen Cleaning</strong><small>₹1,999 per kitchen</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Kitchen Cleaning">
-        <span><strong>Kitchen Cleaning</strong><small>₹1,999 per kitchen</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Window Cleaning"><span><strong>Window Cleaning</strong><small>Price on Request</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Window Cleaning">
-        <span><strong>Window Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Balcony Cleaning"><span><strong>Balcony Cleaning</strong><small>Price on Request</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Balcony Cleaning">
-        <span><strong>Balcony Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Mattress Cleaning"><span><strong>Mattress Cleaning</strong><small>Price on Request</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Mattress Cleaning">
-        <span><strong>Mattress Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Carpet Cleaning"><span><strong>Carpet Cleaning</strong><small>Price on Request</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Carpet Cleaning">
-        <span><strong>Carpet Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Chimney Cleaning"><span><strong>Chimney Cleaning</strong><small>Price on Request</small></span></label>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Chimney Cleaning">
-        <span><strong>Chimney Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<label class="service-option"><input type="checkbox" class="service-check" value="Move-in / Move-out Cleaning"><span><strong>Move-in / Move-out Cleaning</strong><small>Price on Request</small></span></label>
+</div>
+</section>
 
-      <label class="service-option">
-        <input type="checkbox" class="service-check" value="Move-in / Move-out Cleaning">
-        <span><strong>Move-in / Move-out Cleaning</strong><small>Price on Request</small></span>
-      </label>
+<section class="card service-panel hidden" id="panel-home">
+<h2>Home Cleaning</h2>
+<p class="price">Starting from ₹3,999</p>
+<p class="note">Final price will be confirmed based on property requirements.</p>
+</section>
 
-    </div>
-  </section>
+<section class="card service-panel hidden" id="panel-deep">
+<h2>Full House Deep Cleaning</h2>
 
-  <section class="card service-panel hidden" id="panel-home">
-    <h2>Home Cleaning</h2>
-    <p class="price">Starting from ₹3,999</p>
-    <p class="note">The final price will be confirmed based on your property requirements.</p>
-  </section>
+<div class="row">
+<div>
+<label>Property Type</label>
+<select id="homeType">
+<option value="">Select Property Type</option>
+<option>Flat / Apartment</option>
+<option>Independent House</option>
+<option>Duplex / G+1</option>
+<option>G+2 and above</option>
+</select>
+</div>
 
-  <section class="card service-panel hidden" id="panel-deep">
-    <h2>Full House Deep Cleaning</h2>
+<div>
+<label>Home Size</label>
+<select id="homeSize">
+<option value="">Select BHK</option>
+<option>1 BHK</option>
+<option>2 BHK</option>
+<option>3 BHK</option>
+<option>4 BHK</option>
+<option>5+ BHK</option>
+</select>
+</div>
+</div>
 
-    <div class="row">
-      <div>
-        <label>Property Type</label>
-        <select id="homeType">
-          <option value="">Select Property Type</option>
-          <option value="Flat / Apartment">Flat / Apartment</option>
-          <option value="Independent House">Independent House</option>
-          <option value="Duplex / G+1">Duplex / G+1</option>
-          <option value="G+2 and above">G+2 and above</option>
-        </select>
-      </div>
+<label>Cleaning Plan</label>
+<select id="deepPlan">
+<option value="Premium">Premium</option>
+<option value="Lite">Lite</option>
+</select>
 
-      <div>
-        <label>Home Size</label>
-        <select id="homeSize">
-          <option value="">Select BHK</option>
-          <option value="1 BHK">1 BHK</option>
-          <option value="2 BHK">2 BHK</option>
-          <option value="3 BHK">3 BHK</option>
-          <option value="4 BHK">4 BHK</option>
-          <option value="5+ BHK">5+ BHK</option>
-        </select>
-      </div>
-    </div>
+<label>Home Condition</label>
+<select id="homeCondition">
+<option value="Empty">Empty Home</option>
+<option value="Lived in">Lived-in Home (+₹1,250)</option>
+</select>
 
-    <label>Cleaning Plan</label>
-    <select id="deepPlan">
-      <option value="Premium">Premium</option>
-      <option value="Lite">Lite</option>
-    </select>
+<label>Home Area</label>
+<select id="homeArea">
+<option value="Within 3000 sq ft">Within 3,000 sq ft</option>
+<option value="Above 3000 sq ft">Above 3,000 sq ft</option>
+</select>
 
-    <label>Home Condition</label>
-    <select id="homeCondition">
-      <option value="Empty">Empty Home</option>
-      <option value="Lived in">Lived-in Home (+₹1,250)</option>
-    </select>
+<p class="note">G+2 and above or homes larger than 3,000 sq ft require a site visit. Lite plan is ₹2,300 less than Premium.</p>
+<div id="deepPrice" class="price">Select property details</div>
+</section>
 
-    <label>Home Area</label>
-    <select id="homeArea">
-      <option value="Within 3000 sq ft">Within 3,000 sq ft</option>
-      <option value="Above 3000 sq ft">Above 3,000 sq ft</option>
-    </select>
+<section class="card service-panel hidden" id="panel-sofa">
+<h2>Sofa Cleaning</h2>
+<div class="row">
+<div>
+<label>Sofa Cleaning Plan</label>
+<select id="sofaPlan">
+<option value="Vacuuming">Vacuuming - ₹175 / seat</option>
+<option value="Lite">Lite - ₹150 / seat</option>
+<option value="Premium">Premium - ₹350 / seat</option>
+</select>
+</div>
+<div>
+<label>Number of Seats</label>
+<select id="sofaSeats">
+<option value="1">1 Seat</option>
+<option value="2">2 Seats</option>
+<option value="3" selected>3 Seats</option>
+<option value="4">4 Seats</option>
+<option value="5">5 Seats</option>
+<option value="6">6 Seats</option>
+<option value="7">7 Seats</option>
+<option value="8">8 Seats</option>
+<option value="9">9 Seats</option>
+<option value="10">10 Seats</option>
+</select>
+</div>
+</div>
+<label>Sofa Material</label>
+<select id="sofaMaterial">
+<option value="Fabric">Fabric (Included)</option>
+<option value="Leather">Leather (+₹50 per seat)</option>
+</select>
+<div id="sofaPrice" class="price">₹525</div>
+</section>
 
-    <p class="note">G+2 and above properties or homes larger than 3,000 sq ft require a site visit and quotation. The Lite plan is ₹2,300 less than the Premium plan.</p>
-    <div id="deepPrice" class="price">Select property details</div>
-  </section>
+<section class="card service-panel hidden" id="panel-bath">
+<h2>Bathroom Cleaning</h2>
+<label>Number of Bathrooms</label>
+<select id="bathQty">
+<option value="1">1 Bathroom</option>
+<option value="2">2 Bathrooms</option>
+<option value="3">3 Bathrooms</option>
+<option value="4">4 Bathrooms</option>
+<option value="5">5 Bathrooms</option>
+</select>
+<p class="note">₹450 per bathroom</p>
+<div id="bathPrice" class="price">₹450</div>
+</section>
 
-  <section class="card service-panel hidden" id="panel-sofa">
-    <h2>Sofa Cleaning</h2>
+<section class="card service-panel hidden" id="panel-kitchen">
+<h2>Kitchen Cleaning</h2>
+<label>Number of Kitchens</label>
+<select id="kitchenQty">
+<option value="1">1 Kitchen</option>
+<option value="2">2 Kitchens</option>
+</select>
+<p class="note">₹1,999 per kitchen</p>
+<div id="kitchenPrice" class="price">₹1,999</div>
+</section>
 
-    <div class="row">
-      <div>
-        <label>Sofa Cleaning Plan</label>
-        <select id="sofaPlan">
-          <option value="Vacuuming">Vacuuming - ₹175 / seat</option>
-          <option value="Lite">Lite - ₹150 / seat</option>
-          <option value="Premium">Premium - ₹350 / seat</option>
-        </select>
-      </div>
+<section class="card service-panel hidden" id="panel-request">
+<h2>Additional Service Details</h2>
+<p class="note">Quotation required for additional services.</p>
+<p class="quote">Price on Request</p>
+<label>Additional Details (Optional)</label>
+<textarea id="requestDetails" placeholder="Enter your requirements here"></textarea>
+</section>
 
-      <div>
-        <label>Number of Seats</label>
-        <select id="sofaSeats">
-          <option value="1">1 Seat</option>
-          <option value="2">2 Seats</option>
-          <option value="3" selected>3 Seats</option>
-          <option value="4">4 Seats</option>
-          <option value="5">5 Seats</option>
-          <option value="6">6 Seats</option>
-          <option value="7">7 Seats</option>
-          <option value="8">8 Seats</option>
-          <option value="9">9 Seats</option>
-          <option value="10">10 Seats</option>
-        </select>
-      </div>
-    </div>
+<section class="card">
+<h2>Customer Details</h2>
+<label>Full Name</label>
+<input type="text" id="customerName" placeholder="Enter your full name">
 
-    <label>Sofa Material</label>
-    <select id="sofaMaterial">
-      <option value="Fabric">Fabric (Included)</option>
-      <option value="Leather">Leather (+₹50 per seat)</option>
-    </select>
+<label>Mobile Number</label>
+<input type="tel" id="customerPhone" placeholder="10-digit mobile number" maxlength="10">
 
-    <div id="sofaPrice" class="price">₹525</div>
-  </section>
+<label>Full Address</label>
+<textarea id="customerAddress" placeholder="House number, street, area, Bengaluru"></textarea>
 
-  <section class="card service-panel hidden" id="panel-bath">
-    <h2>Bathroom Cleaning</h2>
-    <label>Number of Bathrooms</label>
-    <select id="bathQty">
-      <option value="1">1 Bathroom</option>
-      <option value="2">2 Bathrooms</option>
-      <option value="3">3 Bathrooms</option>
-      <option value="4">4 Bathrooms</option>
-      <option value="5">5 Bathrooms</option>
-    </select>
-    <p class="note">₹450 per bathroom</p>
-    <div id="bathPrice" class="price">₹450</div>
-  </section>
+<button type="button" class="secondary" style="margin-top:10px" onclick="getLocation()">Use My Current Location</button>
+<p id="locationMessage" class="note"></p>
 
-  <section class="card service-panel hidden" id="panel-kitchen">
-    <h2>Kitchen Cleaning</h2>
-    <label>Number of Kitchens</label>
-    <select id="kitchenQty">
-      <option value="1">1 Kitchen</option>
-      <option value="2">2 Kitchens</option>
-    </select>
-    <p class="note">₹1,999 per kitchen</p>
-    <div id="kitchenPrice" class="price">₹1,999</div>
-  </section>
+<div class="row">
+<div>
+<label>Booking Date</label>
+<input type="date" id="bookingDate">
+</div>
+<div>
+<label>Preferred Time</label>
+<select id="bookingTime">
+<option value="">Select Time</option>
+<option>8 AM - 10 AM</option>
+<option>10 AM - 12 PM</option>
+<option>12 PM - 2 PM</option>
+<option>2 PM - 4 PM</option>
+<option>4 PM - 6 PM</option>
+</select>
+</div>
+</div>
+</section>
 
-  <section class="card service-panel hidden" id="panel-request">
-    <h2>Additional Service Details</h2>
-    <p class="note">A quotation will be provided for Window, Balcony, Mattress, Carpet, Chimney and Move-in / Move-out Cleaning.</p>
-    <p class="quote">Price on Request</p>
-    <label>Additional Details (Optional)</label>
-    <textarea id="requestDetails" placeholder="Enter your requirements here"></textarea>
-  </section>
+<section class="card">
+<h2>Booking Summary</h2>
+<div id="summaryItems"><p class="note">Select your services to see the price.</p></div>
+<div class="total" id="totalPrice">Known Subtotal: ₹0</div>
+<p id="quoteMessage" class="quote"></p>
 
-  <section class="card">
-    <h2>Customer Details</h2>
+<label>Payment Method</label>
+<input type="text" value="Cash" disabled>
 
-    <label>Full Name</label>
-    <input type="text" id="customerName" placeholder="Enter your full name">
+<button type="button" id="bookButton" style="width:100%;margin-top:18px" onclick="submitBooking()">Confirm Booking</button>
+<div id="bookingMessage" class="message"></div>
+</section>
 
-    <label>Mobile Number</label>
-    <input type="tel" id="customerPhone" placeholder="10-digit mobile number" maxlength="10">
-
-    <label>Full Address</label>
-    <textarea id="customerAddress" placeholder="House number, street, area, Bengaluru"></textarea>
-
-    <button type="button" class="secondary" style="margin-top:10px" onclick="getLocation()">Use My Current Location</button>
-    <p id="locationMessage" class="note"></p>
-
-    <div class="row">
-      <div>
-        <label>Booking Date</label>
-        <input type="date" id="bookingDate">
-      </div>
-      <div>
-        <label>Preferred Time</label>
-        <select id="bookingTime">
-          <option value="">Select Time</option>
-          <option>8 AM - 10 AM</option>
-          <option>10 AM - 12 PM</option>
-          <option>12 PM - 2 PM</option>
-          <option>2 PM - 4 PM</option>
-          <option>4 PM - 6 PM</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Booking Summary</h2>
-
-    <div id="summaryItems">
-      <p class="note">Select your services to see the price.</p>
-    </div>
-
-    <div class="total" id="totalPrice">Known Subtotal: ₹0</div>
-    <p id="quoteMessage" class="quote"></p>
-
-    <label>Payment Method</label>
-    <input type="text" value="Cash" disabled>
-
-    <button type="button" id="bookButton" style="width:100%;margin-top:18px" onclick="submitBooking()">Confirm Booking</button>
-
-    <div id="bookingMessage" class="message"></div>
-  </section>
-
-  <section class="card hidden" id="myBookingsSection">
-    <h2>My Bookings</h2>
-    <div id="myBookings">
-      <p class="note">Your bookings will appear here.</p>
-    </div>
-  </section>
+<section class="card hidden" id="myBookingsSection">
+<h2>My Bookings</h2>
+<div id="myBookings"><p class="note">Your bookings will appear here.</p></div>
+</section>
 
 </div>
 
@@ -339,7 +291,7 @@ footer{text-align:center;color:#718078;font-size:13px;padding:25px 10px}
 
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZa2lc",
+  apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZA2lc",
   authDomain: "chinthiya-homecare.firebaseapp.com",
   projectId: "chinthiya-homecare",
   storageBucket: "chinthiya-homecare.firebasestorage.app",
@@ -447,7 +399,6 @@ function loadMyBookings(uid){
 
       snapshot.forEach(doc=>{
         const b = doc.data();
-
         html += `
           <div class="booking-item">
             <strong>Booking ID: ${escapeHTML(doc.id)}</strong>
@@ -455,8 +406,7 @@ function loadMyBookings(uid){
             <p><b>Date:</b> ${escapeHTML(b.date || "")}</p>
             <p><b>Status:</b> <span class="status">${escapeHTML(b.status || "Pending")}</span></p>
             <p><b>Payment:</b> ${escapeHTML(b.payment || "Cash")}</p>
-          </div>
-        `;
+          </div>`;
       });
 
       area.innerHTML = html;
@@ -548,7 +498,6 @@ function sofaCleaningPrice(){
   let price = rates[$("sofaPlan").value] * seats;
 
   if($("sofaMaterial").value === "Leather") price += 50 * seats;
-
   return price;
 }
 
@@ -620,7 +569,6 @@ function updateSummary(){
       : "₹" + item.price.toLocaleString("en-IN");
 
     if(item.price === null) amount.className = "quote";
-
     line.append(name,amount);
     area.appendChild(line);
   });
@@ -713,7 +661,6 @@ function getServiceDescription(){
   });
 
   descriptions.push("Known Subtotal: ₹" + result.subtotal.toLocaleString("en-IN"));
-
   if(result.quoteRequired) descriptions.push("Final quotation required");
 
   return descriptions.join(" || ");
@@ -819,13 +766,11 @@ if(requestedService){
   const matching = [...checks].find(check=>
     check.value.toLowerCase() === requestedService.toLowerCase()
   );
-
   if(matching) matching.checked = true;
 }
 
 updatePanels();
 updateSummary();
 </script>
-
 </body>
 </html>
