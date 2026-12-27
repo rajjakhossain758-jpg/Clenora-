@@ -1,789 +1,345 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Clenora | Booking Portal</title>
+<title>Clenora | Book Cleaning Services</title>
 <meta name="description" content="Book professional home cleaning services in Bengaluru with Clenora.">
 
 <style>
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f9f6;
-  color:#18332b;
-}
-
-.booking-header{
-  background:white;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 10px #0000000a;
-}
-
-.logo{
-  color:#16845c;
-  font-size:30px;
-  font-weight:800;
-  text-decoration:none;
-}
-
-.booking-header span{
-  font-size:12px;
-  font-weight:bold;
-  color:#16845c;
-  letter-spacing:1px;
-}
-
-.booking-hero{
-  background:linear-gradient(135deg,#e4f7ed,#c9efdc);
-  text-align:center;
-  padding:45px 15px;
-}
-
-.booking-hero h1{
-  font-size:34px;
-  margin:0 0 12px;
-}
-
-.booking-hero p{
-  color:#52645c;
-  line-height:1.6;
-}
-
-.account-container,
-.booking-container{
-  background:white;
-  width:92%;
-  max-width:850px;
-  margin:30px auto;
-  padding:30px;
-  border-radius:14px;
-  box-shadow:0 5px 25px #0000000b;
-}
-
-.account-container h2,
-.booking-heading h2{
-  color:#16845c;
-  text-align:center;
-}
-
-.account-container>p{
-  text-align:center;
-}
-
-.account-section{
-  padding:18px;
-  margin-top:20px;
-  border:1px solid #e5eee9;
-  border-radius:10px;
-}
-
-.account-container h3,
-.booking-container h3{
-  color:#16845c;
-  font-size:18px;
-  margin-top:25px;
-  padding-bottom:12px;
-  border-bottom:1px solid #e5eee9;
-}
-
-.booking-heading{
-  text-align:center;
-  margin-bottom:30px;
-}
-
-label{
-  display:block;
-  font-weight:bold;
-  font-size:14px;
-  margin-top:15px;
-}
-
-input,select,textarea{
-  width:100%;
-  padding:14px;
-  margin-top:8px;
-  border:1px solid #d5ded9;
-  border-radius:7px;
-  font-size:15px;
-  background:#fff;
-  outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
-  border-color:#16845c;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-button{
-  cursor:pointer;
-  border:none;
-  border-radius:7px;
-  padding:13px 18px;
-  font-weight:bold;
-  margin-top:15px;
-  background:#16845c;
-  color:white;
-}
-
-button:hover{background:#116b49}
-
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-#customerLogout{background:#52645c}
-
-#locationButton{
-  background:#eaf8f1;
-  color:#16845c;
-}
-
-.payment-box{
-  background:#eaf8f1;
-  border:1px solid #cce8d8;
-  padding:18px;
-  border-radius:8px;
-  margin-top:12px;
-}
-
-.payment-box strong{color:#16845c}
-
-.payment-box p{
-  margin-bottom:0;
-  font-size:14px;
-}
-
-.service-list{
-  border:1px solid #e5eee9;
-  padding:15px;
-  border-radius:10px;
-  margin-top:12px;
-}
-
-.service-option{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px 5px;
-  border-bottom:1px solid #edf2ef;
-  font-size:14px;
-  line-height:1.5;
-}
-
-.service-option:last-child{border-bottom:none}
-
-.service-option label{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:0;
-  font-weight:normal;
-  flex:1;
-  cursor:pointer;
-}
-
-.service-option input[type="checkbox"]{
-  width:19px;
-  height:19px;
-  margin:0;
-  accent-color:#16845c;
-  flex-shrink:0;
-}
-
-.service-option span{
-  color:#16845c;
-  font-weight:bold;
-  white-space:nowrap;
-  font-size:13px;
-}
-
-.quantity-box{
-  background:#f7fbf8;
-  padding:15px;
-  border-radius:9px;
-  margin-top:15px;
-}
-
-.quantity-box p{
-  font-size:13px;
-  color:#52645c;
-}
-
-.fullhouse-options{
-  margin-top:20px;
-  padding:18px;
-  background:#fff;
-  border:1px solid #dce9e1;
-  border-radius:12px;
-}
-
-.option-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin:12px 0 22px;
-}
-
-.option-card{
-  position:relative;
-  display:block;
-  border:1.5px solid #dce3e8;
-  border-radius:12px;
-  padding:15px;
-  margin:0;
-  cursor:pointer;
-  background:white;
-  min-width:0;
-}
-
-.option-card:has(input:checked){
-  border:2px solid #16845c;
-  background:#f0faf5;
-}
-
-.option-card input{
-  width:18px;
-  height:18px;
-  margin:0 0 10px;
-  accent-color:#16845c;
-}
-
-.option-card strong{
-  display:block;
-  font-size:15px;
-  color:#18332b;
-}
-
-.option-card small{
-  display:block;
-  margin-top:5px;
-  color:#66736d;
-  font-size:13px;
-}
-
-.option-card b{
-  display:block;
-  margin-top:9px;
-  color:#16845c;
-  font-size:17px;
-}
-
-.option-card .bhk-price{
-  color:#18332b;
-}
-
-.visit-warning{
-  background:#fff6e5;
-  border:1px solid #f1d49c;
-  color:#805500;
-  padding:13px;
-  border-radius:9px;
-  margin:12px 0;
-  font-size:14px;
-  line-height:1.5;
-}
-
-.price-box{
-  background:#eaf8f1;
-  border:1px solid #cce8d8;
-  padding:20px;
-  border-radius:10px;
-  margin-top:20px;
-}
-
-.price-box strong{color:#16845c}
-
-.price-amount{
-  font-size:28px;
-  font-weight:bold;
-  color:#16845c;
-  margin:10px 0;
-  overflow-wrap:anywhere;
-}
-
-.price-note{
-  font-size:13px;
-  color:#52645c;
-  line-height:1.6;
-}
-
-.price-breakdown{
-  margin-top:15px;
-  border-top:1px solid #cce8d8;
-  padding-top:12px;
-}
-
-.price-row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:6px 0;
-  font-size:14px;
-}
-
-.submit-btn{
-  width:100%;
-  margin-top:25px;
-  font-size:16px;
-  padding:16px;
-}
-
-#bookingMessage{
-  text-align:center;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-
-#customerBookings,#notificationList{
-  margin-top:20px;
-}
-
-.booking-card{
-  border:1px solid #d5ded9;
-  border-radius:8px;
-  padding:15px;
-  margin-top:12px;
-}
-
-footer{
-  background:#18332b;
-  color:white;
-  text-align:center;
-  padding:25px 10px;
-  margin-top:40px;
-}
-
-@media(max-width:600px){
-  .booking-header{padding:15px 5%}
-  .booking-hero h1{font-size:27px}
-  .account-container,.booking-container{
-    padding:20px;
-    margin:20px auto;
-  }
-  .service-option{font-size:13px}
-  .option-grid{gap:9px}
-  .option-card{padding:11px}
-  .option-card strong{font-size:13px}
-  .option-card b{font-size:15px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f8f5;color:#18332b}
+header{background:#16845c;color:white;padding:20px 15px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:7px 0 0;font-size:14px}
+.container{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+h2{font-size:21px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd9d1;border-radius:8px;font-size:15px;background:white;color:#18332b}
+textarea{min-height:80px;resize:vertical}
+button{border:0;border-radius:8px;padding:12px 17px;background:#16845c;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#52665d}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.service-option{border:1px solid #d5e2da;border-radius:10px;padding:13px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0}
+.service-option input{width:18px;height:18px;margin:2px 0 0}
+.service-option strong{display:block}
+.service-option small{display:block;color:#64776c;margin-top:5px;font-weight:normal}
+.service-panel{border:1px solid #dce9e0;background:#f9fcfa;border-radius:10px;padding:15px;margin-top:12px}
+.hidden{display:none!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#63766c;line-height:1.5}
+.price{font-size:21px;font-weight:bold;color:#16845c;margin-top:12px}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e6eee8;font-size:14px}
+.total{font-size:22px;font-weight:bold;color:#16845c;margin-top:14px}
+.quote{color:#a05b00;font-weight:bold}
+.message{padding:12px;border-radius:8px;margin:10px 0;font-size:14px;display:none;overflow-wrap:anywhere}
+.success{background:#e5f7eb;color:#17613d}
+.error{background:#ffeded;color:#a32929}
+.booking-item{border:1px solid #dce9e0;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.booking-item p{font-size:14px;line-height:1.5}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e5f2eb;color:#17613d;font-size:12px;font-weight:bold}
+footer{text-align:center;color:#718078;font-size:13px;padding:25px 10px}
+@media(max-width:550px){.row{grid-template-columns:1fr}.card{padding:16px}header h1{font-size:26px}}
 </style>
 </head>
 
 <body>
 
-<header class="booking-header">
-  <a href="index.html" class="logo">Clenora</a>
-  <span>BOOKING PORTAL</span>
+<header>
+  <h1>Clenora</h1>
+  <p>Professional Home Cleaning Services in Bengaluru</p>
 </header>
 
-<section class="booking-hero">
-  <h1>Book Your Service</h1>
-  <p>Professional Home Cleaning Services in Bengaluru</p>
-</section>
+<div class="container">
 
-<div class="account-container" id="customerAccount">
+  <section class="card">
+    <h2>Customer Account</h2>
+    <div id="accountMessage" class="message"></div>
 
-  <h2>Customer Account</h2>
-  <p id="customerStatus">Please login to book a service.</p>
-
-  <div class="account-section" id="registerSection">
-    <h3>Create New Account</h3>
-
-    <form id="customerRegisterForm">
-      <label>Full Name</label>
-      <input id="customerName" type="text"
-        placeholder="Enter your full name" required>
-
+    <div id="loggedOut">
       <label>Email Address</label>
-      <input id="customerEmail" type="email"
-        placeholder="Enter your email" required>
+      <input type="email" id="email" placeholder="Enter your email">
 
       <label>Password</label>
-      <input id="customerPassword" type="password"
-        minlength="6" placeholder="Minimum 6 characters" required>
+      <input type="password" id="password" placeholder="Enter password">
 
-      <button type="submit" id="registerButton">
-        Create Account
-      </button>
-    </form>
-  </div>
-
-  <div class="account-section" id="loginSection">
-    <h3>Already Have an Account?</h3>
-
-    <form id="customerLoginForm">
-      <label>Email Address</label>
-      <input id="loginEmail" type="email"
-        placeholder="Enter your email" required>
-
-      <label>Password</label>
-      <input id="loginPassword" type="password"
-        placeholder="Enter your password" required>
-
-      <button type="submit">Login</button>
-    </form>
-  </div>
-
-  <button type="button" id="customerLogout" style="display:none">
-    Logout
-  </button>
-
-  <div id="customerBookings"></div>
-  <div id="notificationList"></div>
-
-</div>
-
-<div class="booking-container">
-
-  <div class="booking-heading">
-    <h2>Cleaning Service Booking</h2>
-    <p>Select one or more services for your home.</p>
-  </div>
-
-  <form id="bookingForm">
-
-    <h3>01. Select Your Services</h3>
-
-    <div class="service-list">
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Home Cleaning">
-          Home Cleaning
-        </label>
-        <span>From ₹3,999</span>
+      <div class="row" style="margin-top:15px">
+        <button type="button" onclick="registerUser()">Create Account</button>
+        <button type="button" class="secondary" onclick="loginUser()">Login</button>
       </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Deep Cleaning">
-          Full House Deep Cleaning
-        </label>
-        <span>From ₹3,449</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Sofa Cleaning">
-          Sofa Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Window Cleaning">
-          Window Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Balcony Cleaning">
-          Balcony Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Mattress Cleaning">
-          Mattress Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Carpet Cleaning">
-          Carpet Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Chimney Cleaning">
-          Chimney Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
-      <div class="service-option">
-        <label>
-          <input type="checkbox" class="service-check"
-            value="Move-in / Move-out Cleaning">
-          Move-in / Move-out Cleaning
-        </label>
-        <span>Price on Request</span>
-      </div>
-
+      <p class="note">Create an account or log in before placing a booking.</p>
     </div>
 
-    <div id="propertyDetails"
-         class="fullhouse-options"
-         style="display:none">
+    <div id="loggedIn" class="hidden">
+      <p>Logged in as: <strong id="userEmail"></strong></p>
+      <button type="button" class="secondary" onclick="logoutUser()">Logout</button>
+    </div>
+  </section>
 
-      <h3>02. What type of home is it?</h3>
+  <section class="card">
+    <h2>Select Your Services</h2>
+    <p class="note">You can select more than one service. The relevant options will appear below.</p>
 
-      <div class="option-grid">
+    <div class="service-grid">
 
-        <label class="option-card">
-          <input type="radio" name="homeType"
-                 value="Flat / Apartment">
-          <strong>Flat / Apartment</strong>
-          <small>One floor</small>
-          <b>From ₹5,749</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeType"
-                 value="Independent House">
-          <strong>Independent House</strong>
-          <small>One floor</small>
-          <b>From ₹5,749</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeType"
-                 value="Duplex / G+1">
-          <strong>Duplex / G+1</strong>
-          <small>Two floors</small>
-          <b>From ₹6,749</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeType"
-                 value="G+2 and above">
-          <strong>G+2 and above</strong>
-          <small>Three floors or more</small>
-          <b>Visit Required</b>
-        </label>
-
-      </div>
-
-      <h3>03. How big is the home?</h3>
-
-      <div class="option-grid">
-
-        <label class="option-card">
-          <input type="radio" name="homeSize" value="1 BHK">
-          <strong>1 BHK</strong>
-          <b class="bhk-price">₹5,749</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeSize" value="2 BHK">
-          <strong>2 BHK</strong>
-          <b class="bhk-price">₹6,499</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeSize" value="3 BHK">
-          <strong>3 BHK</strong>
-          <b class="bhk-price">₹7,499</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeSize" value="4 BHK">
-          <strong>4 BHK</strong>
-          <b class="bhk-price">₹9,499</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeSize" value="5+ BHK">
-          <strong>5+ BHK</strong>
-          <b class="bhk-price">₹11,949</b>
-        </label>
-
-      </div>
-
-      <label class="option-card">
-        <input type="checkbox" id="largeHome">
-        <strong>My home is bigger than 3,000 sq ft</strong>
-        <small>Bigger homes are priced after a home visit.</small>
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Home Cleaning">
+        <span><strong>Home Cleaning</strong><small>Starting from ₹3,999</small></span>
       </label>
 
-      <h3>04. Choose a plan</h3>
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Full House Deep Cleaning">
+        <span><strong>Full House Deep Cleaning</strong><small>Starting from ₹5,749</small></span>
+      </label>
 
-      <div class="option-grid">
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Sofa Cleaning">
+        <span><strong>Sofa Cleaning</strong><small>From ₹150 per seat</small></span>
+      </label>
 
-        <label class="option-card">
-          <input type="radio" name="cleaningPlan"
-                 value="Premium">
-          <strong>Premium</strong>
-          <b>Included</b>
-        </label>
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Bathroom Cleaning">
+        <span><strong>Bathroom Cleaning</strong><small>₹450 per bathroom</small></span>
+      </label>
 
-        <label class="option-card">
-          <input type="radio" name="cleaningPlan"
-                 value="Lite">
-          <strong>Lite</strong>
-          <b>− ₹2,300</b>
-        </label>
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Kitchen Cleaning">
+        <span><strong>Kitchen Cleaning</strong><small>₹1,999 per kitchen</small></span>
+      </label>
 
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Window Cleaning">
+        <span><strong>Window Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Balcony Cleaning">
+        <span><strong>Balcony Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Mattress Cleaning">
+        <span><strong>Mattress Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Carpet Cleaning">
+        <span><strong>Carpet Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Chimney Cleaning">
+        <span><strong>Chimney Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+      <label class="service-option">
+        <input type="checkbox" class="service-check" value="Move-in / Move-out Cleaning">
+        <span><strong>Move-in / Move-out Cleaning</strong><small>Price on Request</small></span>
+      </label>
+
+    </div>
+  </section>
+
+  <section class="card service-panel hidden" id="panel-home">
+    <h2>Home Cleaning</h2>
+    <p class="price">Starting from ₹3,999</p>
+    <p class="note">The final price will be confirmed based on your property requirements.</p>
+  </section>
+
+  <section class="card service-panel hidden" id="panel-deep">
+    <h2>Full House Deep Cleaning</h2>
+
+    <div class="row">
+      <div>
+        <label>Property Type</label>
+        <select id="homeType">
+          <option value="">Select Property Type</option>
+          <option value="Flat / Apartment">Flat / Apartment</option>
+          <option value="Independent House">Independent House</option>
+          <option value="Duplex / G+1">Duplex / G+1</option>
+          <option value="G+2 and above">G+2 and above</option>
+        </select>
       </div>
 
-      <h3>05. Is the home lived in?</h3>
-
-      <div class="option-grid">
-
-        <label class="option-card">
-          <input type="radio" name="homeCondition"
-                 value="Lived in">
-          <strong>Lived in</strong>
-          <small>Furniture in place</small>
-          <b>+₹1,250</b>
-        </label>
-
-        <label class="option-card">
-          <input type="radio" name="homeCondition"
-                 value="Empty">
-          <strong>Empty</strong>
-          <small>Moving in or out</small>
-          <b>Included</b>
-        </label>
-
+      <div>
+        <label>Home Size</label>
+        <select id="homeSize">
+          <option value="">Select BHK</option>
+          <option value="1 BHK">1 BHK</option>
+          <option value="2 BHK">2 BHK</option>
+          <option value="3 BHK">3 BHK</option>
+          <option value="4 BHK">4 BHK</option>
+          <option value="5+ BHK">5+ BHK</option>
+        </select>
       </div>
-
-      <div id="fullHouseWarning"></div>
-
     </div>
 
-    <div class="quantity-box">
-      <h3>Bathroom Cleaning</h3>
-      <p>₹450 per Bathroom</p>
-
-      <label>Number of Bathrooms</label>
-      <select id="bathroomQty">
-        <option value="0">Not Required</option>
-        <option value="1">1 Bathroom</option>
-        <option value="2">2 Bathrooms</option>
-        <option value="3">3 Bathrooms</option>
-        <option value="4">4 Bathrooms</option>
-        <option value="5">5 Bathrooms</option>
-      </select>
-    </div>
-
-    <div class="quantity-box">
-      <h3>Kitchen Cleaning</h3>
-      <p>₹1,999 per Kitchen</p>
-
-      <label>Number of Kitchens</label>
-      <select id="kitchenQty">
-        <option value="0">Not Required</option>
-        <option value="1">1 Kitchen</option>
-        <option value="2">2 Kitchens</option>
-      </select>
-    </div>
-
-    <div class="price-box">
-      <strong>Booking Price Summary</strong>
-
-      <div class="price-breakdown" id="priceBreakdown">
-        <p>Select services to see the price.</p>
-      </div>
-
-      <p class="price-note" id="priceNote">
-        Select your services to calculate the estimated amount.
-      </p>
-
-      <p class="price-amount" id="totalAmount">₹0</p>
-    </div>
-
-    <h3>06. Customer Details</h3>
-
-    <label>Full Name</label>
-    <input id="name" type="text"
-      placeholder="Enter your full name" required>
-
-    <label>Mobile Number</label>
-    <input id="phone" type="tel"
-      placeholder="Enter mobile number" required>
-
-    <label>Full Address</label>
-    <textarea id="address"
-      placeholder="Enter your complete address" required></textarea>
-
-    <button type="button" id="locationButton">
-      📍 Use My Current Location
-    </button>
-
-    <p id="locationMessage"></p>
-
-    <h3>07. Booking Schedule</h3>
-
-    <label>Booking Date</label>
-    <input id="date" type="date" required>
-
-    <label>Preferred Time</label>
-    <select id="preferredTime" required>
-      <option value="">Select Time</option>
-      <option>8 AM - 10 AM</option>
-      <option>10 AM - 12 PM</option>
-      <option>12 PM - 2 PM</option>
-      <option>2 PM - 4 PM</option>
-      <option>4 PM - 6 PM</option>
+    <label>Cleaning Plan</label>
+    <select id="deepPlan">
+      <option value="Premium">Premium</option>
+      <option value="Lite">Lite</option>
     </select>
 
-    <h3>08. Payment Method</h3>
+    <label>Home Condition</label>
+    <select id="homeCondition">
+      <option value="Empty">Empty Home</option>
+      <option value="Lived in">Lived-in Home (+₹1,250)</option>
+    </select>
 
-    <div class="payment-box">
-      <strong>Cash Payment</strong>
-      <p>Pay after service completion.</p>
+    <label>Home Area</label>
+    <select id="homeArea">
+      <option value="Within 3000 sq ft">Within 3,000 sq ft</option>
+      <option value="Above 3000 sq ft">Above 3,000 sq ft</option>
+    </select>
+
+    <p class="note">G+2 and above properties or homes larger than 3,000 sq ft require a site visit and quotation. The Lite plan is ₹2,300 less than the Premium plan.</p>
+    <div id="deepPrice" class="price">Select property details</div>
+  </section>
+
+  <section class="card service-panel hidden" id="panel-sofa">
+    <h2>Sofa Cleaning</h2>
+
+    <div class="row">
+      <div>
+        <label>Sofa Cleaning Plan</label>
+        <select id="sofaPlan">
+          <option value="Vacuuming">Vacuuming - ₹175 / seat</option>
+          <option value="Lite">Lite - ₹150 / seat</option>
+          <option value="Premium">Premium - ₹350 / seat</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Number of Seats</label>
+        <select id="sofaSeats">
+          <option value="1">1 Seat</option>
+          <option value="2">2 Seats</option>
+          <option value="3" selected>3 Seats</option>
+          <option value="4">4 Seats</option>
+          <option value="5">5 Seats</option>
+          <option value="6">6 Seats</option>
+          <option value="7">7 Seats</option>
+          <option value="8">8 Seats</option>
+          <option value="9">9 Seats</option>
+          <option value="10">10 Seats</option>
+        </select>
+      </div>
     </div>
 
-    <button type="submit" class="submit-btn" id="bookingButton">
-      Confirm Booking
-    </button>
+    <label>Sofa Material</label>
+    <select id="sofaMaterial">
+      <option value="Fabric">Fabric (Included)</option>
+      <option value="Leather">Leather (+₹50 per seat)</option>
+    </select>
 
-    <p id="bookingMessage"></p>
+    <div id="sofaPrice" class="price">₹525</div>
+  </section>
 
-  </form>
+  <section class="card service-panel hidden" id="panel-bath">
+    <h2>Bathroom Cleaning</h2>
+    <label>Number of Bathrooms</label>
+    <select id="bathQty">
+      <option value="1">1 Bathroom</option>
+      <option value="2">2 Bathrooms</option>
+      <option value="3">3 Bathrooms</option>
+      <option value="4">4 Bathrooms</option>
+      <option value="5">5 Bathrooms</option>
+    </select>
+    <p class="note">₹450 per bathroom</p>
+    <div id="bathPrice" class="price">₹450</div>
+  </section>
+
+  <section class="card service-panel hidden" id="panel-kitchen">
+    <h2>Kitchen Cleaning</h2>
+    <label>Number of Kitchens</label>
+    <select id="kitchenQty">
+      <option value="1">1 Kitchen</option>
+      <option value="2">2 Kitchens</option>
+    </select>
+    <p class="note">₹1,999 per kitchen</p>
+    <div id="kitchenPrice" class="price">₹1,999</div>
+  </section>
+
+  <section class="card service-panel hidden" id="panel-request">
+    <h2>Additional Service Details</h2>
+    <p class="note">A quotation will be provided for Window, Balcony, Mattress, Carpet, Chimney and Move-in / Move-out Cleaning.</p>
+    <p class="quote">Price on Request</p>
+    <label>Additional Details (Optional)</label>
+    <textarea id="requestDetails" placeholder="Enter your requirements here"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>Customer Details</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="customerName" placeholder="Enter your full name">
+
+    <label>Mobile Number</label>
+    <input type="tel" id="customerPhone" placeholder="10-digit mobile number" maxlength="10">
+
+    <label>Full Address</label>
+    <textarea id="customerAddress" placeholder="House number, street, area, Bengaluru"></textarea>
+
+    <button type="button" class="secondary" style="margin-top:10px" onclick="getLocation()">Use My Current Location</button>
+    <p id="locationMessage" class="note"></p>
+
+    <div class="row">
+      <div>
+        <label>Booking Date</label>
+        <input type="date" id="bookingDate">
+      </div>
+      <div>
+        <label>Preferred Time</label>
+        <select id="bookingTime">
+          <option value="">Select Time</option>
+          <option>8 AM - 10 AM</option>
+          <option>10 AM - 12 PM</option>
+          <option>12 PM - 2 PM</option>
+          <option>2 PM - 4 PM</option>
+          <option>4 PM - 6 PM</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Booking Summary</h2>
+
+    <div id="summaryItems">
+      <p class="note">Select your services to see the price.</p>
+    </div>
+
+    <div class="total" id="totalPrice">Known Subtotal: ₹0</div>
+    <p id="quoteMessage" class="quote"></p>
+
+    <label>Payment Method</label>
+    <input type="text" value="Cash" disabled>
+
+    <button type="button" id="bookButton" style="width:100%;margin-top:18px" onclick="submitBooking()">Confirm Booking</button>
+
+    <div id="bookingMessage" class="message"></div>
+  </section>
+
+  <section class="card hidden" id="myBookingsSection">
+    <h2>My Bookings</h2>
+    <div id="myBookings">
+      <p class="note">Your bookings will appear here.</p>
+    </div>
+  </section>
 
 </div>
 
-<footer>
-  <h2>Clenora</h2>
-  <p>Professional Home Cleaning Services in Bengaluru.</p>
-  <p>© 2026 Clenora. All Rights Reserved.</p>
-</footer>
+<footer>© 2026 Clenora. All Rights Reserved.</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
-// =====================================
-// FIREBASE CONFIGURATION
-// =====================================
-
 const firebaseConfig = {
-  apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZA2lc",
+  apiKey: "AIzaSyBLpoYKnPrZEHM-emZyD5oSi6bpYAZa2lc",
   authDomain: "chinthiya-homecare.firebaseapp.com",
   projectId: "chinthiya-homecare",
   storageBucket: "chinthiya-homecare.firebasestorage.app",
@@ -791,896 +347,484 @@ const firebaseConfig = {
   appId: "1:34600036189:web:2b47944b8c461274f4aab4"
 };
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
+firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+let currentUser = null;
+let bookingListener = null;
+
 const $ = id => document.getElementById(id);
 
-let currentLocationLink = "";
-let customerListener = null;
-let notificationListener = null;
-let bookingInProgress = false;
-
-// =====================================
-// DATE SETUP
-// =====================================
-
-const bookingDate = $("date");
-const today = new Date();
-
-const localDate = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-bookingDate.min = localDate;
-
-// =====================================
-// PRICE TABLE
-// =====================================
-
-const priceTables = {
-
-  "Flat / Apartment": {
-    "1 BHK": 5749,
-    "2 BHK": 6499,
-    "3 BHK": 7499,
-    "4 BHK": 9499,
-    "5+ BHK": 11949
-  },
-
-  "Independent House": {
-    "1 BHK": 5749,
-    "2 BHK": 6499,
-    "3 BHK": 7499,
-    "4 BHK": 9499,
-    "5+ BHK": 11949
-  },
-
-  "Duplex / G+1": {
-    "1 BHK": 6749,
-    "2 BHK": 7499,
-    "3 BHK": 10499,
-    "4 BHK": 11499,
-    "5+ BHK": 13499
-  }
-
-};
-
-const money = amount =>
-  "₹" + amount.toLocaleString("en-IN");
-
-function getRadio(name) {
-  return document.querySelector(
-    `input[name="${name}"]:checked`
-  )?.value || "";
+function showMessage(id,text,type){
+  const el = $(id);
+  el.textContent = text;
+  el.className = "message " + type;
+  el.style.display = "block";
 }
 
-// =====================================
-// FIXED FULL HOUSE PRICE CALCULATOR
-// =====================================
+function registerUser(){
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-function getFullHousePrice() {
-
-  const type = getRadio("homeType");
-  const size = getRadio("homeSize");
-  const plan = getRadio("cleaningPlan");
-  const condition = getRadio("homeCondition");
-
-  const quote =
-    type === "G+2 and above" ||
-    $("largeHome").checked;
-
-  const ready = !!(type && size && plan && condition);
-
-  if (!type || !size || quote) {
-    return {
-      ready,
-      quote,
-      amount: 0,
-      type,
-      size,
-      plan,
-      condition
-    };
+  if(!email || !password){
+    showMessage("accountMessage","Enter your email and password.","error");
+    return;
   }
 
-  // Show starting estimate before plan and condition selection
-  let amount = priceTables[type][size];
-
-  if (plan === "Lite") {
-    amount -= 2300;
+  if(password.length < 6){
+    showMessage("accountMessage","Password must be at least 6 characters.","error");
+    return;
   }
 
-  if (condition === "Lived in") {
-    amount += 1250;
-  }
-
-  return {
-    ready,
-    quote: false,
-    amount,
-    type,
-    size,
-    plan,
-    condition
-  };
+  auth.createUserWithEmailAndPassword(email,password)
+    .then(()=>showMessage("accountMessage","Account created successfully!","success"))
+    .catch(error=>showMessage("accountMessage",error.message,"error"));
 }
 
-// =====================================
-// SELECTED SERVICES
-// =====================================
+function loginUser(){
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-const serviceChecks =
-  document.querySelectorAll(".service-check");
-
-const bathroomQty = $("bathroomQty");
-const kitchenQty = $("kitchenQty");
-const propertyDetails = $("propertyDetails");
-
-function getSelectedServices() {
-
-  const items = [];
-
-  serviceChecks.forEach(check => {
-    if (check.checked) {
-      items.push(check.value);
-    }
-  });
-
-  const bathrooms = Number(bathroomQty.value);
-  const kitchens = Number(kitchenQty.value);
-
-  if (bathrooms > 0) {
-    items.push("Bathroom Cleaning x " + bathrooms);
+  if(!email || !password){
+    showMessage("accountMessage","Enter your email and password.","error");
+    return;
   }
 
-  if (kitchens > 0) {
-    items.push("Kitchen Cleaning x " + kitchens);
-  }
-
-  const needsProperty = items.includes("Deep Cleaning");
-
-  return {
-    items,
-    bathrooms,
-    kitchens,
-    needsProperty,
-    serviceText: items.join(", ")
-  };
+  auth.signInWithEmailAndPassword(email,password)
+    .then(()=>showMessage("accountMessage","Login successful!","success"))
+    .catch(error=>showMessage("accountMessage",error.message,"error"));
 }
 
-// =====================================
-// PRICE CALCULATION
-// =====================================
+function logoutUser(){
+  auth.signOut().catch(error=>alert(error.message));
+}
 
-function updateServicePrice() {
+auth.onAuthStateChanged(user=>{
+  currentUser = user;
 
-  const selected = getSelectedServices();
+  $("loggedOut").classList.toggle("hidden",!!user);
+  $("loggedIn").classList.toggle("hidden",!user);
+  $("myBookingsSection").classList.toggle("hidden",!user);
 
-  let total = 0;
-  let quoteRequired = false;
-  let waitingForOptions = false;
-
-  const breakdown = $("priceBreakdown");
-  breakdown.innerHTML = "";
-
-  function addRow(label, value) {
-
-    const row = document.createElement("div");
-    row.className = "price-row";
-
-    const name = document.createElement("span");
-    name.textContent = label;
-
-    const price = document.createElement("strong");
-    price.textContent = value;
-
-    row.append(name, price);
-    breakdown.appendChild(row);
-  }
-
-  // HOME CLEANING
-
-  if (selected.items.includes("Home Cleaning")) {
-
-    total += 3999;
-
-    addRow(
-      "Home Cleaning (Starting)",
-      money(3999)
-    );
-  }
-
-  // FULL HOUSE DEEP CLEANING
-
-  propertyDetails.style.display =
-    selected.needsProperty ? "block" : "none";
-
-  if (selected.needsProperty) {
-
-    const result = getFullHousePrice();
-
-    if (!result.type || !result.size) {
-
-      waitingForOptions = true;
-
-      addRow(
-        "Full House Deep Cleaning",
-        "Select Home Type & BHK"
-      );
-
-    } else if (result.quote) {
-
-      quoteRequired = true;
-
-      addRow(
-        "Full House Deep Cleaning",
-        "Visit Required"
-      );
-
-    } else {
-
-      total += result.amount;
-
-      addRow(
-        result.ready
-          ? "Full House Deep Cleaning"
-          : "Full House Deep Cleaning (Estimated)",
-        money(result.amount)
-      );
-
-      if (!result.ready) {
-        waitingForOptions = true;
-      }
+  if(user){
+    $("userEmail").textContent = user.email || "";
+    loadMyBookings(user.uid);
+  }else{
+    $("userEmail").textContent = "";
+    $("myBookings").innerHTML = "";
+    if(bookingListener){
+      bookingListener();
+      bookingListener = null;
     }
   }
-
-  // BATHROOM
-
-  if (selected.bathrooms > 0) {
-
-    const amount = selected.bathrooms * 450;
-    total += amount;
-
-    addRow(
-      "Bathroom x " + selected.bathrooms,
-      money(amount)
-    );
-  }
-
-  // KITCHEN
-
-  if (selected.kitchens > 0) {
-
-    const amount = selected.kitchens * 1999;
-    total += amount;
-
-    addRow(
-      "Kitchen x " + selected.kitchens,
-      money(amount)
-    );
-  }
-
-  // OTHER SERVICES
-
-  const otherServices = selected.items.filter(item => {
-
-    return ![
-      "Home Cleaning",
-      "Deep Cleaning"
-    ].includes(item) &&
-    !item.startsWith("Bathroom Cleaning") &&
-    !item.startsWith("Kitchen Cleaning");
-
-  });
-
-  if (otherServices.length > 0) {
-
-    quoteRequired = true;
-
-    otherServices.forEach(service => {
-      addRow(service, "On Request");
-    });
-  }
-
-  if (!selected.items.length) {
-    breakdown.innerHTML =
-      "<p>Select services to see the price.</p>";
-  }
-
-  // TOTAL AMOUNT
-
-  if (quoteRequired) {
-
-    $("totalAmount").textContent =
-      "Visit / Quote Required";
-
-  } else if (waitingForOptions) {
-
-    $("totalAmount").textContent =
-      total > 0
-        ? money(total) + " + Options"
-        : "Select Options";
-
-  } else {
-
-    $("totalAmount").textContent = money(total);
-  }
-
-  $("priceNote").textContent =
-    waitingForOptions
-      ? "Estimated price shown. Please select all remaining options to confirm the amount."
-      : quoteRequired
-        ? "Some services require a home visit or price confirmation."
-        : "Estimated amount based on selected services.";
-
-  // HOME VISIT MESSAGE
-
-  $("fullHouseWarning").innerHTML = "";
-
-  const fullHouseResult = getFullHousePrice();
-
-  if (
-    selected.needsProperty &&
-    fullHouseResult.quote
-  ) {
-
-    $("fullHouseWarning").innerHTML =
-      '<div class="visit-warning">' +
-      'Home visit required. Final price will be confirmed after inspection.' +
-      '</div>';
-  }
-}
-
-// =====================================
-// EVENT LISTENERS
-// =====================================
-
-serviceChecks.forEach(check => {
-  check.addEventListener("change", updateServicePrice);
 });
 
-bathroomQty.addEventListener("change", updateServicePrice);
-kitchenQty.addEventListener("change", updateServicePrice);
-
-document.querySelectorAll(
-  'input[name="homeType"],input[name="homeSize"],input[name="cleaningPlan"],input[name="homeCondition"],#largeHome'
-).forEach(input => {
-  input.addEventListener("change", updateServicePrice);
-});
-
-// =====================================
-// HOMEPAGE SERVICE SELECTION
-// =====================================
-
-const params = new URLSearchParams(window.location.search);
-const selectedService = params.get("service");
-
-if (selectedService) {
-  serviceChecks.forEach(check => {
-    if (check.value === selectedService) {
-      check.checked = true;
-    }
-  });
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
 
-updateServicePrice();
-
-// =====================================
-// CUSTOMER REGISTRATION
-// =====================================
-
-$("customerRegisterForm").addEventListener(
-  "submit",
-  async event => {
-
-    event.preventDefault();
-
-    const name = $("customerName").value.trim();
-    const email = $("customerEmail").value.trim();
-    const password = $("customerPassword").value;
-
-    if (password.length < 6) {
-      alert("Password must be at least 6 characters.");
-      return;
-    }
-
-    const button = $("registerButton");
-    button.disabled = true;
-    button.textContent = "Creating Account...";
-
-    try {
-
-      const result =
-        await auth.createUserWithEmailAndPassword(
-          email,
-          password
-        );
-
-      await result.user.updateProfile({
-        displayName: name
-      });
-
-      await db.collection("customers")
-        .doc(result.user.uid)
-        .set({
-          name,
-          email: result.user.email,
-          createdAt:
-            firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-      $("customerRegisterForm").reset();
-      alert("Account created successfully!");
-
-    } catch (error) {
-
-      console.error("REGISTRATION ERROR:", error);
-
-      alert(
-        "Registration failed:\n" +
-        error.code + "\n" +
-        error.message
-      );
-
-    } finally {
-
-      button.disabled = false;
-      button.textContent = "Create Account";
-    }
+function loadMyBookings(uid){
+  if(bookingListener){
+    bookingListener();
+    bookingListener = null;
   }
-);
 
-// =====================================
-// CUSTOMER LOGIN
-// =====================================
+  bookingListener = db.collection("bookings")
+    .where("customerId","==",uid)
+    .onSnapshot(snapshot=>{
+      const area = $("myBookings");
 
-$("customerLoginForm").addEventListener(
-  "submit",
-  async event => {
-
-    event.preventDefault();
-
-    try {
-
-      await auth.signInWithEmailAndPassword(
-        $("loginEmail").value.trim(),
-        $("loginPassword").value
-      );
-
-      $("customerLoginForm").reset();
-      alert("Login successful!");
-
-    } catch (error) {
-
-      console.error("LOGIN ERROR:", error);
-
-      alert(
-        "Login failed:\n" +
-        error.code + "\n" +
-        error.message
-      );
-    }
-  }
-);
-
-// =====================================
-// CUSTOMER LOGOUT
-// =====================================
-
-$("customerLogout").addEventListener(
-  "click",
-  async () => {
-
-    try {
-      await auth.signOut();
-    } catch (error) {
-      alert(error.message);
-    }
-  }
-);
-
-// =====================================
-// CURRENT LOCATION
-// =====================================
-
-$("locationButton").addEventListener(
-  "click",
-  () => {
-
-    const output = $("locationMessage");
-
-    if (!navigator.geolocation) {
-      output.textContent =
-        "Location is not supported by this browser.";
-      return;
-    }
-
-    output.textContent = "Getting your location...";
-
-    navigator.geolocation.getCurrentPosition(
-
-      position => {
-
-        const latitude = position.coords.latitude;
-        const longitude = position.coords.longitude;
-
-        currentLocationLink =
-          `https://www.google.com/maps?q=${latitude},${longitude}`;
-
-        output.textContent =
-          "Location added successfully.";
-      },
-
-      error => {
-
-        console.error("LOCATION ERROR:", error);
-
-        output.textContent =
-          "Could not get location. Please enter your address manually.";
-      },
-
-      {
-        enableHighAccuracy: true,
-        timeout: 15000
-      }
-    );
-  }
-);
-
-// =====================================
-// BOOKING SUBMISSION
-// =====================================
-
-$("bookingForm").addEventListener(
-  "submit",
-  async event => {
-
-    event.preventDefault();
-
-    if (bookingInProgress) return;
-
-    const user = auth.currentUser;
-
-    if (!user) {
-
-      alert("Please login before booking.");
-
-      $("customerAccount").scrollIntoView({
-        behavior: "smooth"
-      });
-
-      return;
-    }
-
-    const name = $("name").value.trim();
-    const phone = $("phone").value.trim();
-
-    let address = $("address").value.trim();
-
-    const date = $("date").value;
-    const time = $("preferredTime").value;
-
-    const selected = getSelectedServices();
-    let service = selected.serviceText;
-
-    if (
-      !name ||
-      !phone ||
-      !address ||
-      !selected.items.length ||
-      !date ||
-      !time
-    ) {
-
-      alert(
-        "Please fill all required fields and select a service."
-      );
-
-      return;
-    }
-
-    // FULL HOUSE VALIDATION
-
-    let fullHouseResult = null;
-
-    if (selected.needsProperty) {
-
-      fullHouseResult = getFullHousePrice();
-
-      if (!fullHouseResult.ready) {
-
-        alert(
-          "Please select Home Type, Home Size, Plan and Property Condition."
-        );
-
-        propertyDetails.scrollIntoView({
-          behavior: "smooth"
-        });
-
+      if(snapshot.empty){
+        area.innerHTML = "<p class='note'>No bookings found.</p>";
         return;
       }
 
-      service +=
-        " | Home Type: " + fullHouseResult.type +
-        " | BHK: " + fullHouseResult.size +
-        " | Plan: " + fullHouseResult.plan +
-        " | Condition: " + fullHouseResult.condition +
-        " | Price: " +
-        (
-          fullHouseResult.quote
-            ? "Visit Required"
-            : money(fullHouseResult.amount)
-        );
+      let html = "";
 
-      if ($("largeHome").checked) {
-        service += " | Home Size: Above 3000 sq ft";
-      }
-    }
+      snapshot.forEach(doc=>{
+        const b = doc.data();
 
-    // LOCATION
+        html += `
+          <div class="booking-item">
+            <strong>Booking ID: ${escapeHTML(doc.id)}</strong>
+            <p><b>Service:</b> ${escapeHTML(b.service || "")}</p>
+            <p><b>Date:</b> ${escapeHTML(b.date || "")}</p>
+            <p><b>Status:</b> <span class="status">${escapeHTML(b.status || "Pending")}</span></p>
+            <p><b>Payment:</b> ${escapeHTML(b.payment || "Cash")}</p>
+          </div>
+        `;
+      });
 
-    if (currentLocationLink) {
-      address +=
-        " | Google Maps Location: " +
-        currentLocationLink;
-    }
-
-    const button = $("bookingButton");
-    const message = $("bookingMessage");
-
-    bookingInProgress = true;
-    button.disabled = true;
-    button.textContent = "Processing Booking...";
-    message.textContent = "Please wait...";
-
-    try {
-
-      await user.getIdToken(true);
-
-      const bookingId = "CH" + Date.now();
-
-      const bookingData = {
-
-        customerId: user.uid,
-        name: name,
-        phone: phone,
-        address: address,
-        service: service,
-        date: date + " | " + time,
-        payment: "Cash",
-        status: "Pending",
-
-        createdAt:
-          firebase.firestore.FieldValue.serverTimestamp()
-      };
-
-      await db.collection("bookings")
-        .doc(bookingId)
-        .set(bookingData);
-
-      message.textContent =
-        "Booking successful! Your Booking ID: " +
-        bookingId;
-
-      message.style.color = "#16845c";
-
-      $("bookingForm").reset();
-      currentLocationLink = "";
-      $("locationMessage").textContent = "";
-
-      updateServicePrice();
-
-      alert(
-        "Booking successful!\nYour Booking ID: " +
-        bookingId
-      );
-
-    } catch (error) {
-
-      console.error("BOOKING ERROR:", error);
-
-      message.textContent =
-        "Booking failed: " +
-        error.code +
-        " - " +
-        error.message;
-
-      message.style.color = "#d93025";
-
-    } finally {
-
-      bookingInProgress = false;
-      button.disabled = false;
-      button.textContent = "Confirm Booking";
-    }
-  }
-);
-
-// =====================================
-// CUSTOMER BOOKING HISTORY
-// =====================================
-
-function loadCustomerBookings(user) {
-
-  const list = $("customerBookings");
-
-  if (customerListener) {
-    customerListener();
-  }
-
-  customerListener = db.collection("bookings")
-    .where("customerId", "==", user.uid)
-    .onSnapshot(
-
-      snapshot => {
-
-        const bookings = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-
-        bookings.sort((a, b) => {
-
-          const timeA =
-            a.createdAt?.toMillis?.() || 0;
-
-          const timeB =
-            b.createdAt?.toMillis?.() || 0;
-
-          return timeB - timeA;
-        });
-
-        list.innerHTML = "<h3>My Bookings</h3>";
-
-        if (!bookings.length) {
-          list.innerHTML += "<p>No bookings yet.</p>";
-          return;
-        }
-
-        bookings.forEach(booking => {
-
-          const card = document.createElement("div");
-          card.className = "booking-card";
-
-          const details = [
-            ["Booking ID", booking.id],
-            ["Service", booking.service],
-            ["Date", booking.date],
-            ["Status", booking.status],
-            ["Payment", booking.payment]
-          ];
-
-          details.forEach(([label, value]) => {
-
-            const p = document.createElement("p");
-            const strong = document.createElement("strong");
-
-            strong.textContent = label + ": ";
-            p.appendChild(strong);
-
-            p.appendChild(
-              document.createTextNode(value || "")
-            );
-
-            card.appendChild(p);
-          });
-
-          list.appendChild(card);
-        });
-      },
-
-      error => {
-
-        console.error("BOOKING HISTORY ERROR:", error);
-
-        list.textContent =
-          "Unable to load bookings: " +
-          error.message;
-      }
-    );
+      area.innerHTML = html;
+    },error=>{
+      $("myBookings").textContent = "Unable to load bookings: " + error.message;
+    });
 }
 
-// =====================================
-// CUSTOMER NOTIFICATIONS
-// =====================================
+const checks = document.querySelectorAll(".service-check");
 
-function loadNotifications(user) {
+const servicePanels = {
+  "Home Cleaning":"panel-home",
+  "Full House Deep Cleaning":"panel-deep",
+  "Sofa Cleaning":"panel-sofa",
+  "Bathroom Cleaning":"panel-bath",
+  "Kitchen Cleaning":"panel-kitchen",
+  "Window Cleaning":"panel-request",
+  "Balcony Cleaning":"panel-request",
+  "Mattress Cleaning":"panel-request",
+  "Carpet Cleaning":"panel-request",
+  "Chimney Cleaning":"panel-request",
+  "Move-in / Move-out Cleaning":"panel-request"
+};
 
-  const list = $("notificationList");
-
-  if (notificationListener) {
-    notificationListener();
-  }
-
-  notificationListener = db.collection("bookings")
-    .where("customerId", "==", user.uid)
-    .onSnapshot(
-
-      snapshot => {
-
-        list.innerHTML = "<h3>Notifications</h3>";
-
-        snapshot.docChanges().forEach(change => {
-
-          if (change.type === "modified") {
-
-            const booking = change.doc.data();
-            const item = document.createElement("p");
-
-            item.textContent =
-              "Booking " +
-              change.doc.id +
-              " updated: " +
-              booking.status;
-
-            list.appendChild(item);
-          }
-        });
-      },
-
-      error => {
-        console.error("NOTIFICATION ERROR:", error);
-      }
-    );
+function selectedServices(){
+  return [...checks].filter(check=>check.checked).map(check=>check.value);
 }
 
-// =====================================
-// AUTHENTICATION STATE
-// =====================================
+function updatePanels(){
+  ["panel-home","panel-deep","panel-sofa","panel-bath","panel-kitchen","panel-request"]
+    .forEach(id=>$(id).classList.add("hidden"));
 
-auth.onAuthStateChanged(user => {
+  const selected = selectedServices();
 
-  if (customerListener) {
-    customerListener();
-    customerListener = null;
-  }
+  selected.forEach(service=>{
+    const panel = servicePanels[service];
+    if(panel) $(panel).classList.remove("hidden");
+  });
 
-  if (notificationListener) {
-    notificationListener();
-    notificationListener = null;
-  }
+  const requestServices = [
+    "Window Cleaning","Balcony Cleaning","Mattress Cleaning",
+    "Carpet Cleaning","Chimney Cleaning","Move-in / Move-out Cleaning"
+  ];
 
-  const registerSection = $("registerSection");
-  const loginSection = $("loginSection");
-  const logoutButton = $("customerLogout");
+  $("panel-request").classList.toggle(
+    "hidden",
+    !selected.some(service=>requestServices.includes(service))
+  );
+}
 
-  if (user) {
-
-    registerSection.style.display = "none";
-    loginSection.style.display = "none";
-    logoutButton.style.display = "block";
-
-    $("customerStatus").textContent =
-      "Logged in as " +
-      (user.displayName || user.email);
-
-    loadCustomerBookings(user);
-    loadNotifications(user);
-
-    $("name").value = user.displayName || "";
-
-  } else {
-
-    registerSection.style.display = "block";
-    loginSection.style.display = "block";
-    logoutButton.style.display = "none";
-
-    $("customerStatus").textContent =
-      "Please login to book a service.";
-
-    $("customerBookings").innerHTML = "";
-    $("notificationList").innerHTML = "";
-    $("name").value = "";
-  }
+checks.forEach(check=>{
+  check.addEventListener("change",()=>{
+    updatePanels();
+    updateSummary();
+  });
 });
 
-console.log("Clenora Full House Booking System Loaded");
+const deepPrices = {
+  "Flat / Apartment":{
+    "1 BHK":5749,"2 BHK":6499,"3 BHK":7499,"4 BHK":9499,"5+ BHK":11949
+  },
+  "Independent House":{
+    "1 BHK":5749,"2 BHK":6499,"3 BHK":7499,"4 BHK":9499,"5+ BHK":11949
+  },
+  "Duplex / G+1":{
+    "1 BHK":6749,"2 BHK":7499,"3 BHK":10499,"4 BHK":11499,"5+ BHK":13499
+  }
+};
 
+function deepCleaningPrice(){
+  const type = $("homeType").value;
+  const size = $("homeSize").value;
+
+  if(!type || !size) return null;
+  if(type === "G+2 and above" || $("homeArea").value === "Above 3000 sq ft") return null;
+
+  let price = deepPrices[type]?.[size];
+  if(typeof price !== "number") return null;
+
+  if($("deepPlan").value === "Lite") price -= 2300;
+  if($("homeCondition").value === "Lived in") price += 1250;
+
+  return price;
+}
+
+function sofaCleaningPrice(){
+  const rates = {Vacuuming:175,Lite:150,Premium:350};
+  const seats = Number($("sofaSeats").value);
+  let price = rates[$("sofaPlan").value] * seats;
+
+  if($("sofaMaterial").value === "Leather") price += 50 * seats;
+
+  return price;
+}
+
+function calculate(){
+  let subtotal = 0;
+  let quoteRequired = false;
+  const items = [];
+
+  selectedServices().forEach(service=>{
+    if(service === "Home Cleaning"){
+      subtotal += 3999;
+      items.push({name:"Home Cleaning (Starting Price)",price:3999});
+    }
+    else if(service === "Full House Deep Cleaning"){
+      const price = deepCleaningPrice();
+      if(price === null){
+        quoteRequired = true;
+        items.push({name:service,price:null});
+      }else{
+        subtotal += price;
+        items.push({name:service,price});
+      }
+    }
+    else if(service === "Sofa Cleaning"){
+      const price = sofaCleaningPrice();
+      subtotal += price;
+      items.push({name:"Sofa Cleaning",price});
+    }
+    else if(service === "Bathroom Cleaning"){
+      const qty = Number($("bathQty").value);
+      const price = qty * 450;
+      subtotal += price;
+      items.push({name:"Bathroom Cleaning ("+qty+")",price});
+    }
+    else if(service === "Kitchen Cleaning"){
+      const qty = Number($("kitchenQty").value);
+      const price = qty * 1999;
+      subtotal += price;
+      items.push({name:"Kitchen Cleaning ("+qty+")",price});
+    }
+    else{
+      quoteRequired = true;
+      items.push({name:service,price:null});
+    }
+  });
+
+  return {subtotal,quoteRequired,items};
+}
+
+function updateSummary(){
+  const result = calculate();
+  const area = $("summaryItems");
+  area.innerHTML = "";
+
+  if(result.items.length === 0){
+    area.innerHTML = "<p class='note'>Select your services to see the price.</p>";
+  }
+
+  result.items.forEach(item=>{
+    const line = document.createElement("div");
+    line.className = "summary-line";
+
+    const name = document.createElement("span");
+    name.textContent = item.name;
+
+    const amount = document.createElement("strong");
+    amount.textContent = item.price === null
+      ? "Price on Request"
+      : "₹" + item.price.toLocaleString("en-IN");
+
+    if(item.price === null) amount.className = "quote";
+
+    line.append(name,amount);
+    area.appendChild(line);
+  });
+
+  $("totalPrice").textContent =
+    "Known Subtotal: ₹" + result.subtotal.toLocaleString("en-IN");
+
+  $("quoteMessage").textContent = result.quoteRequired
+    ? "Some selected services require a quotation. The final amount will be confirmed by Clenora."
+    : "";
+
+  const deep = deepCleaningPrice();
+  $("deepPrice").textContent = deep === null
+    ? "Price on Request / Site Visit Required"
+    : "₹" + deep.toLocaleString("en-IN");
+
+  $("sofaPrice").textContent = "₹" + sofaCleaningPrice().toLocaleString("en-IN");
+  $("bathPrice").textContent = "₹" + (Number($("bathQty").value)*450).toLocaleString("en-IN");
+  $("kitchenPrice").textContent = "₹" + (Number($("kitchenQty").value)*1999).toLocaleString("en-IN");
+}
+
+[
+  "homeType","homeSize","deepPlan","homeCondition","homeArea",
+  "sofaPlan","sofaSeats","sofaMaterial","bathQty","kitchenQty"
+].forEach(id=>$(id).addEventListener("change",updateSummary));
+
+function getLocation(){
+  if(!navigator.geolocation){
+    $("locationMessage").textContent = "Location is not supported by this browser.";
+    return;
+  }
+
+  $("locationMessage").textContent = "Getting your location...";
+
+  navigator.geolocation.getCurrentPosition(position=>{
+    const lat = position.coords.latitude;
+    const lng = position.coords.longitude;
+
+    $("customerAddress").value +=
+      ($("customerAddress").value ? "\n" : "") +
+      "Location: " + lat + ", " + lng;
+
+    $("locationMessage").textContent = "Location added. Please check your address.";
+  },()=>{
+    $("locationMessage").textContent =
+      "Unable to get your location. Please enter your address manually.";
+  });
+}
+
+function getServiceDescription(){
+  const result = calculate();
+  const descriptions = [];
+
+  selectedServices().forEach(service=>{
+    let detail = service;
+
+    if(service === "Full House Deep Cleaning"){
+      detail += " | " + $("homeType").value +
+        " | " + $("homeSize").value +
+        " | " + $("deepPlan").value +
+        " | " + $("homeCondition").value +
+        " | " + $("homeArea").value;
+    }
+
+    if(service === "Sofa Cleaning"){
+      detail += " | " + $("sofaPlan").value +
+        " | " + $("sofaSeats").value + " seats" +
+        " | " + $("sofaMaterial").value;
+    }
+
+    if(service === "Bathroom Cleaning"){
+      detail += " | " + $("bathQty").value + " bathrooms";
+    }
+
+    if(service === "Kitchen Cleaning"){
+      detail += " | " + $("kitchenQty").value + " kitchens";
+    }
+
+    const requestServices = [
+      "Window Cleaning","Balcony Cleaning","Mattress Cleaning",
+      "Carpet Cleaning","Chimney Cleaning","Move-in / Move-out Cleaning"
+    ];
+
+    if(requestServices.includes(service)){
+      const notes = $("requestDetails").value.trim();
+      if(notes) detail += " | Details: " + notes;
+    }
+
+    descriptions.push(detail);
+  });
+
+  descriptions.push("Known Subtotal: ₹" + result.subtotal.toLocaleString("en-IN"));
+
+  if(result.quoteRequired) descriptions.push("Final quotation required");
+
+  return descriptions.join(" || ");
+}
+
+async function submitBooking(){
+  const button = $("bookButton");
+
+  if(!currentUser){
+    showMessage("bookingMessage","Please log in before booking.","error");
+    return;
+  }
+
+  const selected = selectedServices();
+
+  if(selected.length === 0){
+    showMessage("bookingMessage","Please select at least one service.","error");
+    return;
+  }
+
+  if(selected.includes("Full House Deep Cleaning")){
+    if(!$("homeType").value || !$("homeSize").value){
+      showMessage("bookingMessage","Please select the property type and home size.","error");
+      return;
+    }
+  }
+
+  const name = $("customerName").value.trim();
+  const phone = $("customerPhone").value.trim();
+  const address = $("customerAddress").value.trim();
+  const date = $("bookingDate").value;
+  const time = $("bookingTime").value;
+
+  if(!name || !phone || !address || !date || !time){
+    showMessage("bookingMessage","Please complete all customer and booking details.","error");
+    return;
+  }
+
+  if(!/^[6-9]\d{9}$/.test(phone)){
+    showMessage("bookingMessage","Please enter a valid 10-digit mobile number.","error");
+    return;
+  }
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const chosenDate = new Date(date + "T00:00:00");
+
+  if(chosenDate < today){
+    showMessage("bookingMessage","Please select today or a future date.","error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try{
+    const bookingId = "CH" + Date.now();
+    const serviceDescription = getServiceDescription() + " | Preferred Time: " + time;
+
+    await db.collection("bookings").doc(bookingId).set({
+      customerId:currentUser.uid,
+      name:name,
+      phone:phone,
+      address:address,
+      service:serviceDescription,
+      date:date,
+      payment:"Cash",
+      status:"Pending",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    showMessage("bookingMessage","Booking successfully submitted! Booking ID: " + bookingId,"success");
+
+    button.textContent = "Booking Submitted";
+
+    $("customerName").value = "";
+    $("customerPhone").value = "";
+    $("customerAddress").value = "";
+    $("bookingTime").value = "";
+    $("requestDetails").value = "";
+
+    checks.forEach(check=>check.checked=false);
+    updatePanels();
+    updateSummary();
+
+  }catch(error){
+    showMessage("bookingMessage","Booking failed: " + error.message,"error");
+    button.disabled = false;
+    button.textContent = "Confirm Booking";
+  }
+}
+
+const now = new Date();
+const localDate = new Date(now.getTime()-now.getTimezoneOffset()*60000)
+  .toISOString().split("T")[0];
+
+$("bookingDate").min = localDate;
+
+const params = new URLSearchParams(window.location.search);
+const requestedService = params.get("service");
+
+if(requestedService){
+  const matching = [...checks].find(check=>
+    check.value.toLowerCase() === requestedService.toLowerCase()
+  );
+
+  if(matching) matching.checked = true;
+}
+
+updatePanels();
+updateSummary();
 </script>
 
 </body>
