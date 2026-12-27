@@ -223,8 +223,6 @@ button:disabled{
   color:#52645c;
 }
 
-/* FULL HOUSE OPTIONS */
-
 .fullhouse-options{
   margin-top:20px;
   padding:18px;
@@ -397,8 +395,6 @@ footer{
   <p>Professional Home Cleaning Services in Bengaluru</p>
 </section>
 
-<!-- CUSTOMER ACCOUNT -->
-
 <div class="account-container" id="customerAccount">
 
   <h2>Customer Account</h2>
@@ -408,7 +404,6 @@ footer{
     <h3>Create New Account</h3>
 
     <form id="customerRegisterForm">
-
       <label>Full Name</label>
       <input id="customerName" type="text"
         placeholder="Enter your full name" required>
@@ -424,7 +419,6 @@ footer{
       <button type="submit" id="registerButton">
         Create Account
       </button>
-
     </form>
   </div>
 
@@ -432,7 +426,6 @@ footer{
     <h3>Already Have an Account?</h3>
 
     <form id="customerLoginForm">
-
       <label>Email Address</label>
       <input id="loginEmail" type="email"
         placeholder="Enter your email" required>
@@ -442,7 +435,6 @@ footer{
         placeholder="Enter your password" required>
 
       <button type="submit">Login</button>
-
     </form>
   </div>
 
@@ -454,8 +446,6 @@ footer{
   <div id="notificationList"></div>
 
 </div>
-
-<!-- BOOKING FORM -->
 
 <div class="booking-container">
 
@@ -552,8 +542,6 @@ footer{
       </div>
 
     </div>
-
-    <!-- FULL HOUSE DEEP CLEANING -->
 
     <div id="propertyDetails"
          class="fullhouse-options"
@@ -685,15 +673,11 @@ footer{
 
     </div>
 
-    <!-- BATHROOM -->
-
     <div class="quantity-box">
-
       <h3>Bathroom Cleaning</h3>
       <p>₹450 per Bathroom</p>
 
       <label>Number of Bathrooms</label>
-
       <select id="bathroomQty">
         <option value="0">Not Required</option>
         <option value="1">1 Bathroom</option>
@@ -702,30 +686,21 @@ footer{
         <option value="4">4 Bathrooms</option>
         <option value="5">5 Bathrooms</option>
       </select>
-
     </div>
 
-    <!-- KITCHEN -->
-
     <div class="quantity-box">
-
       <h3>Kitchen Cleaning</h3>
       <p>₹1,999 per Kitchen</p>
 
       <label>Number of Kitchens</label>
-
       <select id="kitchenQty">
         <option value="0">Not Required</option>
         <option value="1">1 Kitchen</option>
         <option value="2">2 Kitchens</option>
       </select>
-
     </div>
 
-    <!-- PRICE SUMMARY -->
-
     <div class="price-box">
-
       <strong>Booking Price Summary</strong>
 
       <div class="price-breakdown" id="priceBreakdown">
@@ -737,10 +712,7 @@ footer{
       </p>
 
       <p class="price-amount" id="totalAmount">₹0</p>
-
     </div>
-
-    <!-- CUSTOMER DETAILS -->
 
     <h3>06. Customer Details</h3>
 
@@ -762,15 +734,12 @@ footer{
 
     <p id="locationMessage"></p>
 
-    <!-- SCHEDULE -->
-
     <h3>07. Booking Schedule</h3>
 
     <label>Booking Date</label>
     <input id="date" type="date" required>
 
     <label>Preferred Time</label>
-
     <select id="preferredTime" required>
       <option value="">Select Time</option>
       <option>8 AM - 10 AM</option>
@@ -779,8 +748,6 @@ footer{
       <option>2 PM - 4 PM</option>
       <option>4 PM - 6 PM</option>
     </select>
-
-    <!-- PAYMENT -->
 
     <h3>08. Payment Method</h3>
 
@@ -804,8 +771,6 @@ footer{
   <p>Professional Home Cleaning Services in Bengaluru.</p>
   <p>© 2026 Clenora. All Rights Reserved.</p>
 </footer>
-
-<!-- FIREBASE -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -845,7 +810,6 @@ let bookingInProgress = false;
 // =====================================
 
 const bookingDate = $("date");
-
 const today = new Date();
 
 const localDate = new Date(
@@ -890,15 +854,13 @@ const money = amount =>
   "₹" + amount.toLocaleString("en-IN");
 
 function getRadio(name) {
-
   return document.querySelector(
     `input[name="${name}"]:checked`
   )?.value || "";
-
 }
 
 // =====================================
-// FULL HOUSE PRICE CALCULATOR
+// FIXED FULL HOUSE PRICE CALCULATOR
 // =====================================
 
 function getFullHousePrice() {
@@ -908,33 +870,25 @@ function getFullHousePrice() {
   const plan = getRadio("cleaningPlan");
   const condition = getRadio("homeCondition");
 
-  if (!type || !size || !plan || !condition) {
-
-    return {
-      ready: false,
-      quote: false,
-      amount: 0
-    };
-
-  }
-
-  if (
+  const quote =
     type === "G+2 and above" ||
-    $("largeHome").checked
-  ) {
+    $("largeHome").checked;
 
+  const ready = !!(type && size && plan && condition);
+
+  if (!type || !size || quote) {
     return {
-      ready: true,
-      quote: true,
+      ready,
+      quote,
       amount: 0,
       type,
       size,
       plan,
       condition
     };
-
   }
 
+  // Show starting estimate before plan and condition selection
   let amount = priceTables[type][size];
 
   if (plan === "Lite") {
@@ -946,7 +900,7 @@ function getFullHousePrice() {
   }
 
   return {
-    ready: true,
+    ready,
     quote: false,
     amount,
     type,
@@ -954,7 +908,6 @@ function getFullHousePrice() {
     plan,
     condition
   };
-
 }
 
 // =====================================
@@ -966,7 +919,6 @@ const serviceChecks =
 
 const bathroomQty = $("bathroomQty");
 const kitchenQty = $("kitchenQty");
-
 const propertyDetails = $("propertyDetails");
 
 function getSelectedServices() {
@@ -974,11 +926,9 @@ function getSelectedServices() {
   const items = [];
 
   serviceChecks.forEach(check => {
-
     if (check.checked) {
       items.push(check.value);
     }
-
   });
 
   const bathrooms = Number(bathroomQty.value);
@@ -992,8 +942,7 @@ function getSelectedServices() {
     items.push("Kitchen Cleaning x " + kitchens);
   }
 
-  const needsProperty =
-    items.includes("Deep Cleaning");
+  const needsProperty = items.includes("Deep Cleaning");
 
   return {
     items,
@@ -1002,7 +951,6 @@ function getSelectedServices() {
     needsProperty,
     serviceText: items.join(", ")
   };
-
 }
 
 // =====================================
@@ -1018,7 +966,6 @@ function updateServicePrice() {
   let waitingForOptions = false;
 
   const breakdown = $("priceBreakdown");
-
   breakdown.innerHTML = "";
 
   function addRow(label, value) {
@@ -1033,9 +980,7 @@ function updateServicePrice() {
     price.textContent = value;
 
     row.append(name, price);
-
     breakdown.appendChild(row);
-
   }
 
   // HOME CLEANING
@@ -1048,7 +993,6 @@ function updateServicePrice() {
       "Home Cleaning (Starting)",
       money(3999)
     );
-
   }
 
   // FULL HOUSE DEEP CLEANING
@@ -1060,13 +1004,13 @@ function updateServicePrice() {
 
     const result = getFullHousePrice();
 
-    if (!result.ready) {
+    if (!result.type || !result.size) {
 
       waitingForOptions = true;
 
       addRow(
         "Full House Deep Cleaning",
-        "Select all options"
+        "Select Home Type & BHK"
       );
 
     } else if (result.quote) {
@@ -1083,12 +1027,16 @@ function updateServicePrice() {
       total += result.amount;
 
       addRow(
-        "Full House Deep Cleaning",
+        result.ready
+          ? "Full House Deep Cleaning"
+          : "Full House Deep Cleaning (Estimated)",
         money(result.amount)
       );
 
+      if (!result.ready) {
+        waitingForOptions = true;
+      }
     }
-
   }
 
   // BATHROOM
@@ -1096,14 +1044,12 @@ function updateServicePrice() {
   if (selected.bathrooms > 0) {
 
     const amount = selected.bathrooms * 450;
-
     total += amount;
 
     addRow(
       "Bathroom x " + selected.bathrooms,
       money(amount)
     );
-
   }
 
   // KITCHEN
@@ -1111,14 +1057,12 @@ function updateServicePrice() {
   if (selected.kitchens > 0) {
 
     const amount = selected.kitchens * 1999;
-
     total += amount;
 
     addRow(
       "Kitchen x " + selected.kitchens,
       money(amount)
     );
-
   }
 
   // OTHER SERVICES
@@ -1139,37 +1083,37 @@ function updateServicePrice() {
     quoteRequired = true;
 
     otherServices.forEach(service => {
-
       addRow(service, "On Request");
-
     });
-
   }
 
   if (!selected.items.length) {
-
     breakdown.innerHTML =
       "<p>Select services to see the price.</p>";
-
   }
 
-  if (waitingForOptions) {
+  // TOTAL AMOUNT
 
-    $("totalAmount").textContent = "Select Options";
+  if (quoteRequired) {
 
-  } else if (quoteRequired) {
+    $("totalAmount").textContent =
+      "Visit / Quote Required";
 
-    $("totalAmount").textContent = "Visit / Quote Required";
+  } else if (waitingForOptions) {
+
+    $("totalAmount").textContent =
+      total > 0
+        ? money(total) + " + Options"
+        : "Select Options";
 
   } else {
 
     $("totalAmount").textContent = money(total);
-
   }
 
   $("priceNote").textContent =
     waitingForOptions
-      ? "Please select all required Full House options."
+      ? "Estimated price shown. Please select all remaining options to confirm the amount."
       : quoteRequired
         ? "Some services require a home visit or price confirmation."
         : "Estimated amount based on selected services.";
@@ -1178,19 +1122,18 @@ function updateServicePrice() {
 
   $("fullHouseWarning").innerHTML = "";
 
+  const fullHouseResult = getFullHousePrice();
+
   if (
     selected.needsProperty &&
-    getFullHousePrice().ready &&
-    getFullHousePrice().quote
+    fullHouseResult.quote
   ) {
 
     $("fullHouseWarning").innerHTML =
       '<div class="visit-warning">' +
       'Home visit required. Final price will be confirmed after inspection.' +
       '</div>';
-
   }
-
 }
 
 // =====================================
@@ -1198,55 +1141,31 @@ function updateServicePrice() {
 // =====================================
 
 serviceChecks.forEach(check => {
-
-  check.addEventListener(
-    "change",
-    updateServicePrice
-  );
-
+  check.addEventListener("change", updateServicePrice);
 });
 
-bathroomQty.addEventListener(
-  "change",
-  updateServicePrice
-);
-
-kitchenQty.addEventListener(
-  "change",
-  updateServicePrice
-);
+bathroomQty.addEventListener("change", updateServicePrice);
+kitchenQty.addEventListener("change", updateServicePrice);
 
 document.querySelectorAll(
   'input[name="homeType"],input[name="homeSize"],input[name="cleaningPlan"],input[name="homeCondition"],#largeHome'
 ).forEach(input => {
-
-  input.addEventListener(
-    "change",
-    updateServicePrice
-  );
-
+  input.addEventListener("change", updateServicePrice);
 });
 
 // =====================================
 // HOMEPAGE SERVICE SELECTION
 // =====================================
 
-const params = new URLSearchParams(
-  window.location.search
-);
-
+const params = new URLSearchParams(window.location.search);
 const selectedService = params.get("service");
 
 if (selectedService) {
-
   serviceChecks.forEach(check => {
-
     if (check.value === selectedService) {
       check.checked = true;
     }
-
   });
-
 }
 
 updateServicePrice();
@@ -1266,14 +1185,11 @@ $("customerRegisterForm").addEventListener(
     const password = $("customerPassword").value;
 
     if (password.length < 6) {
-
       alert("Password must be at least 6 characters.");
       return;
-
     }
 
     const button = $("registerButton");
-
     button.disabled = true;
     button.textContent = "Creating Account...";
 
@@ -1292,17 +1208,13 @@ $("customerRegisterForm").addEventListener(
       await db.collection("customers")
         .doc(result.user.uid)
         .set({
-
           name,
           email: result.user.email,
-
           createdAt:
             firebase.firestore.FieldValue.serverTimestamp()
-
         });
 
       $("customerRegisterForm").reset();
-
       alert("Account created successfully!");
 
     } catch (error) {
@@ -1319,9 +1231,7 @@ $("customerRegisterForm").addEventListener(
 
       button.disabled = false;
       button.textContent = "Create Account";
-
     }
-
   }
 );
 
@@ -1343,7 +1253,6 @@ $("customerLoginForm").addEventListener(
       );
 
       $("customerLoginForm").reset();
-
       alert("Login successful!");
 
     } catch (error) {
@@ -1355,9 +1264,7 @@ $("customerLoginForm").addEventListener(
         error.code + "\n" +
         error.message
       );
-
     }
-
   }
 );
 
@@ -1370,15 +1277,10 @@ $("customerLogout").addEventListener(
   async () => {
 
     try {
-
       await auth.signOut();
-
     } catch (error) {
-
       alert(error.message);
-
     }
-
   }
 );
 
@@ -1393,12 +1295,9 @@ $("locationButton").addEventListener(
     const output = $("locationMessage");
 
     if (!navigator.geolocation) {
-
       output.textContent =
         "Location is not supported by this browser.";
-
       return;
-
     }
 
     output.textContent = "Getting your location...";
@@ -1415,7 +1314,6 @@ $("locationButton").addEventListener(
 
         output.textContent =
           "Location added successfully.";
-
       },
 
       error => {
@@ -1424,16 +1322,13 @@ $("locationButton").addEventListener(
 
         output.textContent =
           "Could not get location. Please enter your address manually.";
-
       },
 
       {
         enableHighAccuracy: true,
         timeout: 15000
       }
-
     );
-
   }
 );
 
@@ -1460,7 +1355,6 @@ $("bookingForm").addEventListener(
       });
 
       return;
-
     }
 
     const name = $("name").value.trim();
@@ -1472,7 +1366,6 @@ $("bookingForm").addEventListener(
     const time = $("preferredTime").value;
 
     const selected = getSelectedServices();
-
     let service = selected.serviceText;
 
     if (
@@ -1489,7 +1382,6 @@ $("bookingForm").addEventListener(
       );
 
       return;
-
     }
 
     // FULL HOUSE VALIDATION
@@ -1511,7 +1403,6 @@ $("bookingForm").addEventListener(
         });
 
         return;
-
       }
 
       service +=
@@ -1527,31 +1418,24 @@ $("bookingForm").addEventListener(
         );
 
       if ($("largeHome").checked) {
-
         service += " | Home Size: Above 3000 sq ft";
-
       }
-
     }
 
     // LOCATION
 
     if (currentLocationLink) {
-
       address +=
         " | Google Maps Location: " +
         currentLocationLink;
-
     }
 
     const button = $("bookingButton");
     const message = $("bookingMessage");
 
     bookingInProgress = true;
-
     button.disabled = true;
     button.textContent = "Processing Booking...";
-
     message.textContent = "Please wait...";
 
     try {
@@ -1560,29 +1444,19 @@ $("bookingForm").addEventListener(
 
       const bookingId = "CH" + Date.now();
 
-      // EXISTING FIRESTORE FIELD STRUCTURE
-
       const bookingData = {
 
         customerId: user.uid,
-
         name: name,
-
         phone: phone,
-
         address: address,
-
         service: service,
-
         date: date + " | " + time,
-
         payment: "Cash",
-
         status: "Pending",
 
         createdAt:
           firebase.firestore.FieldValue.serverTimestamp()
-
       };
 
       await db.collection("bookings")
@@ -1596,9 +1470,7 @@ $("bookingForm").addEventListener(
       message.style.color = "#16845c";
 
       $("bookingForm").reset();
-
       currentLocationLink = "";
-
       $("locationMessage").textContent = "";
 
       updateServicePrice();
@@ -1623,12 +1495,9 @@ $("bookingForm").addEventListener(
     } finally {
 
       bookingInProgress = false;
-
       button.disabled = false;
       button.textContent = "Confirm Booking";
-
     }
-
   }
 );
 
@@ -1645,9 +1514,7 @@ function loadCustomerBookings(user) {
   }
 
   customerListener = db.collection("bookings")
-
     .where("customerId", "==", user.uid)
-
     .onSnapshot(
 
       snapshot => {
@@ -1666,43 +1533,34 @@ function loadCustomerBookings(user) {
             b.createdAt?.toMillis?.() || 0;
 
           return timeB - timeA;
-
         });
 
         list.innerHTML = "<h3>My Bookings</h3>";
 
         if (!bookings.length) {
-
           list.innerHTML += "<p>No bookings yet.</p>";
-
           return;
-
         }
 
         bookings.forEach(booking => {
 
           const card = document.createElement("div");
-
           card.className = "booking-card";
 
           const details = [
-
             ["Booking ID", booking.id],
             ["Service", booking.service],
             ["Date", booking.date],
             ["Status", booking.status],
             ["Payment", booking.payment]
-
           ];
 
           details.forEach(([label, value]) => {
 
             const p = document.createElement("p");
-
             const strong = document.createElement("strong");
 
             strong.textContent = label + ": ";
-
             p.appendChild(strong);
 
             p.appendChild(
@@ -1710,13 +1568,10 @@ function loadCustomerBookings(user) {
             );
 
             card.appendChild(p);
-
           });
 
           list.appendChild(card);
-
         });
-
       },
 
       error => {
@@ -1726,11 +1581,8 @@ function loadCustomerBookings(user) {
         list.textContent =
           "Unable to load bookings: " +
           error.message;
-
       }
-
     );
-
 }
 
 // =====================================
@@ -1746,9 +1598,7 @@ function loadNotifications(user) {
   }
 
   notificationListener = db.collection("bookings")
-
     .where("customerId", "==", user.uid)
-
     .onSnapshot(
 
       snapshot => {
@@ -1760,7 +1610,6 @@ function loadNotifications(user) {
           if (change.type === "modified") {
 
             const booking = change.doc.data();
-
             const item = document.createElement("p");
 
             item.textContent =
@@ -1770,21 +1619,14 @@ function loadNotifications(user) {
               booking.status;
 
             list.appendChild(item);
-
           }
-
         });
-
       },
 
       error => {
-
         console.error("NOTIFICATION ERROR:", error);
-
       }
-
     );
-
 }
 
 // =====================================
@@ -1794,17 +1636,13 @@ function loadNotifications(user) {
 auth.onAuthStateChanged(user => {
 
   if (customerListener) {
-
     customerListener();
     customerListener = null;
-
   }
 
   if (notificationListener) {
-
     notificationListener();
     notificationListener = null;
-
   }
 
   const registerSection = $("registerSection");
@@ -1815,7 +1653,6 @@ auth.onAuthStateChanged(user => {
 
     registerSection.style.display = "none";
     loginSection.style.display = "none";
-
     logoutButton.style.display = "block";
 
     $("customerStatus").textContent =
@@ -1831,7 +1668,6 @@ auth.onAuthStateChanged(user => {
 
     registerSection.style.display = "block";
     loginSection.style.display = "block";
-
     logoutButton.style.display = "none";
 
     $("customerStatus").textContent =
@@ -1839,11 +1675,8 @@ auth.onAuthStateChanged(user => {
 
     $("customerBookings").innerHTML = "";
     $("notificationList").innerHTML = "";
-
     $("name").value = "";
-
   }
-
 });
 
 console.log("Clenora Full House Booking System Loaded");
